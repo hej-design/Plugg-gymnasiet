@@ -189,6 +189,7 @@ ul.links{margin:4px 0 10px; padding-left:20px}
 ul.links li{margin:5px 0}
 .urrow{display:flex; gap:6px; flex-wrap:wrap; margin:2px 0 10px}
 a.urbtn{display:inline-block; font-family:var(--head); font-weight:700; font-size:.88rem; color:var(--red); border:2px solid var(--red); border-radius:99px; padding:4px 12px; text-decoration:none; background:var(--card)}
+details.topic{scroll-margin-top:72px}
 </style>
 </head>
 <body>
@@ -201,6 +202,7 @@ a.urbtn{display:inline-block; font-family:var(--head); font-weight:700; font-siz
 
   <nav class="tabs" role="tablist" aria-label="Delar">
     <button role="tab" aria-selected="true" data-tab="start">Start</button>
+    <button role="tab" aria-selected="false" data-tab="prov">Provet</button>
     <button role="tab" aria-selected="false" data-tab="las">Läs</button>
     <button role="tab" aria-selected="false" data-tab="fragor">Frågor</button>
     <button role="tab" aria-selected="false" data-tab="resonera">Resonera</button>
@@ -213,6 +215,11 @@ a.urbtn{display:inline-block; font-family:var(--head); font-weight:700; font-siz
   <section class="panel active" id="start">
     <h2>Så pluggar du</h2>
     <p class="lead">Allt fungerar på telefon och iPad. Det du skriver sparas bara i webbläsaren på din egen telefon.</p>
+
+    <div class="fast">
+      <h3>Inför provet</h3>
+      <p style="margin:0">Fliken <button class="lnk" data-go="prov">Provet</button> bygger på det läraren har sagt ska komma. Börja där, och gå till Läs när något känns oklart.</p>
+    </div>
 
     <div class="box">
       <h3>Så funkar rättningen</h3>
@@ -248,6 +255,25 @@ a.urbtn{display:inline-block; font-family:var(--head); font-weight:700; font-siz
         <li><a href="https://www.statskontoret.se/kunskapsstod-och-regler/forvaltningskultur/den-statliga-vardegrunden/" target="_blank" rel="noopener">Statskontoret om den statliga värdegrunden</a></li>
       </ul>
     </div>
+  </section>
+
+  <!-- PROVET -->
+  <section class="panel" id="prov">
+    <h2>Provet</h2>
+    <p class="lead">Provfrågor utifrån det läraren har sagt. Den andra delen frågar om samma saker på ett annat sätt, ifall han ändrar provet.</p>
+    <div class="fast">
+      <h3>Läraren har nämnt</h3>
+      <p style="margin:0 0 6px">Fördelar och nackdelar med demokrati och diktatur. Demokrati, institutioner, principer och olika typer av demokrati. Oberoende polis och domstol. Lobbyism och att folk påverkas av pengar. Legalitetsprincipen, objektivitets- och likabehandlingsprincipen och officialprincipen. Propaganda, lobbyism och demokratiskt underskott.</p>
+      <p class="small" style="margin:0">Proportionalitetsprincipen nämndes inte, men den står i begreppslistan och hör ihop med de andra rättsprinciperna. Därför finns den med.</p>
+    </div>
+    <div class="box">
+      <h3>Så blir svaret starkare</h3>
+      <p>Förklara begreppet med egna ord. Ge ett exempel. Säg varför det spelar roll för demokratin. Koppla gärna ihop flera begrepp, till exempel lobbyism och demokratiskt underskott.</p>
+      <p style="margin:0">När frågan säger resonera tar du upp både för och emot och avslutar med en egen slutsats och varför du tycker så.</p>
+    </div>
+    <p class="count" id="pprog"></p>
+    <div id="plist"></div>
+    <p><button class="chip" id="preset">Rensa mina svar</button></p>
   </section>
 
   <!-- LÄS -->
@@ -447,6 +473,9 @@ const TOPICS = [
    <tr><td>Proportionalitets&shy;principen</td><td>Ett ingrepp mot en person får bara göras om det kan leda till det man vill uppnå. Det får aldrig vara mer långtgående än vad som behövs och ska stå i rimligt förhållande till skadan för personen. Polisen får till exempel inte använda mer våld än vad som behövs.</td></tr>
    <tr><td>Official&shy;principen</td><td>Myndigheten eller domstolen ansvarar själv för att ett ärende blir så utrett som det behöver, så att allt inte hänger på den enskilde. Det står i förvaltningslagen 23 §. Ordet används ibland också om att det är staten, genom åklagaren, som väcker åtal för brott.</td></tr>
   </table>
+  <h4>Oberoende polis och domstolar</h4>
+  <p>Domstolarna är självständiga. Ingen myndighet, inte ens riksdagen eller regeringen, får bestämma hur en domstol ska döma i ett enskilt fall. Polisen och andra myndigheter lyder under regeringen, men regeringen får inte styra hur de beslutar i ett enskilt ärende. Det kallas förbud mot <span class="term">ministerstyre</span>.</p>
+  <p>Poängen är att polisen och domstolarna bara ska följa lagen, inte makthavarnas vilja. Annars kunde makthavare låta gripa och döma kritiker och journalister, medan deras vänner slapp straff. I diktaturer används polisen ofta som ett maktmedel mot folket.</p>
   <h4>Den statliga värdegrunden</h4>
   <p class="pres"><span class="tag lekt">Värdegrunden</span> Alla som arbetar i staten ska följa sex principer: demokrati, legalitet, objektivitet, fri åsiktsbildning, respekt för allas lika värde, frihet och värdighet samt effektivitet och service.</p>
   <p>Principerna bygger på regeringsformen. Effektivitet är viktigt, men får aldrig gå före legaliteten.</p>
@@ -457,6 +486,9 @@ const TOPICS = [
   <p>I en <span class="term">partidiktatur</span> har ett enda parti all makt och andra partier är förbjudna, som i Kina och Nordkorea. I en <span class="term">militärdiktatur</span> har militären tagit makten, ofta genom en statskupp, som i Myanmar 2021.</p>
   <p>Diktaturer använder ofta <span class="term">propaganda</span>, alltså medvetet ensidig och ofta vilseledande information som ska få folket att stödja makthavarna.</p>
   <p class="pres"><span class="tag bok">Riksdagen</span> I diktaturer är censur vanlig, och internet blockeras, särskilt kritik mot makthavarna. Människor kan riskera fängelse, tortyr eller avrättning för sina åsikter eller för att de är med i förbjudna grupper.</p>
+  <h4>Så fungerar propaganda</h4>
+  <p>Propaganda upprepar samma budskap om och om igen, förenklar svåra frågor och spelar på känslor som rädsla, ilska och stolthet. Den skapar fiendebilder och pekar ut syndabockar, ofta minoriteter, och den tystar andra röster genom censur. Nazityskland hade ett eget propagandaministerium, och i Nordkorea hyllas ledaren i all statlig media.</p>
+  <p>Även demokratier utsätts för propaganda och desinformation, framför allt i sociala medier och ibland från andra länder. Det är ett hot eftersom demokratin bygger på att medborgarna kan bilda sig en egen åsikt utifrån sann information. Skyddet är fria medier, yttrandefrihet och källkritik.</p>
   <h4>Risker med diktatur</h4>
   <p>Folket kan inte byta makthavare fredligt. Ingen granskar makten, så maktmissbruk och korruption blir vanligt. Domstolarna är inte självständiga, så människor kan gripas godtyckligt. Minoriteter och kritiker förföljs. När en ledare dör eller störtas kan det bli kaos eller krig.</p>
   <p>Ibland sägs att en diktatur kan fatta snabba och långsiktiga beslut. Problemet är att ingen kan stoppa ledaren om besluten är dåliga, och misstag rättas inte till.</p>
@@ -886,6 +918,149 @@ const CHAINS = [
 ];
 
 
+/* ===================== PROVET ===================== */
+/* l = index i TOPICS som frågan hör till */
+const PROV_DEL = {
+ "Det läraren har sagt": "Frågorna följer det läraren har sagt ska komma på provet, i samma ordning.",
+ "Om han vrider på frågorna": "Samma innehåll, men frågat på ett annat sätt. Fallfrågorna tränar dig att känna igen en princip i en verklig situation."
+};
+const PROV = [
+ {c:"Det läraren har sagt", q:"Förklara vad demokrati är. Vilka grundläggande principer bygger en demokrati på?", r:{k:["rd","lh"]}, l:[1,4],
+  a:"Demokrati betyder folkstyre. Medborgarna styr landet genom att välja sina företrädare i fria och regelbundna val, och alla människor har lika värde och samma rättigheter. En viktig princip är folksuveränitetsprincipen, alltså att all offentlig makt utgår från folket. En annan är maktdelning: makten delas upp så att ingen person eller grupp blir för mäktig. Det behövs också politiska rättigheter som rösträtt, yttrandefrihet, mötesfrihet och föreningsfrihet, så att människor kan bilda partier och föra fram sina åsikter. Pluralism betyder att det finns flera partier, medier och åsikter att välja mellan. Rättsstaten innebär att makten utövas under lagarna och att alla är lika inför lagen. Till sist gäller att majoriteten bestämmer, men minoriteten ska respekteras.",
+  p:[{t:"Demokrati betyder folkstyre", g:[["folkstyre","folket styr","folket bestämmer","folkmakt","folket har makten"]]},
+     {t:"Fria och regelbundna val", g:[["val","rösta"]]},
+     {t:"Alla har lika värde", g:[["lika värde","lika mycket värda","samma rättigheter","lika rättigheter"]]},
+     {t:"Folksuveränitet: all makt utgår från folket", g:[["folksuverän","utgår från folket","kommer från folket"]]},
+     {t:"Maktdelning", g:[["maktdeln","delas","delad"]]},
+     {t:"Politiska rättigheter som yttrande-, mötes- och föreningsfrihet", g:[["yttrandefri","mötesfri","föreningsfri","pressfri","rättighet"]]},
+     {t:"Rättsstat: makten under lagarna, lika inför lagen", g:[["rättsstat","lika inför lag","under lagarna","rättssäker"]]},
+     {t:"Pluralism och skydd för minoriteter", g:[["pluralism","flera partier","många partier","minoritet","olika åsikter"]]}], need:5},
+ {c:"Det läraren har sagt", q:"Ge exempel på demokratiska institutioner och förklara vilken uppgift de har.", r:{k:["rd"]}, l:[6],
+  a:"Demokratiska institutioner är de organisationer och regler som får folkstyret att fungera. Riksdagen är den lagstiftande makten: den stiftar lagar, beslutar om statens budget, väljer statsminister och granskar regeringen. Regeringen är den verkställande makten och styr landet. Myndigheterna, till exempel Polisen och Skatteverket, genomför besluten och ska följa lagen sakligt och opartiskt. Domstolarna är den dömande makten och dömer självständigt efter lagen. Granskare som Justitieombudsmannen (JO), Riksrevisionen och riksdagens konstitutionsutskott (KU) kontrollerar att makten sköts rätt. Fria medier informerar och granskar makthavarna. Tillsammans fördelar och begränsar institutionerna makten, skyddar medborgarnas rättigheter och gör att man kan lita på samhället.",
+  p:[{t:"Riksdagen stiftar lagar", g:[["riksdag"]]},
+     {t:"Regeringen styr och verkställer", g:[["regering"]]},
+     {t:"Domstolarna dömer självständigt", g:[["domstol"]]},
+     {t:"Myndigheter, till exempel Polisen, genomför besluten", g:[["myndighet","polis","skatteverk","försäkringskass"]]},
+     {t:"Granskare som JO, Riksrevisionen eller KU", g:[["=jo","justitieombudsm","riksrevision","=ku","konstitutionsutskott"]]},
+     {t:"Fria medier granskar makten", g:[["medier","media","press","journalist"]]},
+     {t:"Varför de behövs: begränsar makten, skyddar rättigheter, förtroende", g:[["begräns","fördela","kontroll","granska","rättighet","förtroende","lita","maktmissbruk"]]}], need:5},
+ {c:"Det läraren har sagt", q:"Förklara olika typer av demokrati.", r:{k:["rd","bg"]}, l:[2,3],
+  a:"Man skiljer först på direktdemokrati och representativ demokrati. I en direktdemokrati bestämmer folket själva i sakfrågor, till exempel i folkomröstningar. I en representativ demokrati väljer folket företrädare som fattar besluten. Sverige är främst representativt, och folkomröstningarna här är rådgivande. Sedan finns olika demokratimodeller. Valdemokrati betonar fria och rättvisa val där folket kan rösta bort makthavarna. Deltagardemokrati betonar att medborgarna ska vara aktiva även mellan valen, i föreningar, partier och demonstrationer. Samtalsdemokrati betonar öppna samtal där argument vägs innan beslut fattas. Liberal demokrati betonar skydd för individens fri- och rättigheter mot staten och majoriteten, genom rättsstat och maktdelning. Egalitär demokrati betonar att alla grupper ska ha lika möjligheter och resurser att påverka.",
+  p:[{t:"Direktdemokrati: folket bestämmer själva, till exempel folkomröstning", g:[["direkt"]]},
+     {t:"Representativ demokrati: vi väljer företrädare", g:[["representa"]]},
+     {t:"Valdemokrati: fria val", g:[["valdemokrati"]]},
+     {t:"Deltagardemokrati: aktiva mellan valen", g:[["deltagardemokrati","deltagande"]]},
+     {t:"Samtalsdemokrati: samtal och argument", g:[["samtalsdemokrati","deliberativ"]]},
+     {t:"Liberal demokrati: individens rättigheter skyddas", g:[["liberal"]]},
+     {t:"Egalitär demokrati: lika resurser att påverka", g:[["egalit"]]}], need:5},
+ {c:"Det läraren har sagt", q:"Varför är det viktigt att polisen och domstolarna är oberoende i en demokrati?", r:{k:["vg","rg"],u:4}, l:[7,4],
+  a:"I en rättsstat ska polisen och domstolarna bara följa lagen, inte makthavarnas vilja. Domstolarna är självständiga: ingen, inte ens riksdagen eller regeringen, får bestämma hur en domstol ska döma i ett enskilt fall. Polisen är en myndighet under regeringen, men regeringen får inte styra hur polisen hanterar ett enskilt ärende. Det kallas förbud mot ministerstyre. Om makthavarna kunde styra polisen och domstolarna skulle de kunna gripa och döma kritiker, journalister och oppositionen, medan de själva och deras vänner slapp straff. Då skulle det bli farligt att använda sin yttrandefrihet, och ingen skulle längre vara lika inför lagen. Oberoende polis och domstolar ger alltså rättssäkerhet och skydd mot godtycke och maktmissbruk, och de gör att medborgarna kan lita på samhället. I diktaturer används polisen ofta som ett maktmedel mot folket, och domstolarna dömer som regimen vill.",
+  p:[{t:"De ska följa lagen, inte makthavarnas vilja", g:[["lag"],["makthavar","politiker","regering","inte styras","ingen annan"]]},
+     {t:"Ingen får bestämma hur en domstol dömer i ett enskilt fall", g:[["domstol"],["självständ","oberoende","ingen får","inte bestämma","inte styra","fri"]]},
+     {t:"Regeringen får inte styra polisen i enskilda ärenden, ministerstyre", g:[["ministerstyre","enskilt ärende","enskilda ärenden","enskilt fall"]]},
+     {t:"Annars kan kritiker, journalister och opposition förföljas", g:[["kritiker","journalist","opposition","förfölj","fängsla","straffa","gripa"]]},
+     {t:"Rättssäkerhet, lika inför lagen, skydd mot godtycke", g:[["rättssäker","lika inför","godtyck","rättvis","likabehandl","maktmissbruk"]]},
+     {t:"Förtroende, eller jämförelse med diktatur där polisen är ett maktmedel", g:[["förtroende","lita","diktatur","auktoritär","maktmedel","regimen"]]}], need:4},
+ {c:"Det läraren har sagt", q:"Förklara legalitetsprincipen, objektivitets- och likabehandlingsprincipen, proportionalitetsprincipen och officialprincipen. Ge ett exempel på varje.", r:{k:["fl","vg"]}, l:[7],
+  a:"Legalitetsprincipen betyder att den offentliga makten utövas under lagarna. Myndigheter får bara göra det som har stöd i lag. Skatteverket får till exempel inte ta ut en skatt som inte finns i lagen, och ingen kan straffas för något som inte var olagligt när det gjordes. Objektivitets- och likabehandlingsprincipen betyder att myndigheter och domstolar ska vara sakliga och opartiska, och att lika fall ska behandlas lika. En handläggare får till exempel inte ge sin kompis bostadstillstånd före andra, och den som är jävig får inte vara med och besluta. Proportionalitetsprincipen betyder att ett ingrepp inte får vara mer långtgående än vad som behövs och ska stå i rimlig proportion till syftet. Polisen får till exempel inte använda mer våld än vad som krävs. Officialprincipen betyder att myndigheten eller domstolen själv ansvarar för att ett ärende blir tillräckligt utrett. Försäkringskassan måste till exempel ta reda på de fakta som behövs, eller be om ett saknat läkarintyg, innan den beslutar.",
+  p:[{t:"Legalitet: myndigheter får bara göra det som har stöd i lag", g:[["legalitet"]]},
+     {t:"Exempel på legalitet, till exempel skatt eller straff utan lag", g:[["skatt","straff","utan lag","inte står i lag","finns i lag","står i lag","olagligt"]]},
+     {t:"Objektivitet och likabehandling: sakligt, opartiskt, lika fall lika", g:[["objektiv","likabehandl"],["saklig","opartisk","lika","jäv"]]},
+     {t:"Exempel på objektivitet, till exempel jäv eller att gynna en vän", g:[["släkt","vän","kompis","jäv","oavsett","namn","utseende","ursprung","rik","fattig","bekant"]]},
+     {t:"Proportionalitet: inte mer än vad som behövs", g:[["proportional"],["behövs","nödvändig","rimlig","mer än","för hårt","inte för mycket"]]},
+     {t:"Exempel på proportionalitet, till exempel polisens våld", g:[["våld","batong","böter","hårt","polisen","straff"]]},
+     {t:"Officialprincipen: myndigheten ansvarar för att ärendet utreds", g:[["official"],["utred","ta reda på","fakta","ansvar"]]},
+     {t:"Exempel på officialprincipen, till exempel att be om ett saknat intyg", g:[["intyg","försäkringskass","ta reda på","be om","underlag","kompletter","fråga"]]}], need:6},
+ {c:"Det läraren har sagt", q:"Vilka är fördelarna och nackdelarna med demokrati och med diktatur? Resonera.", r:{k:["bg"],u:1}, l:[10,8],
+  a:"Demokratins största fördel är att alla har lika värde och kan påverka, och att folket kan byta makthavare fredligt i val. Makten granskas av fria medier och oberoende domstolar, de mänskliga rättigheterna skyddas och misstag kan rättas till eftersom kritik är tillåten. Demokratier krigar också sällan mot varandra. Nackdelarna är att besluten tar tid och kräver kompromisser, att politikerna kan bli kortsiktiga och tänka på nästa val, att majoriteten kan köra över minoriteter, och att väljare kan påverkas av pengar, populism och propaganda. En diktatur kan ibland fatta snabba och långsiktiga beslut och verka stabil. Men makten är samlad hos en person eller ett parti, och ingen kan stoppa ledaren om besluten är dåliga. Diktaturer använder ofta censur, propaganda och polisen mot folket, och korruption och maktmissbruk blir vanligt. Min slutsats är att demokratin är bättre, både för att den har ett egenvärde, alla har lika värde, och ett instrumentellt värde, den ger oftare fred, välstånd och trygghet. Samtidigt måste den skyddas mot sina svagheter.",
+  p:[{t:"Demokrati, fördel: lika värde, alla kan påverka", g:[["lika värde","påverka","rösta","delta"]]},
+     {t:"Demokrati, fördel: byta makthavare fredligt, granskning, rättigheter", g:[["byta","fredlig","granska","rättighet","yttrandefri","misstag"]]},
+     {t:"Demokrati, nackdel: långsamt, kompromisser, kortsiktigt", g:[["långsam","lång tid","tar tid","kompromiss","kortsikt"]]},
+     {t:"Demokrati, nackdel: majoriteten kör över, pengar eller propaganda påverkar", g:[["majoritet","minoritet","pengar","populis","propaganda","lobby","desinform"]]},
+     {t:"Diktatur, fördel: snabba och långsiktiga beslut, stabilitet", g:[["snabb","långsikt","stabil","effektiv","ordning"]]},
+     {t:"Diktatur, nackdel: makten samlad, censur, propaganda, förtryck", g:[["censur","propaganda","förtryck","förfölj","maktmissbruk","korrupt","samlad","kan inte byta","inga fria val"]]},
+     {t:"Slutsats med motivering", g:[["slutsats","därför","jag tycker","jag anser","bäst","bättre","egenvärde","instrumentell"]]}], need:5},
+ {c:"Det läraren har sagt", q:"Förklara vad lobbyism är. Hur kan pengar påverka demokratin?", r:{k:["bg"],u:2}, l:[9],
+  a:"Lobbyism är när företag, organisationer eller intressegrupper försöker påverka politiker och tjänstemän att fatta beslut som gynnar dem, till exempel genom möten, rapporter och kampanjer. Det kan vara bra, eftersom politikerna får kunskap och olika perspektiv. Men pengar kan göra inflytandet ojämlikt. Den som har mycket pengar kan anställa lobbyister, ge pengar till partier, köpa reklam i valrörelser och ibland äga medier som påverkar vad folk får veta. I värsta fall används pengar till mutor, och då blir det korruption. I en demokrati ska alla ha lika mycket att säga till om, en person, en röst. Om de rika får mer inflytande än andra speglar besluten inte längre hela folket. Det kan leda till ett demokratiskt underskott och till att medborgarna tappar förtroendet för politiken. Därför är insyn viktig, så att väljarna kan se vem som försöker påverka.",
+  p:[{t:"Lobbyism: påverka politiker och beslutsfattare", g:[["lobby"],["påverka","övertyga"]]},
+     {t:"Görs av företag, organisationer, intressegrupper", g:[["företag","organisation","intresse","bransch","fack"]]},
+     {t:"Pengar ger mer påverkan än andra har", g:[["pengar","rik","resurs","ekonomisk"]]},
+     {t:"Exempel: partibidrag, reklam, äga medier, anställa lobbyister", g:[["bidrag","donation","reklam","annons","kampanj","äga medier","medieägande","anställa"]]},
+     {t:"Mutor och korruption", g:[["muta","mutor","korrupt"]]},
+     {t:"Strider mot en person, en röst, demokratiskt underskott eller förtroende", g:[["en röst","lika","underskott","förtroende","speglar","ojämlik"]]},
+     {t:"Något positivt eller lösning: kunskap, perspektiv, insyn", g:[["kunskap","perspektiv","positiv","bra","insyn","öppen","fördel"]]}], need:4},
+ {c:"Det läraren har sagt", q:"Vad är propaganda? Hur används den, och varför är den ett hot mot demokratin?", r:{k:["rd","rg","lh"]}, l:[8],
+  a:"Propaganda är medvetet ensidig och ofta vilseledande information som ska påverka hur människor tänker och handlar, till förmån för en makthavare, ett parti eller en idé. Den använder ofta upprepning, förenklingar och starka känslor som rädsla och stolthet. Den skapar fiendebilder och pekar ut syndabockar, och den tystar andra röster genom censur. I diktaturer är propaganda ett viktigt maktmedel. Nazityskland hade ett eget propagandaministerium, och i Nordkorea hyllas ledaren i all statlig media. I demokratier sprids desinformation och propaganda framför allt i sociala medier, ibland från andra länder som vill påverka. Propaganda hotar demokratin eftersom folkstyret bygger på att medborgarna kan bilda sig en egen åsikt utifrån sann och allsidig information. Om folk vilseleds kan de rösta på falska grunder, förtroendet för medier och institutioner minskar, samhället polariseras och minoriteter kan pekas ut. Därför behövs fria medier, yttrandefrihet och källkritik.",
+  p:[{t:"Ensidig och vilseledande information", g:[["ensidig","vilseled","falsk","lögn","manipul","osann","vinklad"]]},
+     {t:"Syftet är att påverka åsikter till förmån för makthavaren eller en idé", g:[["påverka","styra","övertyga","stöd"]]},
+     {t:"Metoder: upprepning, känslor, fiendebilder, syndabockar, censur", g:[["upprepning","känslor","rädsla","fiende","syndabock","censur","förenkl"]]},
+     {t:"I diktaturer, till exempel Nazityskland eller Nordkorea", g:[["diktatur","nazi","hitler","nordkorea","auktoritär","regim"]]},
+     {t:"I demokratier: desinformation, sociala medier, andra länder", g:[["desinform","sociala medier","andra länder","internet","falska nyheter","fake"]]},
+     {t:"Hot: folk kan inte bilda egna åsikter och röstar på falska grunder", g:[["åsikt","rösta","informerad","sann","välja"]]},
+     {t:"Förtroende, polarisering, och motmedel som fria medier och källkritik", g:[["förtroende","polaris","källkritik","fria medier","yttrandefri","splittr"]]}], need:5},
+ {c:"Det läraren har sagt", q:"Förklara begreppet demokratiskt underskott och ge exempel på orsaker.", r:{k:["bg"],u:4}, l:[9],
+  a:"Demokratiskt underskott betyder att demokratin har brister, så att medborgarna får mindre inflytande och insyn än de borde. Besluten fattas långt från folket eller av personer som inte är folkvalda, och det blir svårt att utkräva ansvar. En orsak kan vara lågt eller ojämlikt valdeltagande, där vissa grupper röstar mycket mindre än andra och därför blir underrepresenterade. En annan är att makt flyttas till aktörer som inte är direktvalda, som myndigheter, stora företag eller EU, där kommissionen inte väljs av folket. Lobbyism och pengar kan ge vissa grupper mer inflytande än andra. Propaganda och desinformation gör att människor fattar beslut på felaktiga grunder. Och i länder där politiska rättigheter och rättssäkerhet begränsas blir underskottet stort.",
+  p:[{t:"Brist i demokratin: för lite inflytande eller insyn", g:[["inflytande","insyn","påverka"]]},
+     {t:"Beslut långt från folket eller av icke folkvalda, svårt att utkräva ansvar", g:[["långt från","inte folkvald","icke folkvald","inte valda","inte direktvald","ansvar"]]},
+     {t:"Orsak: lågt eller ojämlikt valdeltagande", g:[["valdeltagande","röstar inte","inte röstar","underrepresent","deltar inte"]]},
+     {t:"Orsak: EU, myndigheter eller företag", g:[["=eu","europeiska unionen","myndighet","företag","internationell"]]},
+     {t:"Orsak: lobbyism, pengar eller propaganda", g:[["lobby","pengar","propaganda","desinform"]]}], need:3},
+
+ {c:"Om han vrider på frågorna", q:"Fall: En kommunpolitiker ser till att hans brorsons företag får ett stort uppdrag av kommunen, fast andra företag var billigare. Vilka principer bryts, och varför är det ett problem för demokratin?", r:{k:["vg","fl","bg"]}, l:[7,9],
+  a:"Det är nepotism, eftersom politikern gynnar en släkting i stället för det bästa och billigaste företaget. Det är också korruption, alltså att missbruka sin makt för egen eller sin familjs vinning. Objektivitets- och likabehandlingsprincipen bryts, eftersom beslutet inte är sakligt och opartiskt och alla företag inte behandlas lika. Politikern är dessutom jävig, och den som är jävig får inte vara med och besluta i ärendet. Det är ett problem för demokratin eftersom skattebetalarnas pengar används fel och eftersom medborgarna slutar lita på politiker och kommunen. När förtroendet minskar blir färre engagerade och makt kan samlas hos några få. Därför är det viktigt att medier och granskare kan avslöja sådant.",
+  p:[{t:"Nepotism: gynnar släkt", g:[["nepotism"]]},
+     {t:"Korruption eller maktmissbruk", g:[["korrupt","maktmissbruk","missbruk","egen vinning"]]},
+     {t:"Objektivitets- och likabehandlingsprincipen, inte sakligt och opartiskt", g:[["objektiv","likabehandl","opartisk","saklig","behandlas lika"]]},
+     {t:"Politikern är jävig", g:[["jäv"]]},
+     {t:"Skattepengar används fel", g:[["skatt","pengar","dyrare","billigare","slöseri"]]},
+     {t:"Förtroendet minskar, och granskning behövs", g:[["förtroende","lita","tillit","granska","medier","avslöja"]]}], need:4},
+ {c:"Om han vrider på frågorna", q:"Fall: I ett land griper polisen en journalist som har granskat presidenten, och en domstol dömer henne till fängelse utan bevis. Vad säger det om landet? Använd begrepp från kursen.", r:{k:["rd","rg"]}, l:[7,8],
+  a:"Landet är inte en rättsstat. Polisen och domstolarna är inte oberoende, eftersom de används för att skydda presidenten. Att dömas utan bevis bryter mot rättssäkerheten: man ska vara oskyldig tills motsatsen är bevisad och ha rätt till en rättvis rättegång. Det är också godtycke, och legalitetsprincipen bryts om ingen lag har stöd för domen. Pressfriheten och yttrandefriheten kränks, och när journalister inte kan granska makten blir det lättare för makthavarna att missbruka den. Andra journalister och medborgare blir rädda och slutar kritisera, alltså självcensur. Allt detta är typiskt för ett auktoritärt styre eller en diktatur, där makten är samlad och polisen blir ett maktmedel mot folket.",
+  p:[{t:"Inte en rättsstat", g:[["rättsstat"]]},
+     {t:"Polis och domstol är inte oberoende", g:[["oberoende","självständ","styrs","kontroll"],["polis","domstol"]]},
+     {t:"Rättssäkerhet saknas: oskyldig tills motsatsen bevisats, rättvis rättegång", g:[["rättssäker","oskyldig","rättegång","bevis"]]},
+     {t:"Godtycke eller brott mot legalitetsprincipen", g:[["godtyck","legalitet"]]},
+     {t:"Press- och yttrandefrihet kränks, ingen granskning", g:[["pressfri","yttrandefri","granska","medier","censur"]]},
+     {t:"Rädsla och självcensur", g:[["rädd","självcensur","tystna","vågar inte"]]},
+     {t:"Typiskt för auktoritärt styre eller diktatur", g:[["auktoritär","diktatur","maktmissbruk","maktmedel"]]}], need:5},
+ {c:"Om han vrider på frågorna", q:"Fall: Försäkringskassan avslår Alis ansökan om sjukpenning utan att ta reda på hur han mår, trots att hans läkarintyg saknades. Vilken princip har myndigheten brutit mot? Förklara.", r:{k:["fl"]}, l:[7],
+  a:"Myndigheten har brutit mot officialprincipen. Den betyder att myndigheten själv ansvarar för att ett ärende blir så utrett som det behöver, så att allt inte hänger på den enskilde. Försäkringskassan borde ha tagit reda på fakta, till exempel genom att be Ali om läkarintyget, innan den fattade beslut. Principen står i förvaltningslagen och är en del av rättssäkerheten. Ett beslut som fattas på för dåligt underlag kan bli fel och orättvist. Ali kan överklaga beslutet.",
+  p:[{t:"Officialprincipen", g:[["official"]]},
+     {t:"Myndigheten ansvarar själv för att ärendet blir utrett", g:[["utred","ta reda på","ansvar","undersök"]]},
+     {t:"Borde ha bett om läkarintyget innan beslutet", g:[["intyg","be om","fråga","kompletter","underlag"]]},
+     {t:"Rättssäkerhet, eller att Ali kan överklaga", g:[["rättssäker","överklag","orättvis","fel beslut"]]}], need:3},
+ {c:"Om han vrider på frågorna", q:"Fall: Polisen ska stoppa en tonåring som klottrat och slår hen med batong, fast hen redan ligger ner och har gett upp. Vilken princip bryts? Förklara.", r:{k:["fl"]}, l:[7],
+  a:"Det bryter mot proportionalitetsprincipen. Ett ingrepp mot en person får inte vara mer långtgående än vad som behövs, och det ska stå i rimlig proportion till syftet. Tonåringen hade redan gett upp, så det räckte att hålla fast och gripa hen. Att slå med batong är alldeles för mycket för ett klotter. Det är också maktmissbruk och hotar rättssäkerheten, eftersom polisen bara får använda våld när det behövs. Händelsen kan anmälas, och JO kan granska hur polisen agerar.",
+  p:[{t:"Proportionalitetsprincipen", g:[["proportional"]]},
+     {t:"Ingreppet får inte vara mer än vad som behövs", g:[["behövs","nödvändig","rimlig","för mycket","mer än","för hårt"]]},
+     {t:"Hen hade redan gett upp, mindre hade räckt", g:[["gett upp","låg ner","ligger ner","räckte","hålla fast","gripa"]]},
+     {t:"Maktmissbruk eller rättssäkerhet, kan anmälas och granskas", g:[["maktmissbruk","rättssäker","anmäl","=jo","granska"]]}], need:3},
+ {c:"Om han vrider på frågorna", q:"Varför räcker det inte med fria val för att ett land ska vara en demokrati?", r:{k:["rd","bg"]}, l:[3,7],
+  a:"Val är viktiga, men de räcker inte. För att valen ska vara fria på riktigt måste människor ha yttrandefrihet, pressfrihet, mötesfrihet och föreningsfrihet, så att de kan få veta vad som händer, bilda partier och kritisera makthavarna. Det måste finnas pluralism, alltså en opposition som kan ställa upp på lika villkor. Det behövs också en rättsstat med oberoende domstolar och polis, så att makthavarna inte kan förfölja kritiker. Maktdelning och granskning från medier och JO hindrar att makten missbrukas mellan valen. Och minoriteter måste skyddas, annars kan en majoritet köra över dem, så kallat majoritetstyranni. Det är skillnaden mellan en ren valdemokrati och en liberal demokrati. Flera auktoritära länder håller val, men där kan oppositionen inte delta på lika villkor och medierna är kontrollerade.",
+  p:[{t:"Kräver yttrande-, press- och mötesfrihet", g:[["yttrandefri","pressfri","mötesfri","föreningsfri","rättighet"]]},
+     {t:"Pluralism: opposition som kan ställa upp på lika villkor", g:[["pluralism","opposition","flera partier","lika villkor","alternativ"]]},
+     {t:"Rättsstat med oberoende domstolar", g:[["rättsstat","domstol","rättssäker"]]},
+     {t:"Maktdelning och granskning mellan valen", g:[["maktdeln","granska","medier","mellan valen","=jo"]]},
+     {t:"Skydd för minoriteter, mot majoritetstyranni", g:[["minoritet","majoritetstyranni"]]},
+     {t:"Valdemokrati jämfört med liberal demokrati, eller auktoritära länder med val", g:[["liberal","valdemokrati","auktoritär","diktatur","ryssland"]]}], need:4},
+ {c:"Om han vrider på frågorna", q:"Jämför hur makten kontrolleras i en demokrati och i en diktatur.", r:{k:["rd"]}, l:[6,8],
+  a:"I en demokrati kontrolleras makten på flera sätt. Folket kan rösta bort makthavarna i fria val. Makten är delad mellan riksdag, regering och domstolar, och domstolarna och polisen är oberoende. Fria medier granskar makthavarna, och JO, Riksrevisionen och KU kontrollerar att lagar och regler följs. Offentlighetsprincipen gör att medborgarna kan läsa allmänna handlingar. I en diktatur är makten samlad hos en person eller ett parti, och ingen kan kontrollera den. Det finns inga fria val. Makthavarna styr polisen, domstolarna och medierna och använder censur och propaganda för att hindra kritik. Den som protesterar riskerar fängelse. Därför blir maktmissbruk och korruption vanligare i diktaturer, medan demokratier har sätt att upptäcka och rätta till dem.",
+  p:[{t:"Demokrati: val där makthavare kan röstas bort", g:[["val","rösta bort"]]},
+     {t:"Demokrati: maktdelning och oberoende domstolar", g:[["maktdeln","domstol","oberoende","delad"]]},
+     {t:"Demokrati: fria medier och granskare som JO", g:[["medier","media","press","=jo","riksrevision","=ku","granska"]]},
+     {t:"Diktatur: makten samlad, inga fria val", g:[["samlad","en person","ett parti","inga fria val","maktkoncentration"]]},
+     {t:"Diktatur: styr polis, domstolar och medier, censur och propaganda", g:[["censur","propaganda","styr polis","kontroller","fängsla","förfölj"]]},
+     {t:"Slutsats: maktmissbruk och korruption vanligare i diktatur", g:[["maktmissbruk","korrupt","slutsats","därför","rätta till"]]}], need:4},
+ {c:"Om han vrider på frågorna", q:"Hur kan lobbyism och propaganda bidra till ett demokratiskt underskott?", r:{k:["bg"],u:[2,3]}, l:[9],
+  a:"Ett demokratiskt underskott är när medborgarna har mindre inflytande och insyn än de borde. Lobbyism kan bidra till det när grupper med mycket pengar får mer inflytande över besluten än vanliga medborgare, och när påverkan sker bakom stängda dörrar utan insyn. Då speglar besluten inte hela folkets vilja. Propaganda kan bidra genom att människor får felaktig eller ensidig information. Då kan de inte bilda sig en egen åsikt och rösta på riktiga grunder, och förtroendet för politiken minskar, så att färre deltar. I båda fallen blir folkstyret svagare, även om det fortfarande hålls val. Motmedel är insyn i vem som påverkar politiken, fria och granskande medier, och källkritik.",
+  p:[{t:"Förklarar demokratiskt underskott", g:[["inflytande","insyn"]]},
+     {t:"Lobbyism: pengar ger vissa mer inflytande", g:[["lobby"],["pengar","rik","inflytande","resurs","mer makt"]]},
+     {t:"Lobbyism: påverkan utan insyn", g:[["insyn","stängda dörrar","dold","hemlig","öppen"]]},
+     {t:"Propaganda: felaktig information, kan inte bilda egen åsikt", g:[["propaganda"],["felaktig","falsk","ensidig","åsikt","vilseled","lögn"]]},
+     {t:"Förtroendet och deltagandet minskar", g:[["förtroende","deltar","röstar","lita"]]},
+     {t:"Motmedel: insyn, fria medier, källkritik", g:[["källkritik","fria medier","insyn","granska","öppenhet"]]}], need:4}
+];
+
 /* ===================== HJÄLP ===================== */
 const LS = "sh-demokrati-";
 const load = (k,d) => { try{ const v = localStorage.getItem(LS+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } };
@@ -908,6 +1083,12 @@ function showTab(id){
   window.scrollTo({top:0});
 }
 document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g) showTab(g.dataset.go); });
+function openTopic(t){
+  showTab('las');
+  const d=document.querySelectorAll('#topics details.topic')[t];
+  if(d){ d.open=true; setTimeout(()=>d.scrollIntoView({block:'start'}),60); }
+}
 
 /* ===================== LÄS ===================== */
 document.getElementById('topics').innerHTML = TOPICS.map((t,i)=>
@@ -962,6 +1143,7 @@ function sqHTML(s,i,n,label,showLabel,ph){
       ${urBtns(s.r)}
       <textarea aria-label="Ditt svar: ${esc(label)}" placeholder="${ph}">${esc(n.t||'')}</textarea>
       <div class="row"><button class="btn primary" data-act="grade">${n.g?'Rätta igen':'Rätta'}</button><button class="btn" data-act="show">${n.open?'Dölj svaret':showLabel}</button></div>
+      ${s.l?`<p class="small" style="margin:8px 0 0">Läs om det: ${s.l.map(t=>`<button class="lnk" data-act="las" data-t="${t}">${t+1}. ${TOPICS[t].t}</button>`).join(', ')}</p>`:''}
       ${n.err?`<div class="fb"><p style="margin:0">${esc(n.err)}</p></div>`:''}
       ${n.g?`<div class="fb"><p class="verdict v${v}">${VERD[v]}</p>
         <p class="small" style="margin:0 0 4px">Det här ska finnas med, minst ${needOf(s)} av ${s.p.length}. Har du skrivit något med egna ord, bocka i det själv.</p>
@@ -977,6 +1159,7 @@ function wireList(el, DATA, notesRef, keyFn, save, render){
   el.addEventListener('click',e=>{
     const card=e.target.closest('.sq'); if(!card) return;
     const i=+card.dataset.i, k=keyFn(i), act=e.target.dataset.act; if(!act) return;
+    if(act==='las'){ openTopic(+e.target.dataset.t); return; }
     const N=notesRef(); N[k]=N[k]||{};
     if(act==='show'){ N[k].open=!N[k].open; }
     if(act==='grade'){
@@ -993,6 +1176,22 @@ function wireList(el, DATA, notesRef, keyFn, save, render){
     const i=+e.target.closest('.sq').dataset.i, k=keyFn(i), j=+e.target.dataset.j;
     const N=notesRef(); const c=new Set(N[k].c||[]); e.target.checked?c.add(j):c.delete(j); N[k].c=[...c].sort((a,b)=>a-b); save(); render();
   });
+}
+
+/* ===================== PROVET ===================== */
+let pnotes = load('pnotes', {});
+const saveP = ()=>store('pnotes',pnotes);
+const pkey = i => 'p'+(i+1);
+const pDone = i => { const n=pnotes[pkey(i)]; return !!(n && n.g && verdictOf(PROV[i], n.c||[])===0); };
+const pl=document.getElementById('plist');
+function renderP(){
+  let html='', prev='';
+  PROV.forEach((s,i)=>{
+    if(s.c!==prev){ html+=`<h3 class="sub">${s.c}</h3><p class="small">${PROV_DEL[s.c]}</p>`; prev=s.c; }
+    html+=sqHTML(s,i,pnotes[pkey(i)]||{},`Provfråga ${i+1}`,'Visa ett bra svar','Skriv som på provet …');
+  });
+  pl.innerHTML=html;
+  document.getElementById('pprog').textContent = `${PROV.filter((s,i)=>pDone(i)).length} av ${PROV.length} provfrågor är rätt.`;
 }
 
 /* ===================== FRÅGOR ===================== */
@@ -1033,6 +1232,9 @@ function renderR(){
 wireList(rl, REASON, ()=>rnotes, rkey, saveR, renderR);
 document.getElementById('rreset').onclick=()=>{ rnotes={}; saveR(); renderR(); };
 renderR();
+wireList(pl, PROV, ()=>pnotes, pkey, saveP, renderP);
+document.getElementById('preset').onclick=()=>{ pnotes={}; saveP(); renderP(); };
+renderP();
 
 /* ===================== QUIZ ===================== */
 const QCARDS = CARDS.map((c,i)=>i).filter(i=>!CARDS[i][4]);
