@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<style>[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Pluggpodd algebra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* VOICE vardag, lugnt inför prov kvällen innan
+   IDEA samma spelare som de andra pluggpoddarna, så att den känns igen
+   PICTURE spelaren själv, fast överst, med avsnittens start som streck
+   COLOUR Marias färger: navy, guld, varmt papper
+   TYPE EB Garamond rakt igenom, formler i samma typsnitt
+   LAYOUT en kolumn: rubrik, spelare, avsnitten som kort; samma på telefon */
+:root{
+  --navy:#182851; --gold:#b4975a; --brown:#362b25; --taupe:#7c675c; --warm:#e3dedd;
+  --paper:#f7f4f2; --white:#fffdfb; --line:#d6cfcc; --hl:#efe4cf; --onnavy:#ece6df;
+  --serif:"EB Garamond", Garamond, "Garamond Premier Pro", Georgia, serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0; background:var(--paper); color:var(--brown); font-family:var(--serif); font-size:19px; line-height:1.55; overflow-x:clip}
+.wrap{max-width:720px; margin:0 auto; padding-block:2.5rem 5rem; padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.eyebrow{font-size:.85rem; color:var(--taupe)}
+h1{font-weight:500; font-size:2.4rem; line-height:1.1; color:var(--navy); margin:.3rem 0 .6rem; text-wrap:balance}
+.lede{color:var(--taupe); margin:0 0 1.6rem; max-width:60ch}
+.player{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--navy); color:#fff; border-radius:10px; padding:.9rem 1rem; display:flex; flex-wrap:wrap; gap:.6rem .8rem; align-items:center; margin-bottom:1.6rem; box-shadow:0 6px 20px rgba(24,40,81,.18)}
+.player .now{flex:1 1 100%; font-size:.95rem; color:var(--onnavy); min-height:1.4em}
+.player .now strong{color:var(--gold); font-weight:600}
+.ctrls{display:flex; flex-wrap:wrap; gap:.5rem .6rem; align-items:center; flex:1 1 100%}
+.player button{font-family:inherit; font-size:1rem; border-radius:999px; border:1px solid var(--gold); background:transparent; color:#fff; padding:.35rem 1rem; cursor:pointer; min-height:2.4rem}
+.player button.primary{background:var(--gold); color:var(--navy); font-weight:600; min-width:6.2rem}
+.player label{font-size:.9rem; color:var(--onnavy); display:flex; align-items:center; gap:.4rem}
+.player select{font-family:inherit; font-size:16px; border-radius:6px; border:1px solid var(--gold); background:var(--navy); color:#fff; padding:.2rem .4rem}
+button:focus-visible, select:focus-visible, .bar:focus-visible, .line:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.bar-wrap{flex:1 1 100%; display:flex; align-items:center; gap:.6rem; margin-top:.2rem}
+.t{font-size:.9rem; color:var(--onnavy); min-width:2.9rem; text-align:center; font-variant-numeric:tabular-nums; white-space:nowrap}
+.bar{position:relative; flex:1; height:10px; border-radius:99px; background:rgba(255,255,255,.18); cursor:pointer; touch-action:none}
+.bar::before{content:""; position:absolute; left:0; right:0; top:-12px; bottom:-12px}
+.fill{position:absolute; left:0; top:0; bottom:0; width:0; border-radius:99px; background:var(--gold)}
+.ticks span{position:absolute; top:-3px; width:2px; height:16px; background:rgba(255,255,255,.6); margin-left:-1px}
+.ticks span.voice{background:var(--gold); width:3px; height:20px; top:-5px}
+.knob{position:absolute; top:50%; left:0; width:20px; height:20px; margin:-10px 0 0 -10px; border-radius:50%; background:#fff; border:3px solid var(--gold); box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.resume{flex:1 1 100%; font-size:.95rem; color:var(--onnavy); display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .6rem}
+.tip{font-size:.95rem; color:var(--taupe); margin:-.6rem 0 1rem}
+.warn{font-size:.95rem; color:var(--navy); background:var(--hl); border-radius:8px; padding:.6rem .8rem; margin:0 0 1.2rem}
+.ep{background:var(--white); border:1px solid var(--line); border-radius:10px; margin-bottom:.9rem; overflow:hidden}
+.ep.playing{border-color:var(--gold); box-shadow:0 0 0 2px rgba(180,151,90,.25)}
+.ep-head{display:flex; align-items:center; gap:.9rem; padding:.9rem 1rem}
+.ep-play{flex-shrink:0; width:2.8rem; height:2.8rem; border-radius:50%; border:none; background:var(--navy); color:var(--gold); font-size:1rem; cursor:pointer}
+.ep.playing .ep-play{background:var(--gold); color:var(--navy)}
+.ep-titles{flex:1; min-width:0}
+.ep-num{font-size:.85rem; color:var(--taupe)}
+.ep h2{margin:.05rem 0 0; font-weight:600; font-size:1.3rem; color:var(--navy); line-height:1.2; text-wrap:balance}
+.ep-sub{font-size:.95rem; color:var(--taupe); font-style:italic}
+.ep-ref{font-size:.95rem; color:var(--navy); margin-top:.25rem; overflow-wrap:anywhere}
+.ep-toggle{flex-shrink:0; font-family:inherit; font-size:.95rem; border-radius:999px; border:1px solid var(--navy); background:var(--white); color:var(--navy); padding:.25rem .8rem; cursor:pointer; min-height:2.2rem}
+.nw{white-space:nowrap}
+.ep-text{padding:0 1.2rem 1rem 4.7rem}
+.line{margin:0 0 .7rem; border-radius:4px; padding:.1rem .3rem; cursor:pointer; transition:background .2s}
+.line:hover{background:var(--warm)}
+.line.speaking{background:var(--hl); color:var(--navy)}
+.line.q{font-weight:600; color:var(--navy)}
+footer{margin-top:2rem; font-size:.95rem; color:var(--taupe)}
+@media (max-width:520px){
+  h1{font-size:2rem}
+  .ep-text{padding-left:1.2rem}
+  .ep-head{flex-wrap:wrap}
+  .ep-titles{flex:1 1 calc(100% - 4rem)}
+  .ep-toggle{margin-left:3.7rem}
+  .player button{padding:.35rem .8rem}
+}
+@media (prefers-reduced-motion:reduce){ .line{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">Matte 1b · Tankekartan Algebra, s. 114 · Prov fredag 27 november</div>
+<h1>Pluggpodd algebra</h1>
+<p class="lede">Tio korta avsnitt, under tjugo minuter totalt, som följer tankekartan Algebra ruta för ruta. Du behöver inte räkna något, bara lyssna. Avsnitt 1–3 är inlästa. Från avsnitt 4 läser telefonens egen svenska röst, och det sker automatiskt.</p>
+
+<div class="player" role="region" aria-label="Spelare">
+  <audio id="audio" preload="metadata" src="podd-del1.mp3"></audio>
+  <div class="now" id="now">Redo. Tryck på Spela, eller starta från ett avsnitt nedan.</div>
+  <div class="ctrls">
+    <button type="button" class="primary" id="play" aria-label="Spela">▶ Spela</button>
+    <button type="button" id="back" aria-label="Förra meningen">↺ Mening</button>
+    <button type="button" id="next" aria-label="Nästa avsnitt">Nästa ⏭</button>
+    <label for="rate">Hastighet <select id="rate"><option value="0.85">0,85×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select></label>
+  </div>
+  <div class="bar-wrap">
+    <span class="t" id="cur">0:00</span>
+    <div class="bar" id="bar" role="slider" tabindex="0" aria-label="Position i podden" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">
+      <div class="fill" id="fill"></div><div class="ticks" id="ticks"></div><div class="knob" id="knob"></div>
+    </div>
+    <span class="t" id="dur">0:00</span>
+  </div>
+  <div class="resume" id="resume" hidden></div>
+</div>
+<p class="tip">Från avsnitt 4 behöver skärmen vara tänd, annars tystnar telefonens röst. Det guldfärgade strecket visar var den rösten tar över. Tryck på en mening i texten för att hoppa dit.</p>
+<p class="warn" id="warn" hidden></p>
+
+<div id="eps"></div>
+
+<footer>Avsnitt 1–3 är upplästa med en AI-röst från HeyGen. Avsnitt 4–10 läses av telefonens egen röst, så uttalet beror på telefonen. Under varje avsnitt står formlerna det handlar om, och texten finns under Visa text. Byggd från tankekartan Algebra på s. 114 i matteboken.</footer>
+</div>
+
+<script>
+{
+const D = {"eps":[{"t":"Algebra","sub":"Uttryck, ekvationer, olikheter och formler","ref":"3x + 5  ·  3x + 5 = 20  ·  3x + 5 > 20  ·  A = b · h","p":[["Hej och välkommen till pluggpodden om algebra, i Matte ett b.","Hej och välkommen till pluggpodden om algebra, i Matte ett b.","intro"],["Podden följer tankekartan Algebra på sidan hundrafjorton i boken, ruta för ruta.","Podden följer tankekartan Algebra på sidan 114 i boken, ruta för ruta.","intro"],["Du behöver inte räkna någonting. Lyssna, känn igen orden och häng med i exemplen.","Du behöver inte räkna någonting. Lyssna, känn igen orden och häng med i exemplen.","intro"],["Avsnitt ett. Algebra.","","head"],["Algebra är matematik där bokstäver står för tal.","Algebra är matematik där bokstäver står för tal.","line"],["Tankekartan delar in algebran i fyra delar: uttryck, ekvationer, olikheter och formler.","Tankekartan delar in algebran i fyra delar: uttryck, ekvationer, olikheter och formler.","line"],["Ett enkelt sätt att skilja dem åt är att titta på tecknet i mitten.","Ett enkelt sätt att skilja dem åt är att titta på tecknet i mitten.","line"],["Ett uttryck har inget likhetstecken, till exempel tre x plus fem.","Ett uttryck har inget likhetstecken, till exempel 3x + 5.","line"],["Ett uttryck kan du förenkla eller räkna ut, men inte lösa.","Ett uttryck kan du förenkla eller räkna ut, men inte lösa.","line"],["En ekvation har ett likhetstecken, till exempel tre x plus fem är lika med tjugo.","En ekvation har ett likhetstecken, till exempel 3x + 5 = 20.","line"],["En ekvation löser du, och svaret är oftast ett eller några få tal.","En ekvation löser du, och svaret är oftast ett eller några få tal.","line"],["En olikhet har ett olikhetstecken, till exempel tre x plus fem är större än tjugo.","En olikhet har ett olikhetstecken, till exempel 3x + 5 > 20.","line"],["Den löser du också, men då blir svaret oändligt många tal.","Den löser du också, men då blir svaret oändligt många tal.","line"],["En formel beskriver ett samband mellan storheter, till exempel att arean av en rektangel är basen gånger höjden.","En formel beskriver ett samband mellan storheter, till exempel att arean av en rektangel är basen gånger höjden.","line"],["Mitt i tankekartan står matematiska modeller. Där används algebran för att lösa verkliga problem.","Mitt i tankekartan står matematiska modeller. Där används algebran för att lösa verkliga problem.","line"]],"mode":"audio","s":[0.66,4.33,9.53,14.5,16.8,19.9,26.38,30.08,34.64,38.49,44.0,48.81,54.78,58.77,66.16],"st":0.41},{"t":"Uttryck","sub":"Variabel, koefficient, konstant, förenkla, faktorisera och förkorta","ref":"4x + 3 − x + 7 = 3x + 10  ·  6x + 9 = 3(2x + 3)  ·  x² + 5x = x(x + 5)","p":[["Avsnitt två. Uttryck.","","head"],["Vi tar orden i rutan Uttryck ett i taget.","Vi tar orden i rutan Uttryck ett i taget.","line"],["En variabel är en bokstav som står för ett tal som kan variera.","En variabel är en bokstav som står för ett tal som kan variera.","line"],["I uttrycket tre x plus fem är x variabeln.","I uttrycket 3x + 5 är x variabeln.","line"],["Delarna som skiljs åt av plus och minus kallas termer. Tre x är en term och fem är en term.","Delarna som skiljs åt av plus och minus kallas termer. 3x är en term och 5 är en term.","line"],["Koefficienten är talet framför variabeln. I tre x är koefficienten tre.","Koefficienten är talet framför variabeln. I 3x är koefficienten 3.","line"],["Står det bara x är koefficienten ett, och står det minus x är den minus ett.","Står det bara x är koefficienten 1, och står det −x är den −1.","line"],["En konstant är en term utan variabel. Den ändras aldrig. I tre x plus fem är fem konstanten.","En konstant är en term utan variabel. Den ändras aldrig. I 3x + 5 är 5 konstanten.","line"],["Att förenkla betyder att skriva uttrycket så kort som möjligt, utan att ändra värdet.","Att förenkla betyder att skriva uttrycket så kort som möjligt, utan att ändra värdet.","line"],["Du slår ihop termer av samma sort, x-termer för sig och konstanter för sig.","Du slår ihop termer av samma sort, x-termer för sig och konstanter för sig.","line"],["Fyra x plus tre minus x plus sju blir tre x plus tio.","4x + 3 − x + 7 blir 3x + 10.","line"],["Står det en parentes multiplicerar du in först. Två gånger parentesen x plus fyra blir två x plus åtta.","Står det en parentes multiplicerar du in först. 2(x + 4) blir 2x + 8.","line"],["Och står det ett minustecken framför en parentes byter allt inuti tecken. Tio minus parentesen x minus tre blir tio minus x plus tre, alltså tretton minus x.","Och står det ett minustecken framför en parentes byter allt inuti tecken. 10 − (x − 3) blir 10 − x + 3, alltså 13 − x.","line"],["Att faktorisera, eller bryta ut, är motsatsen till att multiplicera in.","Att faktorisera, eller bryta ut, är motsatsen till att multiplicera in.","line"],["Du letar efter en faktor som finns i alla termer och sätter den framför en parentes.","Du letar efter en faktor som finns i alla termer och sätter den framför en parentes.","line"],["Sex x plus nio blir tre gånger parentesen två x plus tre, eftersom tre går jämnt upp i både sex och nio.","6x + 9 blir 3(2x + 3), eftersom 3 går jämnt upp i både 6 och 9.","line"],["x i kvadrat plus fem x blir x gånger parentesen x plus fem, eftersom båda termerna innehåller x.","x² + 5x blir x(x + 5), eftersom båda termerna innehåller x.","line"],["Du kontrollerar en faktorisering genom att multiplicera in igen.","Du kontrollerar en faktorisering genom att multiplicera in igen.","line"],["Att förkorta betyder att dividera täljaren och nämnaren med samma faktor.","Att förkorta betyder att dividera täljaren och nämnaren med samma faktor.","line"],["I ett bråk med bokstäver faktoriserar du först. Sex x plus nio, delat med tre, blir tre gånger parentesen två x plus tre, delat med tre.","I ett bråk med bokstäver faktoriserar du först. (6x + 9)/3 blir 3(2x + 3)/3.","line"],["Treorna tar ut varandra, och kvar blir två x plus tre.","Treorna tar ut varandra, och kvar blir 2x + 3.","line"],["Här finns en vanlig fälla. Du får bara stryka faktorer, aldrig enskilda termer.","Här finns en vanlig fälla. Du får bara stryka faktorer, aldrig enskilda termer.","line"],["x plus fem, delat med fem, är alltså inte x plus ett.","(x + 5)/5 är alltså inte x + 1.","line"]],"mode":"audio","s":[73.85,76.02,78.67,82.46,85.63,92.71,97.89,102.97,110.54,115.66,120.43,125.12,132.01,142.23,147.48,152.12,159.91,167.33,171.75,176.35,187.52,191.49,197.06],"st":73.6},{"t":"Ekvationer, del ett","sub":"Likhet, obekant, VL = HL, balansmetoden, rot och prövning","ref":"3x + 5 = 20  →  3x = 15  →  x = 5  ·  Prövning: VL = 3 · 5 + 5 = 20 = HL","p":[["Avsnitt tre. Ekvationer, del ett.","","head"],["En ekvation är en likhet.","En ekvation är en likhet.","line"],["Likhetstecknet betyder att det som står till vänster är lika mycket värt som det som står till höger.","Likhetstecknet betyder att det som står till vänster är lika mycket värt som det som står till höger.","line"],["Vänster sida kallas vänsterledet, förkortat V L. Höger sida kallas högerledet, förkortat H L.","Vänster sida kallas vänsterledet, förkortat VL. Höger sida kallas högerledet, förkortat HL.","line"],["En ekvation säger alltså att V L är lika med H L.","En ekvation säger alltså att VL = HL.","line"],["Det okända talet kallas den obekanta. Oftast heter den x.","Det okända talet kallas den obekanta. Oftast heter den x.","line"],["För att lösa en ekvation använder du balansmetoden. Det betyder att du gör likadant i båda leden.","För att lösa en ekvation använder du balansmetoden. Det betyder att du gör likadant i båda leden.","line"],["Tänk dig en våg i balans. Lägger du till eller tar bort lika mycket på båda sidor väger den fortfarande jämnt.","Tänk dig en våg i balans. Lägger du till eller tar bort lika mycket på båda sidor väger den fortfarande jämnt.","line"],["Du får addera, subtrahera, multiplicera och dividera med samma tal i båda leden. Det enda du aldrig får göra är att dividera med noll.","Du får addera, subtrahera, multiplicera och dividera med samma tal i båda leden. Det enda du aldrig får göra är att dividera med noll.","line"],["Ett exempel: tre x plus fem är lika med tjugo.","Ett exempel: 3x + 5 = 20.","line"],["Subtrahera fem i båda leden, så får du tre x är lika med femton.","Subtrahera 5 i båda leden, så får du 3x = 15.","line"],["Dividera båda leden med tre, så får du x är lika med fem.","Dividera båda leden med 3, så får du x = 5.","line"],["Det värde som gör likheten sann kallas lösningen, eller roten. Rot och lösning betyder samma sak.","Det värde som gör likheten sann kallas lösningen, eller roten. Rot och lösning betyder samma sak.","line"],["Sist kommer prövning. Du sätter in lösningen i den ursprungliga ekvationen och räknar ut V L och H L var för sig.","Sist kommer prövning. Du sätter in lösningen i den ursprungliga ekvationen och räknar ut VL och HL var för sig.","line"],["Tre gånger fem plus fem är tjugo, och H L är tjugo. Leden är lika, så lösningen stämmer.","3 · 5 + 5 = 20, och HL är 20. Leden är lika, så lösningen stämmer.","line"],["Står x på båda sidor samlar du först alla x i ett av leden.","Står x på båda sidor samlar du först alla x i ett av leden.","line"],["Sju x minus fyra är lika med tre x plus tolv. Subtrahera tre x i båda leden, så blir det fyra x minus fyra är lika med tolv.","7x − 4 = 3x + 12. Subtrahera 3x i båda leden, så blir det 4x − 4 = 12.","line"],["Addera fyra, så blir fyra x lika med sexton, och x är lika med fyra.","Addera 4, så blir 4x = 16, och x = 4.","line"],["Alla de här ekvationerna är förstagradsekvationer. Det betyder att x bara står i första potens, utan någon exponent.","Alla de här ekvationerna är förstagradsekvationer. Det betyder att x bara står i första potens, utan någon exponent.","line"]],"mode":"audio","s":[202.75,206.38,208.38,213.91,220.57,224.5,228.56,234.7,241.51,251.05,254.81,259.65,264.13,270.92,277.93,284.31,288.53,298.18,303.59],"st":202.5},{"t":"Ekvationer, del två","sub":"Andragrads-, tredjegrads- och potensekvationer","ref":"x² = 49 → x = ±7  ·  x² − 5x = 0 → x = 0 eller x = 5  ·  x³ = −8 → x = −2  ·  x⁴ = 81 → x = ±3","p":[["Avsnitt fyra. Ekvationer, del två.","","head"],["Graden på en ekvation är den högsta exponenten som x har.","Graden på en ekvation är den högsta exponenten som x har.","line"],["I en andragradsekvation är den högsta exponenten två. Där står x i kvadrat.","I en andragradsekvation är den högsta exponenten två. Där står x i kvadrat.","line"],["Ta x i kvadrat är lika med fyrtionio.","Ta x² = 49.","line"],["Sju gånger sju är fyrtionio. Men minus sju gånger minus sju är också fyrtionio, eftersom minus gånger minus blir plus.","7 · 7 = 49. Men (−7) · (−7) är också 49, eftersom minus gånger minus blir plus.","line"],["Ekvationen har därför två lösningar: x är lika med plus minus sju.","Ekvationen har därför två lösningar: x = ±7.","line"],["x i kvadrat är lika med noll har bara en lösning, noll.","x² = 0 har bara en lösning, 0.","line"],["Och x i kvadrat är lika med minus nio saknar lösning, eftersom inget tal i kvadrat blir negativt.","Och x² = −9 saknar lösning, eftersom inget tal i kvadrat blir negativt.","line"],["Ibland behöver du faktorisera. Ta x i kvadrat minus fem x är lika med noll.","Ibland behöver du faktorisera. Ta x² − 5x = 0.","line"],["Bryt ut x, så står det x gånger parentesen x minus fem är lika med noll.","Bryt ut x, så står det x(x − 5) = 0.","line"],["En produkt är noll bara om någon av faktorerna är noll. Alltså är x lika med noll eller x lika med fem.","En produkt är noll bara om någon av faktorerna är noll. Alltså är x = 0 eller x = 5.","line"],["I en tredjegradsekvation är den högsta exponenten tre.","I en tredjegradsekvation är den högsta exponenten tre.","line"],["Ta x upphöjt till tre är lika med sextiofyra. Fyra gånger fyra gånger fyra är sextiofyra, så x är lika med fyra.","Ta x³ = 64. 4 · 4 · 4 = 64, så x = 4.","line"],["Här finns bara en lösning, eftersom minus fyra upphöjt till tre blir minus sextiofyra.","Här finns bara en lösning, eftersom (−4)³ blir −64.","line"],["Det gör att även negativa tal går bra. x upphöjt till tre är lika med minus åtta har lösningen x är lika med minus två.","Det gör att även negativa tal går bra. x³ = −8 har lösningen x = −2.","line"],["En potensekvation har formen x upphöjt till n är lika med a. Andra- och tredjegradsekvationerna du just hörde är exempel på potensekvationer.","En potensekvation har formen xⁿ = a. Andra- och tredjegradsekvationerna du just hörde är exempel på potensekvationer.","line"],["Det finns en regel för hur många lösningar en potensekvation har.","Det finns en regel för hur många lösningar en potensekvation har.","line"],["Är exponenten udda finns alltid precis en lösning.","Är exponenten udda finns alltid precis en lösning.","line"],["Är exponenten jämn och a positivt finns två lösningar, en positiv och en negativ.","Är exponenten jämn och a positivt finns två lösningar, en positiv och en negativ.","line"],["Är exponenten jämn och a negativt saknas lösning.","Är exponenten jämn och a negativt saknas lösning.","line"],["x upphöjt till fyra är lika med åttioett har alltså två lösningar, x är lika med plus minus tre.","x⁴ = 81 har alltså två lösningar, x = ±3.","line"]],"mode":"tts"},{"t":"Rotuttryck","sub":"Kvadratroten, tredjeroten och n:te roten","ref":"√49 = 7  ·  ∛64 = 4  ·  ∛(−8) = −2  ·  ⁴√81 = 3  ·  ⁿ√a = a^(1/n)","p":[["Avsnitt fem. Rotuttryck.","","head"],["Rötterna är verktyget som löser potensekvationer. En rot tar dig tillbaka från potensen till talet.","Rötterna är verktyget som löser potensekvationer. En rot tar dig tillbaka från potensen till talet.","line"],["Kvadratroten ur a skrivs med ett rottecken. Det är det tal som gånger sig självt blir a.","Kvadratroten ur a skrivs med ett rottecken. Det är det tal som gånger sig självt blir a.","line"],["Kvadratroten ur fyrtionio är sju, och kvadratroten ur hundrafyrtiofyra är tolv.","√49 = 7 och √144 = 12.","line"],["Kvadratroten är aldrig negativ, och kvadratroten ur ett negativt tal kan du inte räkna ut.","Kvadratroten är aldrig negativ, och kvadratroten ur ett negativt tal kan du inte räkna ut.","line"],["Därför skriver du plus minus framför roten när du löser x i kvadrat är lika med a. Då blir x lika med plus minus roten ur a.","Därför skriver du ± framför roten när du löser x² = a. Då blir x = ±√a.","line"],["Tredje roten ur a kallas också kubikroten ur a. Den skrivs med en liten trea vid rottecknet.","Tredje roten ur a kallas också kubikroten ur a. Den skrivs med en liten trea vid rottecknet.","line"],["Det är det tal som upphöjt till tre blir a.","Det är det tal som upphöjt till tre blir a.","line"],["Tredje roten ur sextiofyra är fyra, och tredje roten ur hundratjugofem är fem.","∛64 = 4 och ∛125 = 5.","line"],["Tredje roten fungerar också för negativa tal. Tredje roten ur minus åtta är minus två.","Tredje roten fungerar också för negativa tal. ∛(−8) = −2.","line"],["Ente roten ur a skrivs med ett litet n vid rottecknet. Det är det tal som upphöjt till n blir a.","n:te roten ur a skrivs med ett litet n vid rottecknet. Det är det tal som upphöjt till n blir a.","line"],["Fjärde roten ur åttioett är tre, eftersom tre upphöjt till fyra är åttioett.","⁴√81 = 3, eftersom 3⁴ = 81.","line"],["Femte roten ur trettiotvå är två, eftersom två upphöjt till fem är trettiotvå.","⁵√32 = 2, eftersom 2⁵ = 32.","line"],["Ente roten ur a är samma sak som a upphöjt till ett delat med n. Det är så du räknar den på räknaren.","n:te roten ur a är samma sak som a^(1/n). Det är så du räknar den på räknaren.","line"],["Så här hänger det ihop med ekvationerna. x upphöjt till fem är lika med trehundra löses med femte roten ur trehundra, och det blir ungefär tre komma tretton.","Så här hänger det ihop med ekvationerna. x⁵ = 300 löses med ⁵√300, och det blir ungefär 3,13.","line"],["Och kom ihåg: med jämn exponent får du plus minus framför roten. Med udda exponent får du ett enda svar.","Och kom ihåg: med jämn exponent får du plus minus framför roten. Med udda exponent får du ett enda svar.","line"]],"mode":"tts"},{"t":"Olikheter","sub":"Olikhetstecken och intervall","ref":"<  >  ≤  ≥  ·  2x + 3 > 11 → x > 4  ·  −3x < 12 → x > −4  ·  −2 < x ≤ 5","p":[["Avsnitt sex. Olikheter.","","head"],["En olikhet jämför två uttryck som inte behöver vara lika stora.","En olikhet jämför två uttryck som inte behöver vara lika stora.","line"],["Det finns fyra olikhetstecken: mindre än, större än, mindre än eller lika med, och större än eller lika med.","Det finns fyra olikhetstecken: mindre än, större än, mindre än eller lika med, och större än eller lika med.","line"],["De två sista har ett litet streck under sig.","De två sista har ett litet streck under sig.","line"],["Ett sätt att minnas tecknen: den öppna sidan är alltid vänd mot det större talet.","Ett sätt att minnas tecknen: den öppna sidan är alltid vänd mot det större talet.","line"],["Fem är större än tre. Och minus fyra är mindre än minus ett, eftersom minus fyra ligger längre till vänster på tallinjen.","5 > 3. Och −4 < −1, eftersom −4 ligger längre till vänster på tallinjen.","line"],["Du löser en olikhet nästan som en ekvation, med balansmetoden.","Du löser en olikhet nästan som en ekvation, med balansmetoden.","line"],["Två x plus tre är större än elva. Subtrahera tre i båda leden, så får du två x är större än åtta.","2x + 3 > 11. Subtrahera 3 i båda leden, så får du 2x > 8.","line"],["Dividera med två, så får du x är större än fyra.","Dividera med 2, så får du x > 4.","line"],["Svaret är inte ett enda tal, utan alla tal som är större än fyra.","Svaret är inte ett enda tal, utan alla tal som är större än fyra.","line"],["Men en regel skiljer olikheter från ekvationer. Multiplicerar eller dividerar du med ett negativt tal måste du vända på olikhetstecknet.","Men en regel skiljer olikheter från ekvationer. Multiplicerar eller dividerar du med ett negativt tal måste du vända på olikhetstecknet.","line"],["Minus tre x är mindre än tolv. Dividera båda leden med minus tre och vänd tecknet. Då blir x större än minus fyra.","−3x < 12. Dividera båda leden med −3 och vänd tecknet. Då blir x > −4.","line"],["Pröva med noll, som är större än minus fyra. Minus tre gånger noll är noll, och noll är mindre än tolv. Det stämmer.","Pröva med 0, som är större än −4. −3 · 0 = 0, och 0 < 12. Det stämmer.","line"],["Ett intervall är alla tal mellan två gränser.","Ett intervall är alla tal mellan två gränser.","line"],["Minus två är mindre än x, som är mindre än eller lika med fem. Det betyder alla tal mellan minus två och fem, där fem är med men minus två inte är det.","−2 < x ≤ 5 betyder alla tal mellan −2 och 5, där 5 är med men −2 inte är det.","line"],["På en tallinje ritar du en ofylld ring vid en gräns som inte är med, och en fylld prick vid en gräns som är med.","På en tallinje ritar du en ofylld ring vid en gräns som inte är med, och en fylld prick vid en gräns som är med.","line"],["Intervall kan också skrivas med hakparenteser. En hakparentes som är vänd utåt, bort från intervallet, betyder att gränsen inte är med.","Intervall kan också skrivas med hakparenteser. En hakparentes som är vänd utåt, bort från intervallet, betyder att gränsen inte är med.","line"]],"mode":"tts"},{"t":"Formler","sub":"Samband mellan storheter, lösa ut variabler och mönster","ref":"s = v · t  →  t = s/v  ·  K = 45 + 12x  ·  A = b · h/2  →  h = 2A/b","p":[["Avsnitt sju. Formler.","","head"],["En formel beskriver ett samband mellan storheter.","En formel beskriver ett samband mellan storheter.","line"],["En storhet är något som går att mäta, till exempel sträcka, tid, pris eller area.","En storhet är något som går att mäta, till exempel sträcka, tid, pris eller area.","line"],["Sträckan är lika med hastigheten gånger tiden. Med bokstäver blir det s är lika med v gånger t.","Sträckan är lika med hastigheten gånger tiden. Med bokstäver blir det s = v · t.","line"],["En taxiresa kan kosta fyrtiofem kronor i startavgift och tolv kronor per kilometer. Formeln blir K är lika med fyrtiofem plus tolv x.","En taxiresa kan kosta 45 kr i startavgift och 12 kr per kilometer. Formeln blir K = 45 + 12x.","line"],["Fyrtiofem är den fasta avgiften, tolv är priset per kilometer, x är antal kilometer och K är kostnaden.","45 är den fasta avgiften, 12 är priset per kilometer, x är antal kilometer och K är kostnaden.","line"],["Du använder en formel genom att sätta in det du vet. Tio kilometer kostar fyrtiofem plus hundratjugo, alltså hundrasextiofem kronor.","Du använder en formel genom att sätta in det du vet. 10 km kostar 45 + 120, alltså 165 kr.","line"],["Att lösa ut en variabel betyder att skriva om formeln så att en annan bokstav står ensam.","Att lösa ut en variabel betyder att skriva om formeln så att en annan bokstav står ensam.","line"],["Det gör du med balansmetoden, precis som i en ekvation.","Det gör du med balansmetoden, precis som i en ekvation.","line"],["Ur s är lika med v gånger t löser du ut t genom att dividera båda leden med v. Då blir t lika med s delat med v.","Ur s = v · t löser du ut t genom att dividera båda leden med v. Då blir t = s/v.","line"],["Arean av en triangel är basen gånger höjden delat med två. Vill du lösa ut höjden multiplicerar du båda leden med två och dividerar med basen.","Arean av en triangel är basen gånger höjden delat med två. Vill du lösa ut höjden multiplicerar du båda leden med två och dividerar med basen.","line"],["Då blir h lika med två A delat med b.","Då blir h = 2A/b.","line"],["Formler kan också beskriva mönster. Får varje ny figur fyra stickor till, och den första har fem, blir antalet stickor i figur n lika med fyra n plus ett.","Formler kan också beskriva mönster. Får varje ny figur fyra stickor till, och den första har fem, blir antalet stickor i figur n lika med 4n + 1.","line"],["Det leder oss till nästa ruta i tankekartan.","Det leder oss till nästa ruta i tankekartan.","line"]],"mode":"tts"},{"t":"Mönster","sub":"Talföljd, element, rekursiv och sluten formel, aritmetisk talföljd och summa","ref":"3, 7, 11, 15, …  ·  aₙ = aₙ₋₁ + 4, a₁ = 3  ·  aₙ = 4n − 1  ·  aₙ = a₁ + (n − 1)d  ·  Sₙ = n(a₁ + aₙ)/2","p":[["Avsnitt åtta. Mönster.","","head"],["En talföljd är tal i en bestämd ordning, till exempel tre, sju, elva, femton och så vidare.","En talföljd är tal i en bestämd ordning, till exempel 3, 7, 11, 15 och så vidare.","line"],["Varje tal i talföljden kallas ett element.","Varje tal i talföljden kallas ett element.","line"],["Det första elementet kallas a ett och det andra a två. Element nummer n kallas a n.","Det första elementet kallas a₁ och det andra a₂. Element nummer n kallas aₙ.","line"],["Det finns två sorters formler för talföljder.","Det finns två sorters formler för talföljder.","line"],["En rekursiv formel talar om hur du får nästa element från det förra.","En rekursiv formel talar om hur du får nästa element från det förra.","line"],["Här blir det: nästa element är det förra plus fyra, och det första elementet är tre.","Här blir det: nästa element är det förra plus 4, och det första elementet är 3.","line"],["En rekursiv formel behöver alltid ett startvärde. Nackdelen är att du måste gå steg för steg för att nå element nummer hundra.","En rekursiv formel behöver alltid ett startvärde. Nackdelen är att du måste gå steg för steg för att nå element nummer 100.","line"],["En sluten formel ger element nummer n direkt.","En sluten formel ger element nummer n direkt.","line"],["Här är a n lika med fyra n minus ett. Element nummer hundra blir fyrahundra minus ett, alltså trehundranittionio.","Här är aₙ = 4n − 1. Element nummer 100 blir 400 − 1, alltså 399.","line"],["Kontrollera med det första elementet. Fyra gånger ett minus ett är tre. Det stämmer.","Kontrollera med det första elementet. 4 · 1 − 1 = 3. Det stämmer.","line"],["En aritmetisk talföljd är en talföljd där skillnaden mellan två element som kommer efter varandra alltid är lika stor.","En aritmetisk talföljd är en talföljd där skillnaden mellan två element som kommer efter varandra alltid är lika stor.","line"],["Skillnaden kallas differensen och skrivs d. I tre, sju, elva är differensen fyra.","Skillnaden kallas differensen och skrivs d. I 3, 7, 11 är differensen 4.","line"],["Den slutna formeln för en aritmetisk talföljd är a n lika med a ett plus d gånger parentesen n minus ett.","Den slutna formeln för en aritmetisk talföljd är aₙ = a₁ + (n − 1) · d.","line"],["Tanken är att du börjar på det första elementet och lägger till differensen n minus ett gånger.","Tanken är att du börjar på det första elementet och lägger till differensen n minus ett gånger.","line"],["En aritmetisk summa är summan av elementen i en aritmetisk talföljd.","En aritmetisk summa är summan av elementen i en aritmetisk talföljd.","line"],["Formeln är antalet element gånger summan av det första och det sista elementet, delat med två.","Formeln är antalet element gånger summan av det första och det sista elementet, delat med två.","line"],["Summan av alla tal från ett till hundra blir hundra gånger hundraett delat med två, alltså femtusen femtio.","Summan av alla tal från 1 till 100 blir 100 · 101/2, alltså 5 050.","line"],["Det fungerar eftersom första plus sista, andra plus näst sista och så vidare alltid blir hundraett, och det finns femtio sådana par.","Det fungerar eftersom första plus sista, andra plus näst sista och så vidare alltid blir 101, och det finns 50 sådana par.","line"]],"mode":"tts"},{"t":"Matematiska modeller","sub":"Matematiska problem och metod för problemlösning","ref":"Förstå · Planera · Lös · Värdera  ·  x + 2x + (x + 120) = 840 → x = 180","p":[["Avsnitt nio. Matematiska modeller.","","head"],["Mitt i tankekartan står matematiska modeller.","Mitt i tankekartan står matematiska modeller.","line"],["En matematisk modell beskriver en verklig situation med matematik, till exempel med en formel, en ekvation eller en tabell.","En matematisk modell beskriver en verklig situation med matematik, till exempel med en formel, en ekvation eller en tabell.","line"],["Taxiformeln från förra avsnittet är en modell. Den förenklar verkligheten och stämmer bara så länge priserna är desamma.","Taxiformeln från förra avsnittet är en modell. Den förenklar verkligheten och stämmer bara så länge priserna är desamma.","line"],["Ett matematiskt problem är en uppgift där du inte direkt ser hur du ska göra.","Ett matematiskt problem är en uppgift där du inte direkt ser hur du ska göra.","line"],["Metoden för problemlösning har fyra steg.","Metoden för problemlösning har fyra steg.","line"],["Först förstår du problemet. Vad söks, och vad vet du?","Först förstår du problemet. Vad söks, och vad vet du?","line"],["Sedan gör du en plan. Du inför en variabel, ritar en figur eller ställer upp en ekvation.","Sedan gör du en plan. Du inför en variabel, ritar en figur eller ställer upp en ekvation.","line"],["Sedan genomför du planen och löser.","Sedan genomför du planen och löser.","line"],["Sist värderar du svaret. Är det rimligt, stämmer det med texten och har du rätt enhet?","Sist värderar du svaret. Är det rimligt, stämmer det med texten och har du rätt enhet?","line"],["Ett exempel. Tre kompisar delar på åttahundrafyrtio kronor.","Ett exempel. Tre kompisar delar på 840 kr.","line"],["Ali får dubbelt så mycket som Bea, och Cleo får hundratjugo kronor mer än Bea.","Ali får dubbelt så mycket som Bea, och Cleo får 120 kr mer än Bea.","line"],["Låt x vara det Bea får. Då får Ali två x och Cleo x plus hundratjugo.","Låt x vara det Bea får. Då får Ali 2x och Cleo x + 120.","line"],["Ekvationen blir x plus två x plus x plus hundratjugo är lika med åttahundrafyrtio.","Ekvationen blir x + 2x + x + 120 = 840.","line"],["Det ger fyra x plus hundratjugo är lika med åttahundrafyrtio, alltså fyra x är lika med sjuhundratjugo och x är hundraåttio.","Det ger 4x + 120 = 840, alltså 4x = 720 och x = 180.","line"],["Bea får hundraåttio kronor, Ali trehundrasextio och Cleo trehundra.","Bea får 180 kr, Ali 360 kr och Cleo 300 kr.","line"],["Värdera: tillsammans blir det åttahundrafyrtio. Svaret är rimligt.","Värdera: tillsammans blir det 840 kr. Svaret är rimligt.","line"]],"mode":"tts"},{"t":"Snabbförhör","sub":"Tretton frågor från hela tankekartan, med paus för att svara i huvudet","ref":"","p":[["Avsnitt tio. Snabbförhör.","","head"],["Nu kommer tretton frågor från hela tankekartan.","Nu kommer tretton frågor från hela tankekartan.","line"],["Efter varje fråga blir det en paus. Svara i huvudet innan svaret kommer.","Efter varje fråga blir det en paus. Svara i huvudet innan svaret kommer.","line"],["Fråga ett. Vad är skillnaden mellan ett uttryck och en ekvation?","1. Vad är skillnaden mellan ett uttryck och en ekvation?","q"],["Ett uttryck har inget likhetstecken och förenklas. En ekvation har ett likhetstecken och löses.","Ett uttryck har inget likhetstecken och förenklas. En ekvation har ett likhetstecken och löses.","a"],["Fråga två. Vilken är koefficienten och vilken är konstanten i fem x minus två?","2. Vilken är koefficienten och vilken är konstanten i 5x − 2?","q"],["Koefficienten är fem och konstanten är minus två.","Koefficienten är 5 och konstanten är −2.","a"],["Fråga tre. Faktorisera fyra x plus tolv.","3. Faktorisera 4x + 12.","q"],["Fyra gånger parentesen x plus tre.","4(x + 3).","a"],["Fråga fyra. Vad betyder balansmetoden?","4. Vad betyder balansmetoden?","q"],["Att du gör likadant i båda leden av ekvationen.","Att du gör likadant i båda leden av ekvationen.","a"],["Fråga fem. Vad är en rot till en ekvation?","5. Vad är en rot till en ekvation?","q"],["Samma sak som en lösning, alltså det värde som gör V L lika med H L.","Samma sak som en lösning, alltså det värde som gör VL = HL.","a"],["Fråga sex. Lös x i kvadrat är lika med tjugofem.","6. Lös x² = 25.","q"],["x är lika med plus minus fem.","x = ±5.","a"],["Fråga sju. Hur många lösningar har x upphöjt till tre är lika med minus tjugosju?","7. Hur många lösningar har x³ = −27?","q"],["En lösning, x är lika med minus tre.","En lösning, x = −3.","a"],["Fråga åtta. Vad är tredje roten ur åtta?","8. Vad är ∛8?","q"],["Två, eftersom två upphöjt till tre är åtta.","2, eftersom 2³ = 8.","a"],["Fråga nio. Lös olikheten minus två x är större än tio.","9. Lös olikheten −2x > 10.","q"],["x är mindre än minus fem. Tecknet vänds, eftersom du dividerar med ett negativt tal.","x < −5. Tecknet vänds, eftersom du dividerar med ett negativt tal.","a"],["Fråga tio. Lös ut t ur formeln s är lika med v gånger t.","10. Lös ut t ur formeln s = v · t.","q"],["t är lika med s delat med v.","t = s/v.","a"],["Fråga elva. Vad är skillnaden mellan en rekursiv och en sluten formel?","11. Vad är skillnaden mellan en rekursiv och en sluten formel?","q"],["Den rekursiva ger nästa element från det förra. Den slutna ger element nummer n direkt.","Den rekursiva ger nästa element från det förra. Den slutna ger element nummer n direkt.","a"],["Fråga tolv. Talföljden fem, åtta, elva, fjorton. Vad är differensen, och vad kallas en sådan talföljd?","12. Talföljden 5, 8, 11, 14. Vad är differensen, och vad kallas en sådan talföljd?","q"],["Differensen är tre, och talföljden är aritmetisk.","Differensen är 3, och talföljden är aritmetisk.","a"],["Fråga tretton. Vilka fyra steg har metoden för problemlösning?","13. Vilka fyra steg har metoden för problemlösning?","q"],["Förstå problemet, gör en plan, lös, och värdera svaret.","Förstå problemet, gör en plan, lös, och värdera svaret.","a"],["Det var hela tankekartan Algebra. Kunde du svaren är du väl förberedd.","Det var hela tankekartan Algebra. Kunde du svaren är du väl förberedd.","line"],["Sov gott, och lycka till på provet i morgon.","Sov gott, och lycka till på provet i morgon.","line"]],"mode":"tts"}],"atotal":310.7};
+const EPS = D.eps, ATOTAL = D.atotal, NE = EPS.length, FIRST_TTS = EPS.findIndex(e => e.mode === 'tts');
+const $ = id => document.getElementById(id);
+const a = $('audio'), playBtn = $('play'), now = $('now'), bar = $('bar'), fill = $('fill'), knob = $('knob');
+const curT = $('cur'), durT = $('dur'), rateSel = $('rate'), resume = $('resume'), warn = $('warn');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'algpodd-pos', HAS_TTS = 'speechSynthesis' in window;
+const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+/* Virtuell tidslinje: riktiga tider för ljudfilen, uppskattade för telefonens röst */
+const CPS = 14.5, QPAUSE = 5, GAP = 0.35, EPGAP = 0.9;
+const V = [];
+let vt = 0;
+EPS.forEach((e, i) => {
+  if (e.mode === 'audio') { V.push(e.s.slice()); vt = ATOTAL; return; }
+  if (i === FIRST_TTS) vt = ATOTAL + EPGAP;
+  const row = [];
+  e.p.forEach(p => { row.push(vt); vt += p[0].length / CPS + (p[2] === 'q' ? QPAUSE : GAP); });
+  V.push(row); vt += EPGAP;
+});
+const VTOTAL = vt;
+durT.textContent = 'ca ' + fmt(VTOTAL);
+const epStart = i => EPS[i].mode === 'audio' ? EPS[i].st : V[i][0];
+const epLen = i => (i < NE - 1 ? epStart(i + 1) : VTOTAL) - epStart(i);
+
+/* Avsnittskort */
+$('eps').innerHTML = EPS.map((e, i) => {
+  const min = Math.max(1, Math.round(epLen(i) / 60));
+  const lines = e.p.map((p, k) => p[2] === 'head' ? '' :
+    `<p class="line${p[2] === 'q' ? ' q' : ''}" data-ep="${i}" data-ln="${k}">${esc(p[1] || p[0])}</p>`).join('');
+  return `<article class="ep" id="ep${i}">
+<header class="ep-head">
+<button type="button" class="ep-play" data-ep="${i}" aria-label="Spela från avsnitt ${i + 1}"><span aria-hidden="true">▶</span></button>
+<div class="ep-titles"><div class="ep-num">Avsnitt ${i + 1} · cirka ${min} min${e.mode === 'tts' ? ' · telefonens röst' : ''}</div><h2>${esc(e.t)}</h2><div class="ep-sub">${esc(e.sub)}</div>${e.ref ? `<div class="ep-ref">${e.ref.split('  ·  ').map(x => `<span class="nw">${esc(x)}</span>`).join(' · ')}</div>` : ''}</div>
+<button type="button" class="ep-toggle" data-ep="${i}" aria-expanded="false">Visa text</button>
+</header>
+<div class="ep-text" hidden>${lines}</div>
+</article>`;
+}).join('');
+const ticks = $('ticks');
+EPS.forEach((e, i) => { if (!i) return; const s = document.createElement('span'); s.style.left = (epStart(i) / VTOTAL * 100) + '%'; if (i === FIRST_TTS) s.className = 'voice'; ticks.appendChild(s); });
+
+/* Läge */
+let pending = null, cur = { e: 0, l: 0 }, playing = false, gen = 0, timer = null, rate = 1, voice = null, unlocked = false, lastKey = '';
+
+function pickVoice() {
+  if (!HAS_TTS) return null;
+  const vs = speechSynthesis.getVoices().filter(v => /^sv/i.test(v.lang));
+  if (!vs.length) return null;
+  const score = v => (/(enhanced|premium|förbättrad|neural|natural)/i.test(v.name) ? 4 : 0) + (/alva|klara|sofie|hillevi/i.test(v.name) ? 2 : 0) + (v.localService ? 1 : 0);
+  return vs.sort((x, y) => score(y) - score(x))[0];
+}
+function checkVoice() {
+  voice = pickVoice();
+  if (!HAS_TTS) { warn.textContent = 'Den här webbläsaren kan inte läsa upp text. Avsnitt 1–3 går att lyssna på, och resten finns som text under Visa text.'; warn.hidden = false; }
+  else if (!voice && speechSynthesis.getVoices().length) { warn.textContent = 'Telefonen verkar sakna en svensk röst. På iPhone lägger du till den under Inställningar, Hjälpmedel, Uppläst innehåll, Röster, Svenska. Texten finns också under Visa text.'; warn.hidden = false; }
+  else warn.hidden = true;
+}
+if (HAS_TTS) { speechSynthesis.onvoiceschanged = checkVoice; setTimeout(checkVoice, 1200); }
+checkVoice();
+
+function vpos() {
+  const e = EPS[cur.e];
+  if (e.mode === 'audio') return pending !== null ? pending : (a.currentTime || 0);
+  return V[cur.e][cur.l];
+}
+function locateAudio(t) {
+  let e = 0;
+  for (let i = 0; i < FIRST_TTS; i++) if (t >= EPS[i].st - 0.05) e = i;
+  let l = 0; const L = V[e];
+  for (let j = 0; j < L.length; j++) if (t >= L[j] - 0.05) l = j;
+  return { e, l };
+}
+function render(force) {
+  const t = vpos(), p = Math.min(1, t / VTOTAL);
+  fill.style.width = (p * 100) + '%'; knob.style.left = (p * 100) + '%';
+  bar.setAttribute('aria-valuenow', Math.round(p * 100)); bar.setAttribute('aria-valuetext', fmt(t)); curT.textContent = fmt(t);
+  const k = cur.e + '-' + cur.l + (playing ? 'p' : 's');
+  if (k === lastKey && !force) return; lastKey = k;
+  document.querySelectorAll('.line.speaking').forEach(x => x.classList.remove('speaking'));
+  document.querySelectorAll('.ep.playing').forEach(x => x.classList.remove('playing'));
+  const ep = $('ep' + cur.e), started = playing || t > 1;
+  if (started) {
+    ep.classList.add('playing');
+    let ln = ep.querySelector(`.line[data-ln="${cur.l}"]`) || ep.querySelector(`.line[data-ln="${cur.l + 1}"]`);
+    if (ln) ln.classList.add('speaking');
+  }
+  if (!started) now.textContent = 'Redo. Tryck på Spela, eller starta från ett avsnitt nedan.';
+  else now.innerHTML = (playing ? '' : 'Pausad · ') + 'Avsnitt ' + (cur.e + 1) + ': <strong>' + esc(EPS[cur.e].t) + '</strong>' + (EPS[cur.e].mode === 'tts' ? ' · telefonens röst' : '');
+  playBtn.textContent = playing ? '❚❚ Paus' : '▶ Spela'; playBtn.setAttribute('aria-label', playing ? 'Pausa' : 'Spela');
+  if ('mediaSession' in navigator) { try { navigator.mediaSession.metadata = new MediaMetadata({ title: 'Avsnitt ' + (cur.e + 1) + ': ' + EPS[cur.e].t, artist: 'Pluggpodd algebra', album: 'Matte 1b' }); } catch (err) {} }
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(cur)); } catch (e) {} }
+
+function setT(t) { if (a.readyState >= 1) { a.currentTime = t; pending = null; } else pending = t; }
+function stopTTS() { gen++; clearTimeout(timer); if (HAS_TTS) speechSynthesis.cancel(); }
+function unlock() {
+  if (unlocked || !HAS_TTS) return; unlocked = true;
+  try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'sv-SE'; speechSynthesis.speak(u); } catch (e) {}
+}
+
+function speak(e, l) {
+  stopTTS(); a.pause();
+  const g = gen; cur = { e, l }; playing = true; render(true); save();
+  if (!HAS_TTS) { playing = false; render(true); return; }
+  const p = EPS[e].p[l];
+  let begun = false;
+  const u = new SpeechSynthesisUtterance(p[0]);
+  u.lang = 'sv-SE'; if (voice) u.voice = voice; u.rate = rate;
+  u.onstart = () => { begun = true; };
+  u.onend = () => {
+    if (g !== gen) return;
+    const wait = p[2] === 'q' ? QPAUSE * 1000 / rate : (p[2] === 'head' ? 500 : GAP * 1000);
+    timer = setTimeout(() => { if (g === gen) advance(); }, wait);
+  };
+  u.onerror = ev => {
+    if (g !== gen || ev.error === 'interrupted' || ev.error === 'canceled') return;
+    playing = false; render(true); now.textContent = 'Telefonens röst stannade. Tryck på Spela för att fortsätta.';
+  };
+  setTimeout(() => { if (g === gen) speechSynthesis.speak(u); }, 60);
+  setTimeout(() => {
+    if (g === gen && !begun && !speechSynthesis.speaking) { gen++; playing = false; render(true); now.textContent = 'Tryck på Spela för att fortsätta med avsnitt ' + (e + 1) + '.'; }
+  }, 4000);
+}
+function advance() {
+  let { e, l } = cur;
+  if (l + 1 < EPS[e].p.length) { speak(e, l + 1); return; }
+  if (e + 1 < NE) { const g = gen; timer = setTimeout(() => { if (g === gen) speak(e + 1, 0); }, EPGAP * 1000); return; }
+  playing = false; render(true); now.textContent = 'Slut på podden. Lycka till på provet!';
+  try { localStorage.removeItem(KEY); } catch (err) {}
+}
+function playAudioAt(t) {
+  stopTTS(); cur = locateAudio(t);
+  setT(t); playing = true; render(true);
+  const pr = a.play(); if (pr && pr.catch) pr.catch(() => { playing = false; render(true); now.textContent = 'Tryck på Spela igen för att starta.'; });
+}
+function go(e, l, start) {
+  if (EPS[e].mode === 'audio') {
+    const t = l === 0 ? EPS[e].st : V[e][l];
+    if (start) playAudioAt(t); else { stopTTS(); a.pause(); setT(t); cur = { e, l }; playing = false; render(true); save(); }
+  } else {
+    if (start) speak(e, l); else { stopTTS(); a.pause(); cur = { e, l }; playing = false; render(true); save(); }
+  }
+}
+function pause() {
+  playing = false;
+  if (EPS[cur.e].mode === 'audio') a.pause(); else stopTTS();
+  render(true); save();
+}
+function hideResume() { resume.hidden = true; }
+
+playBtn.addEventListener('click', () => { hideResume(); unlock(); if (playing) pause(); else go(cur.e, cur.l, true); });
+$('back').addEventListener('click', () => {
+  hideResume(); unlock();
+  const e = EPS[cur.e];
+  let { e: i, l } = cur;
+  if (e.mode !== 'audio' || a.currentTime - V[i][l] < 1.5) { if (l > 0) l--; else if (i > 0) { i--; l = EPS[i].p.length - 1; } }
+  go(i, l, playing);
+});
+function nextEp() { hideResume(); unlock(); if (cur.e + 1 < NE) go(cur.e + 1, 0, true); }
+$('next').addEventListener('click', nextEp);
+rateSel.addEventListener('change', () => {
+  rate = parseFloat(rateSel.value) || 1; a.playbackRate = rate;
+  try { localStorage.setItem(KEY + '-rate', rateSel.value); } catch (e) {}
+});
+try { const r = localStorage.getItem(KEY + '-rate'); if (r && rateSel.querySelector(`option[value="${r}"]`)) { rateSel.value = r; rate = parseFloat(r); } } catch (e) {}
+
+a.addEventListener('loadedmetadata', () => { if (pending !== null) { a.currentTime = pending; pending = null; } });
+a.addEventListener('play', () => { a.playbackRate = rate; if (EPS[cur.e].mode === 'audio') { playing = true; render(true); } });
+a.addEventListener('pause', () => { if (a.ended) return; if (EPS[cur.e].mode === 'audio' && playing) { playing = false; render(true); save(); } });
+a.addEventListener('timeupdate', () => {
+  if (EPS[cur.e].mode !== 'audio' || pending !== null) return;
+  const loc = locateAudio(a.currentTime);
+  if (loc.e !== cur.e || loc.l !== cur.l) { cur = loc; save(); }
+  render();
+});
+a.addEventListener('ended', () => { if (FIRST_TTS > 0) speak(FIRST_TTS, 0); });
+
+function seekFrom(ev) {
+  const r = bar.getBoundingClientRect(), t = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * VTOTAL;
+  if (t < ATOTAL) { const loc = locateAudio(t); if (playing) playAudioAt(t); else { stopTTS(); setT(t); cur = loc; render(true); save(); } return; }
+  let e = FIRST_TTS, l = 0;
+  for (let i = FIRST_TTS; i < NE; i++) V[i].forEach((s, j) => { if (t >= s - 0.05) { e = i; l = j; } });
+  go(e, l, playing);
+}
+bar.addEventListener('click', ev => { hideResume(); unlock(); seekFrom(ev); });
+bar.addEventListener('keydown', ev => {
+  if (ev.key === 'ArrowRight') { ev.preventDefault(); nextEp(); }
+  if (ev.key === 'ArrowLeft') { ev.preventDefault(); $('back').click(); }
+});
+
+document.addEventListener('click', ev => {
+  const pb = ev.target.closest('.ep-play');
+  if (pb) { hideResume(); unlock(); const i = +pb.dataset.ep; if (playing && cur.e === i) pause(); else go(i, 0, true); return; }
+  const tg = ev.target.closest('.ep-toggle');
+  if (tg) { const t = document.querySelector('#ep' + tg.dataset.ep + ' .ep-text'); t.hidden = !t.hidden; tg.textContent = t.hidden ? 'Visa text' : 'Dölj text'; tg.setAttribute('aria-expanded', String(!t.hidden)); return; }
+  const ln = ev.target.closest('.line');
+  if (ln) { hideResume(); unlock(); go(+ln.dataset.ep, +ln.dataset.ln, true); }
+});
+document.addEventListener('keydown', ev => {
+  const ln = ev.target.closest && ev.target.closest('.line');
+  if (ln && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); ln.click(); }
+});
+document.querySelectorAll('.line').forEach(l => { l.setAttribute('tabindex', '0'); l.setAttribute('role', 'button'); });
+
+if ('mediaSession' in navigator) { try {
+  navigator.mediaSession.setActionHandler('play', () => go(cur.e, cur.l, true));
+  navigator.mediaSession.setActionHandler('pause', pause);
+  navigator.mediaSession.setActionHandler('nexttrack', nextEp);
+  navigator.mediaSession.setActionHandler('previoustrack', () => go(Math.max(0, cur.e - (cur.l < 2 ? 1 : 0)), 0, true));
+} catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+
+let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+if (saved && saved.e >= 0 && saved.e < NE && saved.l >= 0 && saved.l < EPS[saved.e].p.length && (saved.e > 0 || saved.l > 1)) {
+  go(saved.e, saved.l, false);
+  resume.innerHTML = '<span>Du slutade i avsnitt ' + (saved.e + 1) + '. Tryck på Spela för att fortsätta.</span><button type="button" id="restart">Börja om</button>';
+  resume.hidden = false;
+  $('restart').addEventListener('click', () => { hideResume(); go(0, 0, false); });
+}
+render(true);
+}
+</script>
+</body>
+</html>
