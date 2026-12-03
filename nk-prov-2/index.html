@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>NK prov 2 – plugg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lugn pluggkompis, samma familj som Mejas andra pluggsidor
+   IDEA: ett anteckningsblock i naturkunskap, med flikar som i en pärm
+   PICTURE: Röda tråden, en karta över hur energi och miljöproblem hänger ihop
+   COLOUR and TYPE: skogsgrön bläck, solgul överstrykning, havsblå flikar; Bricolage + Atkinson + Caveat som i serien
+   LAYOUT: en spalt för telefon, flikar överst, kort och frågor i block */
+:root{
+  --paper:#F3F7F1; --grid:rgba(40,110,80,.11); --ink:#15302A; --soft:#4E625C;
+  --hl:#FFD54A; --hl-ink:#15302A; --tab:#8ED1C6; --red:#B8441F; --card:#ffffff;
+  --line:rgba(21,48,42,.17); --ok:#22774F; --warn:#9A5B00; --gen:#2D5FA8; --ins:#22774F; --ut:#9A5B00;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --hand:"Caveat","Comic Sans MS",cursive;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1A17; --grid:rgba(140,220,190,.06); --ink:#E8F1EC; --soft:#A6B8B1;
+    --hl:#E9B92E; --hl-ink:#0F1A17; --tab:#3E9C8E; --red:#FF8A66; --card:#17251F;
+    --line:rgba(232,241,236,.15); --ok:#6FD3A0; --warn:#F2B654; --gen:#9DB8F2; --ins:#6FD3A0; --ut:#F2B654;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1A17; --grid:rgba(140,220,190,.06); --ink:#E8F1EC; --soft:#A6B8B1;
+  --hl:#E9B92E; --hl-ink:#0F1A17; --tab:#3E9C8E; --red:#FF8A66; --card:#17251F;
+  --line:rgba(232,241,236,.15); --ok:#6FD3A0; --warn:#F2B654; --gen:#9DB8F2; --ins:#6FD3A0; --ut:#F2B654;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{
+  margin:0; color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.55; overflow-x:clip;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+.wrap{max-width:720px; margin:0 auto; padding:0 18px 60px}
+header.hero{padding:58px 0 12px; position:relative}
+.hero h1{font-family:var(--head); font-weight:800; font-size:clamp(2.1rem,8vw,3.2rem); line-height:1.04; margin:0; letter-spacing:-.02em; text-wrap:balance}
+.hero h1 span{background:linear-gradient(transparent 38%,var(--hl) 38%,var(--hl) 88%,transparent 88%); color:var(--hl-ink); padding:0 .12em; -webkit-box-decoration-break:clone; box-decoration-break:clone}
+.hero p{margin:14px 0 0; color:var(--soft); max-width:34em}
+.tabnote{position:absolute; right:0; top:14px; background:var(--tab); color:#0f2a24; font-family:var(--hand); font-weight:700; font-size:1.35rem; padding:4px 12px 2px; transform:rotate(3deg); border-radius:2px}
+nav.tabs{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--paper); border-bottom:2px solid var(--ink); display:flex; gap:4px; overflow-x:auto; margin:12px -18px 0; padding:8px 18px 0; scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{font-family:var(--head); font-weight:700; font-size:1rem; color:var(--ink); background:transparent; border:2px solid transparent; border-bottom:none; padding:9px 13px; border-radius:8px 8px 0 0; cursor:pointer; white-space:nowrap; flex:none}
+nav.tabs button[aria-selected="true"]{background:var(--card); border-color:var(--ink); margin-bottom:-2px}
+button:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,.flash:focus-visible{outline:3px solid var(--red); outline-offset:2px}
+section.panel{display:none; padding-top:22px}
+section.panel.active{display:block}
+h2{font-family:var(--head); font-size:1.5rem; margin:0 0 6px}
+.lead{color:var(--soft); margin:0 0 18px}
+.small{font-size:.88rem; color:var(--soft)}
+a{color:inherit; text-decoration-color:var(--red); text-underline-offset:3px}
+.fast{background:var(--card); border:2px solid var(--ink); border-radius:6px; padding:14px 16px; margin:0 0 18px; box-shadow:5px 5px 0 var(--tab)}
+.fast h3,.box h3{font-family:var(--head); font-size:1.12rem; margin:0 0 8px}
+.box{background:var(--card); border:1.5px solid var(--line); border-radius:6px; padding:14px 16px; margin:0 0 14px}
+.box p{margin:6px 0}
+.lnk{font:inherit; color:inherit; background:none; border:none; padding:0; text-decoration:underline; text-decoration-color:var(--red); text-underline-offset:3px; cursor:pointer}
+ul.goals{list-style:none; margin:4px 0 0; padding:0}
+ul.goals li{border-top:1px dashed var(--line); padding:8px 0}
+ul.goals li:first-child{border-top:none}
+ul.goals label{display:flex; gap:10px; align-items:flex-start; cursor:pointer}
+ul.goals input{width:20px; height:20px; margin-top:3px; accent-color:var(--ok); flex:none}
+ul.goals b{font-family:var(--head)}
+ul.goals .lnk{font-size:.88rem; color:var(--soft)}
+table.vit{width:100%; border-collapse:collapse; font-size:.93rem; margin:8px 0}
+table.vit th,table.vit td{border-bottom:1px solid var(--line); padding:7px 6px; text-align:left; vertical-align:top}
+table.vit th{font-family:var(--head)}
+table.vit td.n{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
+/* Läs */
+details.topic{background:var(--card); border:1.5px solid var(--line); border-radius:6px; margin:0 0 12px; scroll-margin-top:72px}
+details.topic summary{list-style:none; cursor:pointer; padding:14px 16px; font-family:var(--head); font-weight:700; font-size:1.15rem; display:flex; justify-content:space-between; gap:12px; align-items:baseline}
+details.topic summary::-webkit-details-marker{display:none}
+details.topic summary small{font-family:var(--body); font-weight:400; font-size:.82rem; color:var(--soft); text-align:right}
+details.topic[open] summary{border-bottom:1.5px dashed var(--line)}
+.tbody{padding:6px 16px 16px}
+.tbody h4{font-family:var(--head); font-size:1.02rem; margin:18px 0 4px}
+.tbody p{margin:6px 0}
+.tbody ul{margin:6px 0; padding-left:20px}
+.tbody li{margin:3px 0}
+.term{background:var(--hl); color:var(--hl-ink); padding:0 4px; border-radius:2px; font-weight:700}
+.formula{font-family:var(--head); font-weight:700; background:var(--paper); border:1.5px solid var(--ink); border-radius:4px; padding:10px 12px; margin:10px 0; overflow-x:auto}
+.tip{font-family:var(--hand); font-size:1.4rem; color:var(--red); line-height:1.2; margin:14px 0 2px}
+.note{border-left:4px solid var(--warn); padding:6px 10px; background:var(--paper); font-size:.93rem; margin:10px 0}
+.note b{color:var(--warn)}
+.tag{display:inline-block; font-family:var(--head); font-weight:700; font-size:.74rem; border-radius:99px; padding:1px 8px; border:1.5px solid currentColor; vertical-align:2px; white-space:nowrap; margin:1px 0}
+.tag.gen{color:var(--gen)} .tag.ins{color:var(--ins)} .tag.ut{color:var(--ut)}
+.tags{display:flex; gap:5px; flex-wrap:wrap; align-items:center}
+.pc{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; margin:6px 0 12px}
+.pc div{background:var(--paper); border-radius:4px; padding:8px 10px; font-size:.93rem}
+.pc b{font-family:var(--head); display:block; margin-bottom:2px}
+.pc .plus b{color:var(--ok)} .pc .minus b{color:var(--red)}
+.pc ul{margin:0; padding-left:18px}
+.src h4{display:flex; gap:8px; align-items:baseline; flex-wrap:wrap}
+.bars{margin:8px 0 12px}
+.bar{display:grid; grid-template-columns:9.5em minmax(0,1fr) 3.4em; gap:8px; align-items:center; margin:5px 0; font-size:.92rem}
+.bar .tr{height:16px; background:var(--paper); border:1px solid var(--line); border-radius:3px; overflow:hidden}
+.bar .fl{height:100%; background:var(--tab)}
+.bar .v{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+.ph{height:18px; border-radius:3px; margin:8px 0 2px; background:linear-gradient(90deg,#d7263d,#f46036,#f7b32b,#f2e94e,#9bc53d,#5bc0eb,#3c6cc9,#5a3d9a)}
+.phl{display:flex; justify-content:space-between; font-size:.8rem; color:var(--soft)}
+.goalsgrid{columns:2; column-gap:18px; font-size:.92rem; margin:6px 0; padding-left:20px}
+@media(max-width:520px){table.stack tr:first-child{display:none}table.stack tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}table.stack td{display:block;border:0;padding:2px 0 2px 7.4em;position:relative}table.stack td::before{content:attr(data-l);position:absolute;left:0;top:3px;width:7em;color:var(--soft);font-size:.82rem}.goalsgrid{columns:1}.pc{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:7.6em minmax(0,1fr) 3.2em}}
+/* Knappar */
+.cardbar{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+.chip{font:inherit; font-size:.9rem; border:1.5px solid var(--ink); background:transparent; color:var(--ink); border-radius:99px; padding:6px 12px; cursor:pointer; min-height:36px}
+.chip[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+.btn{font-family:var(--head); font-weight:700; font-size:1rem; padding:10px 15px; border-radius:6px; border:2px solid var(--ink); background:var(--card); color:var(--ink); cursor:pointer; min-height:44px}
+.btn.primary{background:var(--ink); color:var(--paper)}
+.btn.good{border-color:var(--ok); color:var(--ok)}
+.row{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; align-items:center}
+.count{color:var(--soft); font-size:.95rem}
+/* Skrivfrågor */
+.sq{background:var(--card); border:1.5px solid var(--line); border-radius:6px; padding:14px 16px; margin:0 0 12px}
+.sq.done{border-color:var(--ok); border-width:2px}
+.where{font-size:.85rem; color:var(--soft); display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+.lvl{font-family:var(--head); font-weight:800; font-size:.78rem; background:var(--ink); color:var(--paper); border-radius:3px; padding:1px 7px}
+.sq .qt{font-family:var(--head); font-weight:700; font-size:1.08rem; margin:6px 0 10px; line-height:1.3}
+.sq textarea{width:100%; min-height:100px; font:inherit; font-size:16px; color:var(--ink); background:var(--paper); border:1.5px solid var(--line); border-radius:6px; padding:9px 11px; resize:vertical}
+.fb{margin-top:10px; padding:12px 14px; border:2px solid var(--ink); border-radius:6px; background:var(--paper)}
+.verdict{font-family:var(--head); font-weight:800; font-size:1.08rem; margin:0 0 4px}
+.verdict.v0{color:var(--ok)} .verdict.v1{color:var(--warn)} .verdict.v2{color:var(--red)}
+.checks{margin:6px 0 0; padding:0; list-style:none}
+.checks li{margin:5px 0}
+.checks label{display:flex; gap:9px; align-items:flex-start; cursor:pointer}
+.checks input{margin-top:4px; width:18px; height:18px; accent-color:var(--ok); flex:none}
+.checks .hit{font-weight:700}
+.ans{margin-top:10px; padding:10px 12px; border-left:4px solid var(--hl); background:var(--card)}
+.ans p{margin:0 0 6px}
+.ans ul{margin:4px 0 6px; padding-left:20px}
+/* Provet */
+.sub{font-family:var(--head); font-size:1.22rem; margin:28px 0 6px}
+.mcq{background:var(--card); border:1.5px solid var(--line); border-radius:6px; padding:14px 16px; margin:0 0 12px}
+.mcq .qt{font-family:var(--head); font-weight:700; margin:4px 0 10px; line-height:1.35}
+.opt{display:block; width:100%; text-align:left; font:inherit; color:var(--ink); background:var(--paper); border:1.5px solid var(--line); border-radius:6px; padding:11px 13px; margin:0 0 8px; cursor:pointer; min-height:44px}
+.opt.sel{border:2px solid var(--ink); font-weight:700}
+.opt.right{border-color:var(--ok); background:color-mix(in srgb,var(--ok) 14%,var(--card)); font-weight:700}
+.opt.wrong{border-color:var(--red); background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.expl{margin:10px 0 0; padding:10px 12px; border-left:4px solid var(--hl); background:var(--paper)}
+.gap{background:var(--card); border:1.5px solid var(--line); border-radius:6px; padding:14px 16px; margin:0 0 12px; line-height:2.3}
+.gap select,.match select{font:inherit; font-size:16px; color:var(--ink); background:var(--paper); border:1.5px solid var(--ink); border-radius:5px; padding:3px 6px; max-width:100%; min-height:38px}
+.gap select.right,.match select.right,.calc input.right{border-color:var(--ok); background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.gap select.wrong,.match select.wrong,.calc input.wrong{border-color:var(--red); background:color-mix(in srgb,var(--red) 13%,var(--card))}
+.gap .fix{font-family:var(--hand); font-size:1.2rem; color:var(--ok); margin:0 4px 0 2px}
+.match{background:var(--card); border:1.5px solid var(--line); border-radius:6px; padding:12px 16px; margin:0 0 12px}
+.match .mr{display:grid; grid-template-columns:8.5em minmax(0,1fr); gap:10px; align-items:center; border-top:1px dashed var(--line); padding:8px 0}
+.match .mr:first-of-type{border-top:none}
+.match .mr b{font-family:var(--head)}
+.match select{width:100%}
+.match .fix{grid-column:2; font-size:.85rem; color:var(--ok)}
+.calc{background:var(--card); border:1.5px solid var(--line); border-radius:6px; padding:14px 16px; margin:0 0 12px}
+.calc .qt{font-family:var(--head); font-weight:700; margin:4px 0 8px; line-height:1.35}
+.calc input{font:inherit; font-size:16px; width:8em; color:var(--ink); background:var(--paper); border:1.5px solid var(--ink); border-radius:5px; padding:7px 9px; min-height:44px}
+.calc .unit{margin-left:6px; color:var(--soft)}
+.calc .sol{margin-top:8px; padding:8px 12px; border-left:4px solid var(--hl); background:var(--paper); font-size:.95rem}
+.score{font-family:var(--head); font-size:2.4rem; font-weight:800; margin:0}
+.scorebox{background:var(--card); border:2px solid var(--ink); border-radius:6px; padding:14px 16px; margin:22px 0 10px; box-shadow:5px 5px 0 var(--hl)}
+/* Quiz */
+.qbox{background:var(--card); border:2px solid var(--ink); border-radius:6px; padding:18px}
+.qnum{color:var(--soft); font-size:.9rem}
+.qtext{font-family:var(--head); font-weight:700; font-size:1.2rem; margin:6px 0 14px; line-height:1.28}
+/* Kort */
+.flash{min-height:230px; background:var(--card); border:2px solid var(--ink); border-radius:6px; padding:34px 22px 22px; display:flex; flex-direction:column; justify-content:center; cursor:pointer; position:relative; box-shadow:5px 5px 0 var(--tab)}
+.flash .side{font-size:.85rem; color:var(--soft); position:absolute; top:10px; left:14px}
+.flash .fq{font-family:var(--head); font-size:1.45rem; font-weight:700; line-height:1.2}
+.flash .fa{font-size:1.08rem}
+.flash .where{margin-top:14px}
+.flashnav{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:16px; flex-wrap:wrap}
+/* Karta */
+.mapwrap{margin:0 0 14px; background:var(--card); border:2px solid var(--ink); border-radius:6px; padding:10px 4px; box-shadow:5px 5px 0 var(--tab)}
+.map{display:block; width:100%; max-width:520px; height:auto; margin:0 auto}
+.map .bx{fill:var(--card); stroke:var(--ink); stroke-width:2}
+.map .src{fill:color-mix(in srgb,var(--hl) 40%,var(--card))}
+.map .gas{fill:color-mix(in srgb,var(--tab) 30%,var(--card))}
+.map .prob{fill:color-mix(in srgb,var(--red) 14%,var(--card))}
+.map .eff{fill:var(--card); stroke-dasharray:5 3}
+.map .sol{fill:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.map .t-h{font-family:var(--head); font-weight:700; font-size:13.5px; fill:var(--ink)}
+.map .t-s{font-family:var(--body); font-size:11.5px; fill:var(--ink)}
+.map .t-n{font-family:var(--hand); font-weight:700; font-size:16px; fill:var(--red)}
+.map .ar{stroke:var(--ink); stroke-width:2; fill:none}
+.chain{background:var(--card); border:1.5px solid var(--line); border-radius:6px; margin:0 0 10px}
+.chain summary{list-style:none; cursor:pointer; padding:12px 14px; font-family:var(--head); font-weight:700}
+.chain summary::-webkit-details-marker{display:none}
+.chain ol{margin:0; padding:0 16px 12px 36px}
+.chain li{margin:4px 0}
+footer{margin-top:40px; font-size:.85rem; color:var(--soft)}
+footer p{margin:6px 0}
+@media (prefers-reduced-motion:no-preference){.flash{transition:transform .18s ease}.flash:active{transform:scale(.99)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="tabnote">Prov 2 · NK</div>
+    <h1><span>Energi,</span> miljöproblem och hållbar utveckling</h1>
+    <p>För Meja. Byggd på lärarens instruktion och de fyra genomgångarna Energiflöde och energikällor, Hållbar utveckling, Växthuseffekten och Miljöproblem, med alla instuderingsfrågor.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Delar">
+    <button role="tab" aria-selected="true" data-tab="start">Start</button>
+    <button role="tab" aria-selected="false" data-tab="prov">Provet</button>
+    <button role="tab" aria-selected="false" data-tab="las">Läs</button>
+    <button role="tab" aria-selected="false" data-tab="fragor">Frågor</button>
+    <button role="tab" aria-selected="false" data-tab="resonera">Resonera</button>
+    <button role="tab" aria-selected="false" data-tab="quiz">Quiz</button>
+    <button role="tab" aria-selected="false" data-tab="kort">Kort</button>
+    <button role="tab" aria-selected="false" data-tab="karta">Röda tråden</button>
+  </nav>
+
+  <!-- START -->
+  <section class="panel active" id="start">
+    <h2>Så pluggar du</h2>
+    <p class="lead">Allt fungerar på telefon och iPad. Det du skriver och bockar i sparas bara i webbläsaren på din egen telefon.</p>
+
+    <div class="fast">
+      <h3>Det här ska du kunna</h3>
+      <p class="small" style="margin:0 0 6px">Lärarens tolv mål. Bocka i när du kan förklara målet med egna ord. Tryck på länken för att läsa om det.</p>
+      <ul class="goals" id="goals"></ul>
+    </div>
+
+    <div class="box">
+      <h3>Vad som bedöms</h3>
+      <table class="vit">
+        <tr><th style="width:2.4em">E</th><td>Du kan beskriva begrepp och samband på ett enkelt sätt och ge några exempel.</td></tr>
+        <tr><th>C</th><td>Du kan förklara orsaker och konsekvenser, jämföra och använda begreppen korrekt.</td></tr>
+        <tr><th>A</th><td>Du kan resonera utförligt, väga för- och nackdelar mot varandra, koppla ihop flera områden och dra egna slutsatser med motiveringar.</td></tr>
+      </table>
+      <p class="small">För A räcker det inte att kunna fakta. Fliken <button class="lnk" data-go="resonera">Resonera</button> och kartan <button class="lnk" data-go="karta">Röda tråden</button> tränar just att koppla ihop områdena.</p>
+    </div>
+
+    <div class="box">
+      <h3>Ordning att plugga i</h3>
+      <p>Börja med <button class="lnk" data-go="las">Läs</button> och ett område i taget. Gör sedan lärarens <button class="lnk" data-go="fragor">Frågor</button> för samma område. Avsluta med <button class="lnk" data-go="prov">Provet</button>, som blandar lucktext, para ihop, kryssfrågor, räkneuppgifter och skrivuppgifter, ungefär som ett riktigt prov.</p>
+      <p>Läraren säger att du ska plugga på lärobokens sidor 188–200 och 223–282 och de fyra genomgångarna. Sidnumren som står på genomgångarnas frågebilder är andra, troligen från en äldre upplaga, så gå efter instruktionen när du läser i boken.</p>
+    </div>
+
+    <div class="box">
+      <h3>Så funkar rättningen</h3>
+      <p>Under Frågor och Resonera skriver du ditt svar och trycker på Rätta. Sidan letar efter de viktiga delarna och visar vad som finns med och vad som saknas.</p>
+      <p>Den läser nyckelord, inte hela meningar. Har du skrivit något med egna ord kan du bocka i det själv. Jämför alltid med modellsvaret.</p>
+    </div>
+
+    <div class="box">
+      <h3>Var svaren kommer ifrån</h3>
+      <p>Taggarna vid varje fråga visar var det står, så att du kan slå upp det.</p>
+      <p><span class="tag gen">Energi bild 4</span> en bild i någon av lärarens fyra genomgångar. Energi, Hållbar, Växthus och Miljö är genomgångarnas namn i kort form.</p>
+      <p><span class="tag ins">Begrepp C</span> lärarens begreppslista i instruktionen, avsnitt A till E. <span class="tag ins">Mål 7</span> ett av de tolv målen ovan.</p>
+      <p><span class="tag ut">Utanför underlaget</span> frågan finns i en genomgång, men svaret står inte där. Då bygger svaret på vanlig kunskap eller på Naturvårdsverket. Kolla gärna i boken också.</p>
+    </div>
+
+    <div class="box">
+      <h3>Rättat och förtydligat</h3>
+      <p class="small" style="margin-top:0">Några ställen i underlaget stämmer inte helt. Så här har de hanterats på sidan.</p>
+      <p><b>Uran 335.</b> I instruktionen står uran 335. Det ska vara uran-235.</p>
+      <p><b>Svaveldioxid.</b> Genomgången Växthuseffekten har med svaveldioxid bland växthusgaserna. I instruktionen hör svaveldioxid i stället till försurningen. Nämn hellre koldioxid, metan, lustgas, vattenånga, ozon och freoner om du får frågan.</p>
+      <p><b>Millenniemål.</b> Bilden om FN:s mål kallar dem millenniemål och skriver 189 länder. Målen till år 2030 heter Agenda 2030 eller de globala målen, som i instruktionen. Millenniemålen var de äldre målen som gällde fram till 2015.</p>
+      <p><b>0,045 %.</b> Bilden Effekter som redan märks säger att koldioxiden i luften har gått upp 0,045 %. Halten är i dag drygt 0,04 % av luften, mot ungefär 0,028 % före industrialiseringen.</p>
+    </div>
+  </section>
+
+  <!-- PROVET -->
+  <section class="panel" id="prov">
+    <h2>Övningsprov</h2>
+    <p class="lead">Fem delar, ungefär som ett riktigt prov. Gör dem utan att titta, och rätta varje del när du är klar.</p>
+    <div class="box">
+      <h3>Tips inför skrivuppgifterna</h3>
+      <p>Förklara begreppen med egna ord och ge exempel. Visa orsak och följd med ord som eftersom, därför och vilket leder till.</p>
+      <p style="margin-bottom:0">När uppgiften säger resonera tar du upp flera sidor, kopplar ihop med ett annat område och avslutar med en egen slutsats och varför du tycker så.</p>
+    </div>
+
+    <h3 class="sub">Del A · Kryssa rätt svar</h3>
+    <div id="pA"></div>
+    <div class="row" style="margin:0 0 6px"><button class="btn primary" id="pAgrade">Rätta del A</button><button class="btn" id="pAreset">Gör om</button></div>
+    <p id="pAscore" class="small"></p>
+
+    <h3 class="sub">Del B · Fyll i luckorna</h3>
+    <p class="small">Välj rätt ord i varje lucka. Några ord i listan passar inte någonstans.</p>
+    <div id="pB"></div>
+    <div class="row" style="margin:0 0 6px"><button class="btn primary" id="pBgrade">Rätta del B</button><button class="btn" id="pBreset">Gör om</button></div>
+    <p id="pBscore" class="small"></p>
+
+    <h3 class="sub">Del C · Para ihop</h3>
+    <p class="small">Välj den beskrivning som hör ihop med varje ord.</p>
+    <div id="pC"></div>
+    <div class="row" style="margin:0 0 6px"><button class="btn primary" id="pCgrade">Rätta del C</button><button class="btn" id="pCreset">Gör om</button></div>
+    <p id="pCscore" class="small"></p>
+
+    <h3 class="sub">Del D · Räkna</h3>
+    <p class="small">Skriv bara siffran. Decimaler går bra med komma eller punkt.</p>
+    <div id="pD"></div>
+    <div class="row" style="margin:0 0 6px"><button class="btn primary" id="pDgrade">Rätta del D</button><button class="btn" id="pDreset">Gör om</button></div>
+    <p id="pDscore" class="small"></p>
+
+    <h3 class="sub">Del E · Skriv</h3>
+    <p class="small">Nivån visar vad uppgiften främst tränar. Skriv svaret och tryck på Rätta.</p>
+    <div id="pE"></div>
+
+    <div class="scorebox" id="ptotal"></div>
+  </section>
+
+  <!-- LÄS -->
+  <section class="panel" id="las">
+    <h2>Läs</h2>
+    <p class="lead">Ett avsnitt per mål. Öppna ett i taget, läs, blunda och försök förklara det högt.</p>
+    <div class="cardbar"><button class="chip" id="openall">Öppna alla</button><button class="chip" id="closeall">Stäng alla</button></div>
+    <div id="topics"></div>
+  </section>
+
+  <!-- FRÅGOR -->
+  <section class="panel" id="fragor">
+    <h2>Lärarens frågor</h2>
+    <p class="lead">Alla instuderingsfrågor från de fyra genomgångarna. Frågor som finns i flera genomgångar står bara en gång. Skriv svaret innan du tittar, och tryck sedan på Rätta.</p>
+    <div class="cardbar" id="qfilter"></div>
+    <p class="count" id="qprog"></p>
+    <div id="qlist"></div>
+    <p><button class="chip" id="qreset">Rensa mina svar</button></p>
+  </section>
+
+  <!-- RESONERA -->
+  <section class="panel" id="resonera">
+    <h2>Resonera</h2>
+    <p class="lead">Uppgifter på A-nivå. Du ska väga för- och nackdelar, koppla ihop flera områden och dra en egen slutsats.</p>
+    <p class="small">Ett bra resonemang har flera steg: vad det handlar om, argument på flera sidor, en koppling till ett annat område och en slutsats med motivering. Bocka i de steg du har med, även om du skrev dem på ett annat sätt.</p>
+    <p class="count" id="rprog"></p>
+    <div id="rlist"></div>
+    <p><button class="chip" id="rreset">Rensa mina svar</button></p>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="panel" id="quiz">
+    <h2>Quiz</h2>
+    <p class="lead">Tio kryssfrågor i blandad ordning. Välj kunskapsfrågor eller begreppen ur lärarens lista.</p>
+    <div class="cardbar" id="quizset"></div>
+    <div id="quizbox"></div>
+  </section>
+
+  <!-- KORT -->
+  <section class="panel" id="kort">
+    <h2>Kort</h2>
+    <p class="lead">Hela begreppslistan och några ord från genomgångarna. Tryck på kortet för att vända det. Markera de kort du kan, så hamnar de sist.</p>
+    <div class="cardbar" id="cardfilter"></div>
+    <div class="flash" id="flash" tabindex="0" role="button" aria-label="Vänd kortet">
+      <span class="side" id="fside">Begrepp</span>
+      <div id="fcontent"></div>
+    </div>
+    <div class="flashnav">
+      <button class="btn" id="fprev">Förra</button>
+      <span class="count" id="fcount"></span>
+      <button class="btn good" id="fknow">Jag kan den</button>
+      <button class="btn primary" id="fnext">Nästa</button>
+    </div>
+    <p class="count" style="margin-top:14px"><button class="chip" id="freset">Nollställ markerade kort</button></p>
+  </section>
+
+  <!-- RÖDA TRÅDEN -->
+  <section class="panel" id="karta">
+    <h2>Röda tråden</h2>
+    <p class="lead">Nästan alla miljöproblem i kursen börjar på samma två ställen: fossila bränslen och jordbruket. Följ pilarna uppifrån och ner, och försök sedan rita kartan själv på ett papper.</p>
+    <figure class="mapwrap" style="margin-left:0;margin-right:0"><svg class="map" id="mapsvg" viewBox="0 0 480 600" role="img" aria-labelledby="mt md" xmlns="http://www.w3.org/2000/svg"><title id="mt">Röda tråden mellan energi och miljöproblem</title><desc id="md">Jordbruket ger kväve och fosfor, som leder till övergödning, och metan och lustgas, som förstärker växthuseffekten. Fossila bränslen ger koldioxid, som förstärker växthuseffekten och försurar haven, och svavel- och kväveoxider, som ger surt regn och försurning. Freoner bryter ner ozonskiktet, och avgaser plus solljus ger marknära ozon.</desc></svg></figure>
+    <div class="fast">
+      <h3>Tre kopplingar som ger A</h3>
+      <p style="margin:0 0 6px"><b>Kväveoxider</b> från bilar och industri ger tre problem på en gång. De bildar salpetersyra som försurar, nitrat som göder, och marknära ozon när solen lyser på dem.</p>
+      <p style="margin:0 0 6px"><b>Koldioxid</b> ger två problem. Den förstärker växthuseffekten, och den löses i havet och gör det surare.</p>
+      <p style="margin:0"><b>Jordbruket</b> påverkar både klimatet och vattnet. Kor och gödsel ger metan och lustgas, och överskottet av kväve och fosfor rinner ut i sjöar och hav.</p>
+    </div>
+    <h3 class="sub">Varför-kedjor</h3>
+    <p class="small">Läs frågan och försök bygga kedjan själv innan du öppnar den. Varje steg är en del av resonemanget, och det är stegen som ger poäng på provet.</p>
+    <div id="chains"></div>
+  </section>
+
+  <footer>
+    <p><b>Underlag.</b> Lärarens Instruktion inför prov 2 i Naturkunskap och genomgångarna Energiflöde och energikällor (19 bilder), Hållbar utveckling (13 bilder), Växthuseffekten (18 bilder) och Miljöproblem (20 bilder), höstterminen 2026.</p>
+    <p>Svar märkta Utanför underlaget bygger på vanlig gymnasiekunskap. Uppgifterna om konsumtion utomlands kommer från Naturvårdsverkets statistik om konsumtionsbaserade utsläpp, och uppgifterna om COP29 från FN:s klimatkonvention.</p>
+  </footer>
+</div>
+<script>
+/* ===================== MÅL ===================== */
+const GOALS = [
+ ["Energi","förklara energiprincipen, energikvalitet och verkningsgrad och räkna ut verkningsgraden i ett enkelt exempel.","energi"],
+ ["Energiflöde och kretslopp","beskriva hur energi flödar genom ekosystem och hur materia cirkulerar.","flode"],
+ ["Energikällor","skilja på kapitalenergi och flödesenergi, och redogöra för fördelar och nackdelar med fossila bränslen, kärnkraft, biobränsle, vattenkraft, vindkraft, solenergi, vågenergi och värmepumpar.","kallor"],
+ ["Sveriges energi","beskriva hur Sverige använder energi och vilka energikällor vi har.","sverige"],
+ ["Hållbar utveckling","förklara begreppet och de tre dimensionerna ekologisk, ekonomisk och social hållbarhet.","hallbar"],
+ ["Resurser och miljö","förklara ekologiskt fotavtryck, bärkraft, ekosystemtjänster och varför biologisk mångfald är viktig, och jämföra Sverige med resten av världen.","resurser"],
+ ["Växthuseffekten","skilja på den naturliga och den förstärkta växthuseffekten, namnge växthusgaser och jämföra dem.","vaxthus"],
+ ["Klimatförändringar","beskriva effekter som redan märks och vad som väntas, globalt och i Sverige.","klimat"],
+ ["Ozon","förklara skillnaden mellan ozonskiktet och marknära ozon.","ozon"],
+ ["Miljöproblem","förklara orsaker, konsekvenser och åtgärder för försurning, övergödning och global uppvärmning.","forsurning"],
+ ["Lösningar","beskriva vad stater, företag och vi som privatpersoner kan göra.","losningar"],
+ ["Kritiskt tänkande","resonera om vad forskare är överens och oense om och kunna värdera information.","orsaker"]
+];
+
+/* ===================== LÄS ===================== */
+const TOPICS = [
+ {id:"energi", t:"Energi och verkningsgrad", s:"Mål 1", r:["Energi bild 2–4","Begrepp A"], h:`
+  <p><span class="term">Energiprincipen</span> säger att energi inte kan skapas eller förstöras. Den kan bara omvandlas från en form till en annan. När en bil kör omvandlas den kemiska energin i bensinen till rörelseenergi och värme. Det kallas en <span class="term">energiomvandling</span>.</p>
+  <p>Vid varje omvandling minskar energins kvalitet. <span class="term">Energikvalitet</span> är ett mått på hur användbar en energiform är, alltså hur lätt den kan omvandlas till andra former. Elektrisk och mekanisk energi har hög kvalitet. Värme har låg kvalitet, eftersom den är svår att omvandla till andra energiformer eller till arbete.</p>
+  <p>Värme som vi inte kan använda kallas <span class="term">spillvärme</span>. Energin finns kvar, men den har spridits ut och fått så låg kvalitet att vi inte har nytta av den.</p>
+  <h4>Verkningsgrad</h4>
+  <p><span class="term">Verkningsgrad</span> visar hur bra ett system är på att omvandla energi till det vi faktiskt vill ha. Den <b>tillförda energin</b> är det vi stoppar in. Den <b>nyttiga energin</b> är det vi vill få ut. Ju högre verkningsgrad, desto mindre går förlorat som spillvärme.</p>
+  <div class="formula">Verkningsgrad (%) = nyttig energi ÷ tillförd energi × 100</div>
+  <table class="vit">
+   <tr><th>Elbil</th><td class="n">ca 70 %</td><td>Mycket effektiv.</td></tr>
+   <tr><th>Bensinbil</th><td class="n">30–40 %</td><td>Mindre effektiv, mycket blir värme.</td></tr>
+   <tr><th>Vattenkokare</th><td class="n">ca 90 %</td><td>Nästan all el blir värme i vattnet, och där är värmen just det vi vill ha.</td></tr>
+   <tr><th>Glödlampa</th><td class="n">ca 7 %</td><td>Lite blir ljus, det mesta blir värme.</td></tr>
+  </table>
+  <h4>Så räknar du</h4>
+  <p>En glödlampa får 100 J elenergi och ger 7 J ljus. Verkningsgraden blir 7 ÷ 100 × 100 = 7 %. Resten, 93 J, blir värme. Energin har inte försvunnit, den har bara bytt form.</p>
+  <p class="tip">Nyttig delat med tillförd, aldrig tvärtom. Svaret kan aldrig bli över 100 %.</p>`},
+
+ {id:"flode", t:"Energiflöde och kretslopp", s:"Mål 2", r:["Energi bild 5","Begrepp A","Begrepp C"], h:`
+  <p>Nästan all energi i ekosystemen kommer från solen. Producenterna, alltså växter och alger, fångar ljusenergin genom <span class="term">fotosyntes</span> och omvandlar den till kemisk energi. Energin går sedan vidare i näringskedjan till konsumenterna som äter, och till nedbrytarna som bryter ner döda organismer.</p>
+  <p>I varje steg används energi till liv och rörelse, och den lämnar ekosystemet som värme. Därför säger man att energin <b>flödar</b> genom systemet. Den kan inte användas en gång till, och därför behövs ständigt ny energi från solen.</p>
+  <p>Materia fungerar på ett annat sätt. Den kan inte skapas eller förstöras, utan <b>cirkulerar</b> mellan levande och icke levande delar av naturen. Det kallas <span class="term">materians kretslopp</span>.</p>
+  <h4>Producent, konsument, nedbrytare</h4>
+  <p>Producenterna bildar näring med hjälp av solljus. Konsumenterna äter producenter eller andra konsumenter. Nedbrytarna, till exempel bakterier och svampar, bryter ner döda organismer så att näringsämnena kan användas igen.</p>
+  <h4>Kolets kretslopp</h4>
+  <p>Växterna tar upp koldioxid ur luften vid fotosyntesen. Växter och djur släpper ut koldioxid när de andas, och nedbrytarna gör det när de bryter ner döda organismer. Kolet cirkulerar mellan atmosfären, haven, växter och djur och berggrunden.</p>
+  <p>Kol, olja och naturgas är kol som legat lagrat i berggrunden i miljontals år. När vi förbränner fossila bränslen tillför vi extra kol till kretsloppet, och halten koldioxid i luften ökar.</p>
+  <p>När biobränsle brinner frigörs kol som växten nyligen har tagit upp ur luften. Kretsloppet blir kort, och nya växter kan ta upp samma koldioxid igen.</p>
+  <p class="tip">Energin flödar, materian cirkulerar.</p>`},
+
+ {id:"kallor", t:"Energikällor", s:"Mål 3", r:["Energi bild 7–8","Energi bild 11–18","Begrepp A"], h:`
+  <p>Energikällorna delas in i två grupper. <span class="term">Kapitalenergi</span> är begränsad och inte förnybar, och den tar slut när vi använder den. Exempel är fossila bränslen och kärnkraft. <span class="term">Flödesenergi</span> är förnybar och nybildas hela tiden. Exempel är biobränsle, vattenkraft, vindkraft, solenergi, vågenergi och mark-, luft- och vattenvärme.</p>
+  <div class="src"><h4>Fossila bränslen <span class="tag gen">Energi bild 11</span></h4>
+  <p>Kol, olja och naturgas. De bildades av döda växter och djur för miljontals år sedan. Kapitalenergi.</p>
+  <div class="pc"><div class="plus"><b>Fördelar</b><ul><li>Lättåtkomliga i stora mängder och till lågt pris.</li><li>Utvecklad teknik, till exempel värmeanläggningar och förbränningsmotorer.</li></ul></div>
+  <div class="minus"><b>Nackdelar</b><ul><li>Utvinning, transport och användning skadar miljön.</li><li>Kolbrytning ger dammig och smutsig miljö, och olja kan läcka ut.</li><li>Utsläpp av koldioxid, svaveloxider och kväveoxider.</li><li>Kol innehåller höga halter av tungmetaller.</li><li>De tar slut.</li></ul></div></div></div>
+
+  <div class="src"><h4>Kärnkraft <span class="tag gen">Energi bild 12</span></h4>
+  <p>Energi från klyvning av uran-235. Kapitalenergi.</p>
+  <div class="pc"><div class="plus"><b>Fördelar</b><ul><li>Mycket stora mängder energi ur en liten mängd materia.</li><li>Klyvning av en uranatom ger 100 miljoner gånger mer energi än förbränning av en kolatom.</li><li>Inga avgaser, bara kylvatten från reaktorn.</li></ul></div>
+  <div class="minus"><b>Nackdelar</b><ul><li>Klyvningsprodukterna är ofta starkt radioaktiva.</li><li>De sänder ut farlig strålning under mycket lång tid.</li><li>Avfallet måste slutförvaras säkert.</li></ul></div></div></div>
+
+  <div class="src"><h4>Biobränsle <span class="tag gen">Energi bild 13</span></h4>
+  <p>Bränsle från växter eller djur, till exempel ved, flis och biogas. Flödesenergi.</p>
+  <div class="pc"><div class="plus"><b>Fördelar</b><ul><li>Bildas genom fotosyntes och är förnybart.</li><li>Liten miljöpåverkan och lite avgaser.</li><li>Kan produceras i Sverige, ofta lokalt.</li></ul></div>
+  <div class="minus"><b>Nackdelar</b><ul><li>Råvaran kunde ha använts till andra produkter, och odlingen kan konkurrera om mark.</li><li>Förbränningen ger mycket aska, och röken kan innehålla föroreningar.</li><li>Energiskog och kalhyggen förändrar landskapet.</li></ul></div></div></div>
+
+  <div class="src"><h4>Vattenkraft <span class="tag gen">Energi bild 14</span></h4>
+  <p>Energi från rinnande vatten. Flödesenergi.</p>
+  <div class="pc"><div class="plus"><b>Fördelar</b><ul><li>Vattnet kan lagras i magasin och användas när elen behövs.</li><li>Inget miljöfarligt avfall.</li></ul></div>
+  <div class="minus"><b>Nackdelar</b><ul><li>Stora ingrepp i naturen som påverkar ekosystemen, till exempel fiskar i älvarna.</li><li>Torrlagda stränder och kraftledningsgator.</li></ul></div></div></div>
+
+  <div class="src"><h4>Vindkraft <span class="tag gen">Energi bild 15</span></h4>
+  <div class="pc"><div class="plus"><b>Fördelar</b><ul><li>Inga avfallsprodukter och inga avgaser.</li></ul></div>
+  <div class="minus"><b>Nackdelar</b><ul><li>Varje verk ger lite energi, så det behövs väldigt många.</li><li>Förändrar landskapsbilden kraftigt.</li><li>Elproduktionen varierar med vädret.</li></ul></div></div></div>
+
+  <div class="src"><h4>Solenergi <span class="tag gen">Energi bild 16</span></h4>
+  <p><span class="term">Solfångare</span> ger värme och <span class="term">solceller</span> ger el.</p>
+  <div class="pc"><div class="plus"><b>Fördelar</b><ul><li>Ingen miljöpåverkan och inga utsläpp under drift.</li><li>Mycket driftsäkra, livslängd 25–35 år.</li><li>En kostnad i början, sedan är energin i princip gratis.</li></ul></div>
+  <div class="minus"><b>Nackdelar</b><ul><li>Solcellerna omvandlar bara en liten del av solens energi till el, alltså låg verkningsgrad.</li><li>Tekniken är dyr och tar mycket plats.</li></ul></div></div></div>
+
+  <div class="src"><h4>Vågenergi <span class="tag gen">Energi bild 17</span></h4>
+  <div class="pc"><div class="plus"><b>Fördelar</b><ul><li>Inga utsläpp av farliga avgaser.</li></ul></div>
+  <div class="minus"><b>Nackdelar</b><ul><li>Generatorn står på ungefär 25 meters djup och påverkar livet i havet.</li><li>Tekniken är fortfarande under utveckling.</li></ul></div></div></div>
+
+  <div class="src"><h4>Värmepump <span class="tag gen">Energi bild 18</span></h4>
+  <p>Mark-, luft- och vattenvärme. En värmepump hämtar värme ur marken, luften eller vattnet.</p>
+  <div class="pc"><div class="plus"><b>Fördelar</b><ul><li>Den behöver el, men ger ungefär 3–5 gånger så mycket värme som elen man stoppar in. Genomgången säger ungefär fem gånger.</li><li>Billigare, effektivare och miljövänligare sedan 2000.</li><li>Inga utsläpp.</li></ul></div>
+  <div class="minus"><b>Nackdelar</b><ul><li>Dyr att köpa.</li><li>Livslängd ungefär 15 år.</li></ul></div></div></div>`},
+
+ {id:"sverige", t:"Sveriges energi", s:"Mål 4", r:["Energi bild 6","Energi bild 9–10","Begrepp A"], h:`
+  <h4>Vad använder vi energin till? <span class="tag gen">Energi bild 6</span></h4>
+  <p>Energin i Sverige delas ungefär lika mellan tre sektorer.</p>
+  <div class="bars">
+   <div class="bar"><span>Bostäder och service</span><span class="tr"><span class="fl" style="display:block;width:36%"></span></span><span class="v">36 %</span></div>
+   <div class="bar"><span>Transporter</span><span class="tr"><span class="fl" style="display:block;width:32%"></span></span><span class="v">32 %</span></div>
+   <div class="bar"><span>Industri</span><span class="tr"><span class="fl" style="display:block;width:32%"></span></span><span class="v">32 %</span></div>
+  </div>
+  <h4>Sveriges elproduktion 2023 <span class="tag gen">Energi bild 9</span></h4>
+  <p>Totalt 163 TWh. Nästan all el kommer från vattenkraft, kärnkraft och vindkraft, alltså inte från fossila bränslen.</p>
+  <div class="bars">
+   <div class="bar"><span>Vattenkraft</span><span class="tr"><span class="fl" style="display:block;width:40%"></span></span><span class="v">40 %</span></div>
+   <div class="bar"><span>Kärnkraft</span><span class="tr"><span class="fl" style="display:block;width:29%"></span></span><span class="v">29 %</span></div>
+   <div class="bar"><span>Vindkraft</span><span class="tr"><span class="fl" style="display:block;width:21%"></span></span><span class="v">21 %</span></div>
+   <div class="bar"><span>Värmekraft</span><span class="tr"><span class="fl" style="display:block;width:8%"></span></span><span class="v">8 %</span></div>
+   <div class="bar"><span>Solkraft</span><span class="tr"><span class="fl" style="display:block;width:2%"></span></span><span class="v">2 %</span></div>
+  </div>
+  <h4>Energikonsumtionen 1800–2022 <span class="tag gen">Energi bild 10</span></h4>
+  <p>Grafen visar att Sverige först använde mest biomassa, alltså ved, och kol. Efter andra världskriget ökade oljan kraftigt och var störst runt 1970. Sedan dess har kärnkraft, vattenkraft och biomassa ersatt en stor del av oljan, och vindkraften har vuxit de senaste åren. I dag använder Sverige ungefär 450 TWh energi per år.</p>
+  <p>Kom ihåg skillnaden. Elen är bara en del av all energi. Bensin och diesel till bilar räknas också som energi, och där är oljan fortfarande stor.</p>
+  <h4>Varför använder Sverige mycket energi? <span class="tag ut">Utanför underlaget</span></h4>
+  <p>Det är kallt en stor del av året, så husen måste värmas upp. Landet är stort och glest befolkat, vilket ger långa transporter. Sverige har mycket energikrävande industri, som skogs- och pappersindustri, stålverk och gruvor. Vi har också hög levnadsstandard och konsumerar mycket.</p>`},
+
+ {id:"hallbar", t:"Hållbar utveckling", s:"Mål 5", r:["Hållbar bild 1–2","Begrepp B"], h:`
+  <p><span class="term">Hållbar utveckling</span> är en utveckling som tillgodoser dagens behov utan att äventyra kommande generationers möjligheter att tillgodose sina behov. Definitionen kommer från Brundtlandkommissionen 1987.</p>
+  <svg viewBox="0 0 320 210" role="img" aria-label="Tre cirklar för social, ekologisk och ekonomisk hållbarhet som överlappar i mitten" style="display:block;width:100%;max-width:340px;margin:8px auto">
+   <circle cx="160" cy="72" r="62" fill="var(--red)" fill-opacity=".18" stroke="var(--red)" stroke-width="2"/>
+   <circle cx="112" cy="140" r="62" fill="var(--gen)" fill-opacity=".18" stroke="var(--gen)" stroke-width="2"/>
+   <circle cx="208" cy="140" r="62" fill="var(--hl)" fill-opacity=".35" stroke="var(--warn)" stroke-width="2"/>
+   <text x="160" y="46" text-anchor="middle" font-family="var(--head)" font-weight="700" font-size="14" fill="var(--ink)">Social</text>
+   <text x="88" y="164" text-anchor="middle" font-family="var(--head)" font-weight="700" font-size="14" fill="var(--ink)">Ekologisk</text>
+   <text x="234" y="164" text-anchor="middle" font-family="var(--head)" font-weight="700" font-size="14" fill="var(--ink)">Ekonomisk</text>
+   <text x="160" y="124" text-anchor="middle" font-family="var(--hand)" font-weight="700" font-size="17" fill="var(--red)">helhet</text>
+  </svg>
+  <p><b>Ekologisk hållbarhet</b> betyder att naturen, arterna, vattnet och jorden bevaras på lång sikt. Läraren frågar: Hur påverkas organismer? Hur påverkas vatten och jord? Vad blir den långsiktiga påverkan på miljön?</p>
+  <p><b>Ekonomisk hållbarhet</b> betyder att ekonomin är livskraftig och ger arbete och välfärd över tid. Frågorna är: Hur påverkas den lokala, nationella och internationella ekonomin? Ger det möjlighet till arbete? Ger det långsiktig vinning för individen och samhället?</p>
+  <p><b>Social hållbarhet</b> betyder att människors behov, hälsa och kultur tas tillvara och att utvecklingen inte sker på andras bekostnad. Frågorna är: Hur påverkas människor och kulturen? Sker det på bekostnad av andra?</p>
+  <p>För att nå hållbar utveckling måste alla tre dimensionerna samspela. Det kallas <span class="term">helhetssyn</span>.</p>
+  <h4>Lite historia <span class="tag gen">Hållbar bild 2</span></h4>
+  <p>Brundtlandkommissionen 1987 försökte svara på hur vi kan få ekonomisk utveckling utan att förstöra jorden. Vid FN:s miljökonferens i Rio de Janeiro 1992, <span class="term">Rio-konferensen</span>, antogs hållbar utveckling som ett gemensamt mål för alla länder. De rika länderna har ett särskilt ansvar att arbeta för en ekonomi som ger tillväxt och hållbar utveckling i alla länder.</p>
+  <p>Hur ser det ut i dag? Synen på miljöproblem har ändrats från slit och släng till kretsloppstänkande. Men de ekonomiska klyftorna har ökat, och de fattigaste drabbas hårdast av de globala miljöproblemen.</p>`},
+
+ {id:"resurser", t:"Resurser, fotavtryck och mångfald", s:"Mål 6", r:["Hållbar bild 3–5","Hållbar bild 7–9","Begrepp B"], h:`
+  <h4>Tre sorters resurser <span class="tag gen">Hållbar bild 3</span></h4>
+  <p><span class="term">Flödesresurser</span> flödar hela tiden och kan inte förbrukas, till exempel solstrålning, vind och vågor. <span class="term">Lagerresurser</span> minskar när vi använder dem, till exempel kol, olja och metaller. <span class="term">Fondresurser</span> är som ett kapital som ger avkastning om det vårdas, till exempel skog och fiskevatten.</p>
+  <h4>Ekosystemtjänster <span class="tag gen">Hållbar bild 4</span></h4>
+  <p><span class="term">Ekosystemtjänster</span> är de processer i naturen som vi har nytta av och är direkt beroende av. Exempel är syre, näringsämnenas kretslopp, vattnets kretslopp, insekternas pollinering, material och föda och möjligheten till friluftsliv.</p>
+  <h4>Biologisk mångfald <span class="tag gen">Hållbar bild 5</span></h4>
+  <p><span class="term">Biologisk mångfald</span> är variationen av arter, gener och ekosystem. Läraren tar upp fyra skäl att bevara den.</p>
+  <ul>
+   <li><b>Ekonomiska.</b> Det är sårbart att basera all mat på ett fåtal arter, och naturen ger oss läkemedel och skog.</li>
+   <li><b>Ekologiska.</b> Ett ekosystem med många arter är stabilare och tål störningar bättre.</li>
+   <li><b>Människans välbefinnande.</b> Badstränder, friluftsområden och naturupplevelser.</li>
+   <li><b>Etiska.</b> Vad har vi för rätt att plundra, förorena och utrota andra arter?</li>
+  </ul>
+  <h4>Ekologiskt fotavtryck <span class="tag gen">Hållbar bild 7–8</span></h4>
+  <p>Det <span class="term">ekologiska fotavtrycket</span> visar hur stor yta mark och vatten en person eller ett land behöver för sin konsumtion och för att ta hand om avfallet. Marken behövs för jordbruk, skogsbruk, gruvdrift och mycket mer. Fotavtrycket mäts i <b>hektar per person</b>.</p>
+  <div class="bars">
+   <div class="bar"><span>Amerikan</span><span class="tr"><span class="fl" style="display:block;width:100%"></span></span><span class="v">10 ha</span></div>
+   <div class="bar"><span>Svensk</span><span class="tr"><span class="fl" style="display:block;width:70%"></span></span><span class="v">7 ha</span></div>
+   <div class="bar"><span>Världssnitt</span><span class="tr"><span class="fl" style="display:block;width:22%"></span></span><span class="v">2,2 ha</span></div>
+   <div class="bar"><span>Pakistanier</span><span class="tr"><span class="fl" style="display:block;width:8%"></span></span><span class="v">0,8 ha</span></div>
+  </div>
+  <p>Om alla levde som svenskar skulle det behövas ungefär tre jordklot. Mänskligheten som helhet överskrider jordens <span class="term">bärkraft</span>, alltså hur mycket belastning jorden tål utan att skadas på lång sikt. På lång sikt behövs 1,5 jordklot för det vi använder i dag. Det kallas <span class="term">överkonsumtion</span>: vi använder mer än jorden hinner återskapa. Svaret på frågan om svenskar konsumerar lagom är alltså nej, vi överkonsumerar.</p>
+  <h4>Fotavtrycket utomlands <span class="tag gen">Miljö bild 20</span> <span class="tag ut">Utanför underlaget</span></h4>
+  <p>En stor del av vårt fotavtryck finns i andra länder, eftersom mycket av det vi köper odlas eller tillverkas där. Marken, vattnet och utsläppen används alltså utomlands. Naturvårdsverket räknar med att ungefär två tredjedelar av utsläppen från svensk konsumtion sker i andra länder, framför allt genom import av mat och andra varor som kläder och elektronik.</p>
+  <h4>U-ländernas sårbarhet <span class="tag gen">Hållbar bild 9</span></h4>
+  <p>Fattiga länder drabbas hårdast av klimatförändringarna, eftersom de har sämre möjligheter att anpassa sig.</p>
+  <table class="vit stack">
+   <tr><th>Effekt</th><th>Svag anpassningsförmåga</th><th>Sårbarhet</th></tr>
+   <tr><td data-l="Effekt">Sänkt livsmedelsproduktion</td><td data-l="Svag förmåga">Dåliga handelsförutsättningar</td><td data-l="Sårbarhet">Ökad svält</td></tr>
+   <tr><td data-l="Effekt">Sämre tillgång till färskvatten</td><td data-l="Svag förmåga">Sämre resurser för vattenrening</td><td data-l="Sårbarhet">Brist på rent vatten</td></tr>
+   <tr><td data-l="Effekt">Fler insektsburna sjukdomar</td><td data-l="Svag förmåga">Sämre hälso- och sjukvård</td><td data-l="Sårbarhet">Mer sjukdomar</td></tr>
+   <tr><td data-l="Effekt">Kustområden översvämmas</td><td data-l="Svag förmåga">Sämre infrastruktur och byggnader</td><td data-l="Sårbarhet">Miljöflyktingar och fler döda vid stormar</td></tr>
+  </table>`},
+
+ {id:"losningar", t:"Lösningar och mål", s:"Mål 11", r:["Hållbar bild 6","Hållbar bild 10–12","Växthus bild 17","Begrepp B"], h:`
+  <h4>Hur når vi ett hållbart samhälle? <span class="tag gen">Hållbar bild 6</span></h4>
+  <ul>
+   <li><b>Statliga styrmedel.</b> Lagar, ekonomiska styrmedel som skatter och bidrag, och information.</li>
+   <li><b>Tekniska lösningar.</b> Miljövänlig teknik.</li>
+   <li><b>Den enskildes ansvar.</b> Att människor ändrar sin livsstil.</li>
+   <li><b>Frivilliga åtaganden.</b> Till exempel miljömärkningarna KRAV och Svanen.</li>
+   <li><b>Konsumentmakt.</b> Vi påverkar genom vad vi väljer att köpa eller inte köpa.</li>
+  </ul>
+  <h4>Vem kan göra vad?</h4>
+  <table class="vit">
+   <tr><th>Stater</th><td>Lagar, skatter och bidrag, information, internationella avtal och klimatmöten.</td></tr>
+   <tr><th>Företag</th><td>Miljövänlig teknik, energieffektivisering, miljömärkta varor, produkter som håller länge och kan repareras och återvinnas.</td></tr>
+   <tr><th>Vi själva</th><td>Cykla, gå och åka kollektivt, flyga mindre, äta mindre kött, köpa mindre och begagnat, välja miljömärkt, spara energi och sortera avfall.</td></tr>
+  </table>
+  <h4>Linjärt och cirkulärt tänkande</h4>
+  <p><span class="term">Linjärt tänkande</span>, eller slit och släng, betyder att vi tar resurser, tillverkar, använder och kastar. <span class="term">Cirkulärt tänkande</span>, eller kretsloppstänkande, betyder att vi återanvänder, reparerar och återvinner så att resurserna hålls i omlopp.</p>
+  <h4>Livscykelanalys</h4>
+  <p>En <span class="term">livscykelanalys</span> går igenom en produkts miljöpåverkan från vaggan till graven: råvara, tillverkning, transport, användning och avfall.</p>
+  <p>Exempel med en t-shirt i bomull. Bomullen odlas med mycket vatten och bekämpningsmedel. Tyget färgas och sys i en fabrik, ofta i Asien. Tröjan fraktas till Sverige med båt och lastbil. Den tvättas många gånger, vilket kräver vatten och el. Till sist kastas den, eller lämnas vidare och återanvänds. Störst påverkan har ofta odlingen och tillverkningen, så det bästa är att använda tröjan länge.</p>
+  <h4>Sveriges 16 miljökvalitetsmål <span class="tag gen">Hållbar bild 11</span></h4>
+  <p>Riksdagen har beslutat om 16 nationella <span class="term">miljökvalitetsmål</span>.</p>
+  <ol class="goalsgrid">
+   <li>Begränsad klimatpåverkan</li><li>Frisk luft</li><li>Bara naturlig försurning</li><li>Giftfri miljö</li><li>Skyddande ozonskikt</li><li>Säker strålmiljö</li><li>Ingen övergödning</li><li>Levande sjöar och vattendrag</li><li>Grundvatten av god kvalitet</li><li>Hav i balans samt levande kust och skärgård</li><li>Myllrande våtmarker</li><li>Levande skogar</li><li>Ett rikt odlingslandskap</li><li>Storslagen fjällmiljö</li><li>God bebyggd miljö</li><li>Ett rikt växt- och djurliv</li>
+  </ol>
+  <p>På bilden har bara Skyddande ozonskikt en glad grön gubbe. De flesta andra mål är röda eller gula, alltså mål som inte nås.</p>
+  <h4>Agenda 2030 <span class="tag gen">Hållbar bild 10</span></h4>
+  <p>FN:s 17 <span class="term">globala mål</span> för en hållbar värld till år 2030. Bilden kallar dem millenniemål, men millenniemålen var de äldre målen som gällde till 2015.</p>
+  <ol class="goalsgrid">
+   <li>Ingen fattigdom</li><li>Ingen hunger</li><li>God hälsa och välbefinnande</li><li>God utbildning för alla</li><li>Jämställdhet</li><li>Rent vatten och sanitet</li><li>Hållbar energi för alla</li><li>Anständiga arbetsvillkor och ekonomisk tillväxt</li><li>Hållbar industri, innovationer och infrastruktur</li><li>Minskad ojämlikhet</li><li>Hållbara städer och samhällen</li><li>Hållbar konsumtion och produktion</li><li>Bekämpa klimatförändringarna</li><li>Hav och marina resurser</li><li>Ekosystem och biologisk mångfald</li><li>Fredliga och inkluderande samhällen</li><li>Genomförande och globalt partnerskap</li>
+  </ol>
+  <h4>Klimatmöten och COP29 <span class="tag ut">Utanför underlaget</span></h4>
+  <p>COP är FN:s årliga klimatmöte, där världens länder förhandlar om hur utsläppen ska minska. COP29 hölls i Baku i Azerbajdzjan i november 2024. Mötet handlade mest om pengar. De rika länderna lovade att bidra med minst 300 miljarder dollar per år till 2035, för att hjälpa fattigare länder att minska sina utsläpp och anpassa sig till ett varmare klimat. Många fattiga länder tyckte att det var alldeles för lite.</p>
+  <h4>Klimatångest <span class="tag gen">Hållbar bild 12</span> <span class="tag gen">Växthus bild 17</span></h4>
+  <p><span class="term">Klimatångest</span> är oro och ångest över klimatförändringarna. Det hjälper att fokusera på det man själv kan påverka och att göra saker tillsammans med andra. Som det står i genomgången: en kan inte göra allt, men alla kan göra lite.</p>`},
+
+ {id:"vaxthus", t:"Växthuseffekten", s:"Mål 7", r:["Växthus bild 2–3","Växthus bild 11–13","Begrepp C"], h:`
+  <p><span class="term">Växthuseffekten</span> fungerar ungefär som ett växthus. Solstrålningen kommer in genom atmosfären och värmer jordytan. Jorden strålar sedan ut värme mot rymden, men växthusgaserna i atmosfären fångar en del av värmestrålningen och sänder tillbaka den mot jorden.</p>
+  <p>Den <span class="term">naturliga växthuseffekten</span> gör att jordens medeltemperatur är ungefär <b>+15 °C</b>. Utan den skulle den vara ungefär <b>−18 °C</b>, och då hade det till exempel inte gått att bo i Sverige.</p>
+  <p>Den <span class="term">förstärkta växthuseffekten</span> beror på människans utsläpp av växthusgaser. Den gör att medeltemperaturen stiger, och det kallas <span class="term">global uppvärmning</span>.</p>
+  <h4>Växthusgaserna <span class="tag gen">Växthus bild 11</span></h4>
+  <table class="vit">
+   <tr><th>Gas</th><th>Hur den bildas</th></tr>
+   <tr><td>Vattenånga, H₂O</td><td>Avdunstning. Den största delen av den naturliga växthuseffekten.</td></tr>
+   <tr><td>Koldioxid, CO₂</td><td>Förbränning av fossila bränslen och biomassa, avskogning och cellandning.</td></tr>
+   <tr><td>Metan, CH₄</td><td>Idisslares matsmältning, risodlingar, soptippar och gödselhantering.</td></tr>
+   <tr><td>Lustgas, N₂O</td><td>Kallas också dikväveoxid. Gödsling av jordbruksmark och vissa industriprocesser.</td></tr>
+   <tr><td>Ozon, O₃</td><td>Bildas av avgaser och solljus nära marken.</td></tr>
+   <tr><td>Freoner, CFC och HFC</td><td>Konstgjorda gaser från kylskåp och sprayer. Mycket kraftiga växthusgaser.</td></tr>
+  </table>
+  <p class="note"><b>Obs.</b> Bilden har också med svaveldioxid. I instruktionen hör svaveldioxid till försurningen och surt regn, så den är inget bra exempel på en växthusgas.</p>
+  <h4>Jämför gaserna <span class="tag gen">Växthus bild 13</span></h4>
+  <p><span class="term">GWP</span>, Global Warming Potential, visar hur mycket mer en gas värmer än samma mängd koldioxid under 100 år. Genomgången jämför gaserna med täcken runt jorden.</p>
+  <table class="vit">
+   <tr><th>Gas</th><th>Täcke</th><th class="n">GWP</th><th class="n">Livslängd</th></tr>
+   <tr><td>CO₂</td><td>Tunt täcke</td><td class="n">1</td><td class="n">100–1000 år</td></tr>
+   <tr><td>CH₄</td><td>Tjockt, kortlivat</td><td class="n">ca 28</td><td class="n">ca 12 år</td></tr>
+   <tr><td>N₂O</td><td>Tjockt, långlivat</td><td class="n">ca 265</td><td class="n">ca 120 år</td></tr>
+   <tr><td>HFC-134a</td><td>Mycket tjockt</td><td class="n">ca 1 430</td><td class="n">ca 14 år</td></tr>
+  </table>
+  <p>Koldioxid värmer minst per kilo, men vi släpper ut enormt mycket av den och den stannar mycket länge i atmosfären. Därför är koldioxid den viktigaste växthusgasen som människan påverkar. Instruktionen anger lustgasens GWP till 265–273.</p>
+  <h4>Koldioxidekvivalenter <span class="tag gen">Växthus bild 12</span></h4>
+  <p>För att kunna lägga ihop olika gaser räknar man om dem till <span class="term">koldioxidekvivalenter</span>. Man tar mängden gas gånger dess GWP.</p>
+  <table class="vit">
+   <tr><td>10 000 kg koldioxid × 1</td><td class="n">10 000 kg</td></tr>
+   <tr><td>500 kg metan × 28</td><td class="n">14 000 kg</td></tr>
+   <tr><td>50 kg lustgas × 265</td><td class="n">13 250 kg</td></tr>
+   <tr><th>Gårdens utsläpp totalt</th><th class="n">37 250 kg</th></tr>
+  </table>
+  <p class="tip">Korna och gödseln bidrar mer än traktorerna!</p>
+  <h4>Vilken är viktigast? <span class="tag gen">Växthus bild 18</span></h4>
+  <p>Instuderingsfråga 3 frågar efter gasen som står för ungefär 80 %. Svaret läraren vill ha är troligen <b>koldioxid</b>, som står för ungefär 80 % av de växthusgaser som släpps ut. Vattenångan står för den största delen av den naturliga växthuseffekten, men den styr vi inte direkt med våra utsläpp.</p>`},
+
+ {id:"klimat", t:"Klimatförändringar", s:"Mål 8", r:["Växthus bild 4–10","Växthus bild 15–16","Begrepp C"], h:`
+  <h4>Vad graferna visar <span class="tag gen">Växthus bild 5–9</span></h4>
+  <ul>
+   <li>Jordens medeltemperatur har stigit från ungefär 13,7 °C runt 1900 till ungefär 14,4 °C runt år 2000.</li>
+   <li>År 2026 är på väg att bli mer än 1,5 °C varmare än före industrialiseringen.</li>
+   <li>Under de senaste 1000 åren låg koldioxid och temperatur ganska stilla, tills de rusade uppåt efter 1900. Halten koldioxid är högre än på över 400 000 år. Orsaken är förbränningen av fossila bränslen.</li>
+   <li>Världshavets nivå har stigit stadigt sedan 1880.</li>
+   <li>Havsvattnets pH har sjunkit, havet blir surare.</li>
+  </ul>
+  <h4>Effekter som redan märks <span class="tag gen">Växthus bild 10</span></h4>
+  <ul>
+   <li>Medeltemperaturen har ökat med 1,64 °C år 2026.</li>
+   <li>Kortare tid med is, och glaciärer och havsis smälter.</li>
+   <li>Mer koldioxid i luften. Halten är i dag drygt 0,04 %.</li>
+   <li>Havsytan har stigit med 17 cm.</li>
+   <li>Havet blir surare, alltså lägre pH.</li>
+   <li>Fåglar lägger ägg tidigare, och arter flyttar till nya områden.</li>
+  </ul>
+  <h4>Vad som väntas <span class="tag gen">Växthus bild 4</span></h4>
+  <ul>
+   <li><b>Förändrad nederbörd och stigande hav.</b> Mer avdunstning ger både vattenbrist och översvämningar. Havet stiger när vattnet blir varmare och isen på land smälter.</li>
+   <li><b>Natur och jordbruk.</b> Jordbruket ökar i vissa områden och minskar i andra. Arter flyttar och den biologiska mångfalden minskar.</li>
+   <li><b>Sämre hälsa.</b> Fler dör av väderrelaterade orsaker och fler får infektionssjukdomar.</li>
+  </ul>
+  <h4>Havsförsurning <span class="tag gen">Miljö bild 9</span></h4>
+  <p>Havet tar upp koldioxid från luften. Koldioxiden reagerar med vattnet och bildar kolsyra, så pH sjunker. Kalkhalten i vattnet minskar, och djur med kalkskal som koraller och musslor får svårt att växa. Vissa djur får ont om mat, medan maneter och vissa alger gynnas.</p>
+  <h4>Återkopplingar</h4>
+  <p><span class="term">Återkopplingar</span> är processer som förstärker eller dämpar uppvärmningen. När vit is smälter blir ytan mörkare, så jorden reflekterar mindre solljus och blir ännu varmare.</p>
+  <h4>Så påverkas Sverige <span class="tag ut">Utanför underlaget</span></h4>
+  <p>Det blir varmare, särskilt på vintern, med mindre snö och kortare tid med is på sjöarna. Det blir mer nederbörd och fler översvämningar, men också fler värmeböljor och torra somrar med risk för skogsbränder. Havet stiger, vilket hotar kusterna i södra Sverige. Växtsäsongen blir längre, vilket kan ge större skördar. Arter flyttar norrut, och nya skadedjur och fästingar sprids.</p>
+  <h4>Vem släpper ut mest? <span class="tag gen">Växthus bild 16</span></h4>
+  <p>År 2018 stod Kina för ungefär 28 % av världens koldioxidutsläpp, USA för 15 %, EU för 10 % och Indien för 7 %.</p>
+  <h4>Vad forskare är oense om <span class="tag gen">Växthus bild 15</span></h4>
+  <p>Forskarna är i huvudsak överens om att människan påverkar klimatet. De är oense om hur stor del som beror på naturliga variationer, hur pålitliga gamla temperaturmätningar är och hur effekterna blir på regional nivå, eftersom det är svårt att förutsäga.</p>`},
+
+ {id:"ozon", t:"Ozon", s:"Mål 9", r:["Växthus bild 14","Begrepp D"], h:`
+  <p><span class="term">Ozon</span>, O₃, är en gas som består av tre syreatomer. Det finns väldigt lite ozon i atmosfären, men det är väldigt viktigt för livet på jorden.</p>
+  <h4>Ozonskiktet skyddar</h4>
+  <p><span class="term">Ozonskiktet</span> ligger högt upp i atmosfären. Det fungerar som jordens solglasögon och fångar upp farlig ultraviolett strålning, UV-strålning.</p>
+  <p><span class="term">Freoner</span>, CFC, är klorhaltiga gaser som förr användes i kylskåp och sprayer. De verkade perfekta, eftersom de inte reagerade med något, inte var giftiga och tålde både kyla och värme. Men efter några år stiger de upp till ozonskiktet, där de bryts ner av de starka solstrålarna. Då frigörs klor, och kloret bryter ner ozonet så att ozonskiktet tunnas ut.</p>
+  <p>Om ozonskiktet blir tunnare når mer UV-strålning jorden. Det ger mer hudcancer och ögonskador hos människor och skadar växter och plankton.</p>
+  <h4>Marknära ozon skadar</h4>
+  <p><span class="term">Marknära ozon</span> bildas när avgaser, till exempel kväveoxider, belyses av starkt solljus. Redan vid låga halter skadar det levande material. Det ger irritation i lungor och ögon och skadar växtligheten.</p>
+  <p class="tip">Ozon högt upp skyddar oss. Ozon nere vid marken är en förorening.</p>
+  <p>Ozon är också en växthusgas. Bland miljömålen är Skyddande ozonskikt det enda med en glad grön gubbe på bilden, eftersom freonerna har förbjudits och skiktet håller på att läka.</p>`},
+
+ {id:"forsurning", t:"Försurning", s:"Mål 10", r:["Miljö bild 4–13","Begrepp E"], h:`
+  <h4>pH-skalan <span class="tag gen">Miljö bild 4</span></h4>
+  <p><span class="term">pH-skalan</span> visar hur surt eller basiskt något är. pH 7 är neutralt. Lägre värden är surare, och högre värden är basiska. Varje steg är en tiodubbling, så pH 5 är tio gånger surare än pH 6.</p>
+  <div class="ph" role="img" aria-label="pH-skala från 0, surt, till 14, basiskt"></div>
+  <div class="phl"><span>0 batterisyra</span><span>3 ättika</span><span>7 neutralt</span><span>9 bikarbonat</span><span>14</span></div>
+  <h4>Orsaker <span class="tag gen">Miljö bild 5–7</span></h4>
+  <p><span class="term">Försurning</span> betyder att pH sjunker i mark och vatten. Den största orsaken är <span class="term">surt regn</span>. Fossila bränslen som bensin, olja och kol innehåller svavel, som bildar svaveldioxid vid förbränningen. I varma motorer reagerar dessutom luftens kväve med syre och bildar kväveoxider. Svaveldioxid och kväveoxider från industri, trafik och förbränning reagerar med vatten i luften och bildar syror, som faller ner med regnet eller som torrt nedfall.</p>
+  <p>Så här går det till med kvävet, enligt bild 7:</p>
+  <div class="formula">N₂ + O₂ → 2 NO &nbsp;(i en varm motor, över 1200 °C)<br>2 NO + O₂ → 2 NO₂<br>NO₂ + vatten → salpetersyra, HNO₃<br>HNO₃ + H₂O → H₃O⁺ + NO₃⁻</div>
+  <p>Salpetersyran har två effekter. Oxoniumjonen H₃O⁺ försurar. Nitratjonen NO₃⁻ fungerar som gödning. Kväveoxiderna bidrar alltså både till försurning och till övergödning.</p>
+  <h4>Konsekvenser <span class="tag gen">Miljö bild 9–13</span></h4>
+  <ul>
+   <li>Barrträd skadas, och i värsta fall dör hela skogar.</li>
+   <li>Näringsämnen urlakas ur marken.</li>
+   <li>Aluminium frigörs ur marken och skadar fiskar och andra djur i vattnet.</li>
+   <li>Vid för lågt pH i sjöarna dör fiskarna.</li>
+   <li>Människor kan skadas via dricksvattnet om pH blir för lågt.</li>
+   <li>Material vittrar snabbare, så att till exempel gamla statyer vittrar sönder.</li>
+  </ul>
+  <h4>Åtgärder <span class="tag gen">Miljö bild 11</span></h4>
+  <ul>
+   <li>Minska utsläppen av svavel- och kväveoxider, till exempel med renare bränslen och rening av avgaser och rökgaser.</li>
+   <li><span class="term">Kalkning</span>. Kalk neutraliserar sura sjöar. Det är första hjälpen och måste göras med jämna mellanrum, men det löser inte orsaken.</li>
+   <li>Ändrad livsstil, till exempel att åka mindre bil, cykla, gå och åka kollektivt.</li>
+  </ul>`},
+
+ {id:"overgodning", t:"Övergödning", s:"Mål 10", r:["Miljö bild 14–18","Begrepp E"], h:`
+  <p><span class="term">Övergödning</span>, eller eutrofiering, betyder att det kommer för mycket <span class="term">närsalter</span> till vattnet, främst kväve och fosfor. Närsalter är ämnen som växter och alger behöver för att växa.</p>
+  <h4>Orsaker <span class="tag gen">Miljö bild 15–16</span></h4>
+  <ul>
+   <li><b>Jordbruk och skogsbruk.</b> Överskott av gödsel med kväve och fosfor sprids via grundvattnet ut i vattendragen.</li>
+   <li><b>Industri och trafik.</b> Utsläpp av kväveoxider ökar halten kväve och sänker dessutom pH.</li>
+   <li><b>Reningsverk och enskilda avlopp.</b> Närsalter följer med avloppsvattnet. Reningsverken tar bort ungefär 90 % av fosforn, men är sämre på kväve.</li>
+   <li><b>Sediment.</b> Gamla närsalter i bottnen kan läcka ut i vattnet igen.</li>
+  </ul>
+  <h4>Vad händer i vattnet? <span class="tag gen">Miljö bild 16–17</span></h4>
+  <p>För mycket näring ger <span class="term">algblomning</span>, alltså kraftig tillväxt av alger och växtplankton. Vattnet blir grumligt, och det blir mindre ljus på djupet. När algerna dör sjunker de till botten, där bakterier bryter ner dem. Nedbrytningen förbrukar syre.</p>
+  <p>Under <span class="term">språngskiktet</span>, gränsen mellan det varma ytvattnet och det kalla bottenvattnet, blandas inget nytt syre in. När syret tar slut klarar sig bara svavelbakterier. De bildar <span class="term">svavelväte</span>, som luktar ruttna ägg. Fiskar och bottendjur dör, och det blir <span class="term">döda bottnar</span>.</p>
+  <h4>Åtgärder <span class="tag gen">Miljö bild 18</span></h4>
+  <ul>
+   <li>Mindre och bättre anpassad gödsling. Bara ungefär 45 % av gödseln tas verkligen upp av växterna.</li>
+   <li>Bättre markstruktur och dränering.</li>
+   <li>Bättre reningsverk, särskilt för kväve.</li>
+   <li>Skyddszoner, dammar och våtmarker som samlar upp kväve och fosfor innan det når havet. Genomgången påpekar att diken och kanaler också kan öka transporten till havet.</li>
+  </ul>
+  <h4>Köttproduktion i inlandet och Östersjön</h4>
+  <p>Djuren ger mycket gödsel, och fodret odlas på åkrar som gödslas. Det kväve och den fosfor som växterna inte tar upp rinner med grundvattnet, bäckarna och älvarna ut i Östersjön. Där ger det algblomning, syrebrist och döda bottnar, fast djuren står långt från havet.</p>
+  <h4>Försurning eller övergödning?</h4>
+  <table class="vit">
+   <tr><th></th><th>Försurning</th><th>Övergödning</th></tr>
+   <tr><th>Orsak</th><td>Syror från svavel- och kväveoxider, surt regn</td><td>För mycket näring, kväve och fosfor</td></tr>
+   <tr><th>Vad händer</th><td>pH sjunker</td><td>Algblomning och syrebrist</td></tr>
+   <tr><th>Sjön ser ut</th><td>Ofta klar men livlös</td><td>Grumlig och grön</td></tr>
+   <tr><th>Första hjälpen</th><td>Kalkning</td><td>Minska tillförseln av näring</td></tr>
+  </table>`},
+
+ {id:"orsaker", t:"Orsaker och kritiskt tänkande", s:"Mål 12", r:["Miljö bild 19","Växthus bild 15","Begrepp C"], h:`
+  <h4>Orsaker bakom miljöförstöringen <span class="tag gen">Miljö bild 19</span></h4>
+  <ul>
+   <li><b>Ökad konsumtion.</b> Vi använder ungefär tio gånger mer naturresurser än i början av 1900-talet. Vi bryter malm och kol, pumpar upp olja och gas, odlar mer åkermark och avverkar mer skog än någonsin.</li>
+   <li><b>Fler och längre transporter.</b> Ju fler varor vi köper, desto fler transporter behövs. Vi reser också allt mer själva.</li>
+   <li><b>Beroende av fossila bränslen.</b> De är vår största energikälla men tar slut så småningom. Förbränningen orsakar många miljöproblem, och utvinning och transport kan skada miljön.</li>
+  </ul>
+  <h4>Överens och oense</h4>
+  <p>Forskarna är i huvudsak överens om att människan påverkar klimatet. De är oense om hur stor del som beror på naturliga variationer, hur pålitliga gamla temperaturmätningar är och hur effekterna blir regionalt. Att forskare diskuterar detaljer betyder alltså inte att de är osäkra på helheten.</p>
+  <h4>Så värderar du information</h4>
+  <ul>
+   <li>Vem står bakom, och vad vill avsändaren?</li>
+   <li>Bygger det på forskning, eller är det en åsikt?</li>
+   <li>När skrevs det? Fakta om klimatet ändras snabbt.</li>
+   <li>Säger andra pålitliga källor samma sak?</li>
+  </ul>
+  <p>Exempel. Någon säger att klimatet alltid har förändrats och att det därför är naturligt. Det stämmer att klimatet har ändrats förr. Men dagens uppvärmning går mycket snabbare och följer ökningen av koldioxid från fossila bränslen, och det är forskarna överens om.</p>`}
+];
+/* ===================== LÄRARENS FRÅGOR =====================
+   p: [etikett, [mönster]]  Mönstren jämförs med svaret i gemener, utan å, ä och ö. */
+const QS = [
+ /* ---------- Energiflöde och energikällor, bild 19 ---------- */
+ {id:"e1", g:["en"], w:["Energi fråga 1"], l:"kallor", r:["Energi bild 7–8","Begrepp A"],
+  q:"Vad är skillnaden mellan kapitalenergi och flödesenergi?",
+  p:[["Kapitalenergi tar slut, är inte förnybar",["tar slut","begransad","inte fornybar","ej fornybar","icke fornybar","andlig","fornyas inte"]],
+     ["Exempel på kapitalenergi",["fossil","olja","\\bkol\\b","naturgas","karnkraft","uran"]],
+     ["Flödesenergi är förnybar och nybildas",["fornybar","nybildas","tar inte slut","aterbildas","hela tiden"]],
+     ["Exempel på flödesenergi",["\\bsol","vind","vattenkraft","vag","bio"]]],
+  a:`<p>Kapitalenergi är begränsad och inte förnybar. Den tar slut när vi använder den, till exempel fossila bränslen och kärnkraft. Flödesenergi är förnybar och nybildas hela tiden, till exempel biobränsle, vattenkraft, vindkraft, solenergi och vågenergi.</p>`},
+ {id:"e2", g:["en"], w:["Energi fråga 2"], l:"kallor", r:["Energi bild 11"],
+  q:"Vad är fördelarna och nackdelarna med fossila bränslen?",
+  p:[["Fördel: billiga och lätta att få tag på",["billig","lagt pris","lattatkomlig","stora mangder","gott om","latt att"]],
+     ["Fördel: utvecklad teknik",["teknik","motor","utvecklad","etablerad"]],
+     ["Nackdel: koldioxid och växthuseffekt",["koldioxid","co2","vaxthus","uppvarmning","klimat"]],
+     ["Nackdel: svavel- och kväveoxider, surt regn",["svavel","kvaveoxid","nox","forsurning","surt regn"]],
+     ["Nackdel: tar slut, läckage eller tungmetaller",["tar slut","lack","tungmetall","damm","smuts"]]],
+  a:`<p><b>Fördelar.</b> De är lättåtkomliga i stora mängder och till ett lågt pris. Det finns utvecklad teknik för att använda dem, som förbränningsmotorer och värmeanläggningar.</p><p><b>Nackdelar.</b> Förbränningen släpper ut koldioxid, som förstärker växthuseffekten, och svavel- och kväveoxider, som ger surt regn. Kolbrytning ger smutsig miljö, olja kan läcka ut vid utvinning och transport, och kol innehåller tungmetaller. Dessutom tar de slut.</p>`},
+ {id:"e3", g:["en"], w:["Energi fråga 3"], l:"kallor", r:["Energi bild 12","Begrepp A"],
+  q:"Hur utvinner vi kärnkraft? Och vad är nackdelarna med det?",
+  p:[["Urankärnor klyvs",["klyv","fission"]],["Uran",["uran"]],
+     ["Värmen blir ånga som driver turbiner",["anga","turbin","generator","varm"]],
+     ["Radioaktivt avfall och strålning",["radioaktiv","stralning","avfall"]],
+     ["Slutförvaring under lång tid",["slutforvar","lang tid","tusentals","100 000"]]],
+  a:`<p>I ett kärnkraftverk klyvs urankärnor, uran-235. Då frigörs väldigt mycket energi som värme. Värmen kokar vatten till ånga, och ångan driver turbiner och generatorer som ger el.</p><p>Nackdelen är att klyvningsprodukterna är starkt radioaktiva. De sänder ut farlig strålning under mycket lång tid, så avfallet måste slutförvaras säkert.</p>`},
+ {id:"e4", g:["en"], w:["Energi fråga 4"], l:"sverige", r:["Utanför underlaget"],
+  q:"Varför förbrukar vi mycket energi i Sverige?",
+  p:[["Kallt klimat, uppvärmning",["kall","uppvarmning","vinter","varma upp"]],
+     ["Långa avstånd och transporter",["avstand","transport","glest","stort land"]],
+     ["Energikrävande industri",["industri","pappers","\\bstal","gruv","skogs"]],
+     ["Hög levnadsstandard",["standard","rika","konsum"]]],
+  a:`<p>Det är kallt en stor del av året, så vi måste värma våra hus. Landet är stort och glest befolkat, så det blir långa transporter. Vi har mycket energikrävande industri, som skogs- och pappersindustri, stålverk och gruvor. Vi har också hög levnadsstandard och konsumerar mycket.</p>`},
+ {id:"e5", g:["en"], w:["Energi fråga 5"], l:"kallor", r:["Energi bild 14","Energi bild 16"],
+  q:"Vad är det som gör att solceller inte är lika effektiva i Sverige som vattenkraft?",
+  p:[["Solceller har låg verkningsgrad",["liten del","verkningsgrad","inte sarskilt effektiv","ineffektiv","lag effekt"]],
+     ["Lite sol på vintern när vi behöver mest el",["vinter","mork","lite sol","morker"]],
+     ["Vattenkraft kan lagras i magasin",["lagra","magasin","damm","reglera","spara vatten"]],
+     ["Solceller är dyra och tar plats",["dyr","plats"]]],
+  a:`<p>Solcellerna kan bara omvandla en liten del av solens energi till el, så de har låg verkningsgrad. I Sverige är det dessutom mörkt på vintern, just när vi behöver mest el. Tekniken är också dyr och tar mycket plats.</p><p>Vattenkraften kan i stället lagras i vattenmagasin och användas när elen behövs, oavsett väder och årstid.</p>`},
+ {id:"e6", g:["en"], w:["Energi fråga 6"], l:"kallor", r:["Energi bild 15"],
+  q:"Vad är nackdelarna med vindkraft?",
+  p:[["Varje verk ger lite energi, det behövs många",["manga","lite energi","liten energi","massor"]],
+     ["Förändrar landskapsbilden",["landskap","fult","utsikt","syns"]],
+     ["Elen varierar med vädret",["vader","blaser","ojamn","varierar"]]],
+  a:`<p>Varje vindkraftverk ger väldigt lite energi, så det behövs väldigt många. En skog av vindkraftverk förändrar landskapsbilden kraftigt. Elproduktionen varierar också med vädret, eftersom det inte alltid blåser.</p>`},
+ {id:"e7", g:["en"], w:["Energi fråga 7"], l:"kallor", r:["Energi bild 14"],
+  q:"Vad är nackdelarna med vattenkraft?",
+  p:[["Stora ingrepp i naturen och ekosystemen",["ingrepp","ekosystem","natur","fisk","alv"]],
+     ["Torrlagda stränder",["torrlagd","strand"]],
+     ["Kraftledningsgator",["kraftledning","ledning"]]],
+  a:`<p>Vattenkraften medför stora ingrepp i naturen, vilket påverkar ekosystemen, till exempel fiskarna i älvarna. Det blir torrlagda stränder och kraftledningsgator genom skogen.</p>`},
+ {id:"e8", g:["en"], w:["Energi fråga 8"], l:"kallor", r:["Energi bild 13","Begrepp A"],
+  q:"Kan vi ersätta fossila bränslen med endast biobränsle?",
+  p:[["Nej, det räcker inte",["\\bnej\\b","racker inte","inte racka","inte tillrackligt","for lite","inte mojligt","inte bara"]],
+     ["Konkurrens om mark och råvara",["mark","mat","konkurr","skog","ravara","andra produkter"]],
+     ["Biobränsle har också nackdelar",["aska","fororen","utslapp","kalhygg","landskap"]],
+     ["Behövs en blandning och mindre förbrukning",["blandning","flera","kombin","spara","effektiv","\\bsol","vind","vattenkraft"]]],
+  a:`<p>Nej, inte helt. Biobränsle är förnybart, men det skulle behövas enorma ytor skog och åkermark för att ersätta all olja, kol och gas. Då konkurrerar det med matproduktion och andra produkter från skogen. Förbränningen ger också aska och föroreningar.</p><p>Därför behövs en blandning av energikällor, som vind, sol och vattenkraft, och vi måste också använda mindre energi och använda den effektivare.</p>`},
+ {id:"e9", g:["en"], w:["Energi fråga 9"], l:"energi", r:["Begrepp A","Energi bild 4"],
+  q:"Vilka energiomvandlingar sker när vi kör en bil?",
+  p:[["Kemisk energi i bränslet",["kemisk"]],["Blir rörelseenergi",["rorelse","mekanisk","kinetisk"]],
+     ["Mycket blir värme, spillvärme",["varme"]],["Bromsar, el eller ljud",["broms","ljud","ljus","elektrisk","batteri"]]],
+  a:`<p>Den kemiska energin i bensinen omvandlas till värme när bränslet förbränns i motorn, och värmen blir rörelseenergi. Bara 30–40 % blir rörelse, resten blir spillvärme. När bilen bromsar blir rörelseenergin värme i bromsarna. En liten del blir också elektrisk energi, ljus och ljud.</p>`},
+ {id:"e10", g:["en"], w:["Energi fråga 10"], l:"energi", r:["Energi bild 2","Begrepp A"],
+  q:"Vad säger energiprincipen?",
+  p:[["Energi kan inte skapas eller förstöras",["skapas","forstor","forsvinn"]],
+     ["Den kan bara omvandlas",["omvandl","byter form","annan form","andra former"]],
+     ["Kvaliteten minskar vid omvandling",["kvalitet"]]],
+  a:`<p>Energi kan inte skapas eller förstöras. Den kan bara omvandlas mellan olika former. Vid varje omvandling minskar energins kvalitet.</p>`},
+ {id:"e11", g:["en"], w:["Energi fråga 11"], l:"energi", r:["Energi bild 2–3","Begrepp A"],
+  q:"Varför minskar energikvaliteten vid energiomvandling?",
+  p:[["En del blir alltid värme",["varme"]],
+     ["Värmen sprids ut och är svår att använda",["sprid","svar att","kan inte anvandas","lag kvalitet","oanvandbar"]],
+     ["Energin finns kvar men blir mindre användbar",["finns kvar","forsvinner inte","inte forsvinn","anvandbar"]]],
+  a:`<p>Vid varje omvandling blir en del av energin värme, som sprids ut i omgivningen. Värme har låg kvalitet, eftersom den är svår att omvandla till andra energiformer eller till arbete. Energin finns alltså kvar, men den blir mindre användbar.</p>`},
+ {id:"e12", g:["en"], w:["Energi fråga 12"], l:"energi", r:["Energi bild 4","Begrepp A"],
+  q:"Vad är verkningsgrad? Jämför mellan elbil och bensinbil!",
+  p:[["Andel av energin som blir nyttig",["nyttig"]],["Delat med den tillförda energin",["tillford"]],
+     ["Mäts i procent",["procent","%"]],["Elbil ca 70 %",["70"]],["Bensinbil 30–40 %",["30","40"]]],
+  a:`<p>Verkningsgrad visar hur stor del av den tillförda energin som blir nyttig energi, alltså det vi vill ha. Den räknas ut som nyttig energi ÷ tillförd energi × 100 och anges i procent.</p><p>En elbil har ungefär 70 % verkningsgrad och är mycket effektiv. En bensinbil har bara 30–40 %, eftersom det mesta av bränslets energi blir värme i motorn.</p>`},
+
+ /* ---------- Växthuseffekten, bild 18 ---------- */
+ {id:"v1", g:["vx"], w:["Växthus fråga 1"], l:"vaxthus", r:["Växthus bild 11","Begrepp C"],
+  q:"Nämn 5 gaser som bidrar till växthuseffekten. Hur bildas de?",
+  p:[["Koldioxid",["koldioxid","co2"]],["Metan",["metan","ch4"]],["Lustgas",["lustgas","dikvaveoxid","n2o"]],
+     ["Vattenånga",["vattenanga","\\bvatten","h2o"]],["Ozon eller freoner",["ozon","freon","cfc","hfc","o3"]],
+     ["Förbränning ger koldioxid",["forbrann","eld"]],["Kor, gödsel eller soptippar ger metan och lustgas",["\\bkor\\b","idissl","gods","risodl","soptipp","jordbruk"]]],
+  a:`<ul><li><b>Koldioxid</b> bildas vid förbränning av fossila bränslen och biomassa, vid avskogning och vid cellandning.</li><li><b>Metan</b> bildas vid idisslares matsmältning, i risodlingar, i soptippar och vid gödselhantering.</li><li><b>Lustgas</b> bildas främst vid gödsling av jordbruksmark och vid vissa industriprocesser.</li><li><b>Vattenånga</b> bildas när vatten avdunstar.</li><li><b>Freoner</b> är konstgjorda gaser från gamla kylskåp och sprayer. <b>Ozon</b> bildas nära marken av avgaser och solljus.</li></ul>`},
+ {id:"v2", g:["vx"], w:["Växthus fråga 2"], l:"vaxthus", r:["Växthus bild 13","Begrepp C"],
+  q:"Jämför livslängd och GWP mellan växthusgaserna.",
+  p:[["Koldioxid har GWP 1",["\\b1\\b","\\bett\\b"]],["Koldioxid stannar 100–1000 år",["1000","hundratals","100"]],
+     ["Metan GWP ca 28",["28"]],["Metan ca 12 år",["12"]],["Lustgas GWP ca 265",["265","27[0-3]"]],["Lustgas ca 120 år",["120","110"]],
+     ["Freoner värmer mest, HFC ca 1430",["1 ?430","freon","hfc"]]],
+  a:`<p>GWP visar hur mycket mer en gas värmer än samma mängd koldioxid under 100 år.</p><ul><li>Koldioxid har GWP 1 och stannar i atmosfären i 100–1000 år.</li><li>Metan har GWP ungefär 28 men stannar bara ungefär 12 år.</li><li>Lustgas har GWP ungefär 265 och stannar ungefär 120 år.</li><li>Freonen HFC-134a har GWP ungefär 1430 och stannar ungefär 14 år.</li></ul><p>Koldioxid värmer minst per kilo, men vi släpper ut mest av den och den stannar längst.</p>`},
+ {id:"v3", g:["vx"], w:["Växthus fråga 3"], l:"vaxthus", r:["Växthus bild 18","Begrepp C"],
+  q:"Vilken är den viktigaste växthusgasen, som står för ca 80 %?",
+  p:[["Koldioxid",["koldioxid","co2"]],["Från förbränning och människans utsläpp",["forbrann","fossil","manniska","utslapp"]],
+     ["Vattenånga är störst i den naturliga effekten",["vattenanga","vatten"]]],
+  a:`<p>Koldioxid. Den står för ungefär 80 % av de växthusgaser som släpps ut, främst från förbränning av fossila bränslen. Den är den viktigaste växthusgasen som människan påverkar.</p><p>Vattenångan står för den största delen av den naturliga växthuseffekten, men den styr vi inte direkt med våra utsläpp.</p>`},
+ {id:"v5", g:["vx"], w:["Växthus fråga 5","Växthus fråga 10"], l:"klimat", r:["Växthus bild 4","Växthus bild 10","Begrepp C"],
+  q:"På vilka sätt kan man se i naturen och vår miljö att klimatet påverkas? Vilka effekter märks redan?",
+  p:[["Högre medeltemperatur",["temperatur","varmare","1[,.]64"]],["Is och glaciärer smälter",["glaciar","\\bis","smalt"]],
+     ["Havsytan stiger",["havsniva","havsytan","havet stiger","17 cm"]],["Havet blir surare",["surare","ph","forsur"]],
+     ["Fåglar och andra arter påverkas",["fagl","agg","hack","arter"]],["Förändrad nederbörd",["nederbord","regn","oversvamn","torka"]]],
+  a:`<ul><li>Medeltemperaturen har ökat, enligt genomgången med 1,64 °C år 2026.</li><li>Glaciärer och havsis smälter, och isen ligger kortare tid.</li><li>Havsytan har stigit med 17 cm.</li><li>Havet blir surare, alltså lägre pH.</li><li>Fåglar lägger ägg tidigare, och arter flyttar till nya områden.</li><li>Nederbörden förändras, med både torka och översvämningar.</li></ul>`},
+ {id:"v6", g:["vx","hu"], w:["Växthus fråga 6","Hållbar fråga 7"], l:"klimat", r:["Utanför underlaget"],
+  q:"Hur kommer vi i Sverige att påverkas om temperaturen stiger?",
+  p:[["Varmare vintrar, mindre snö och is",["sno","vinter","\\bis","varmare"]],["Mer nederbörd och översvämningar",["nederbord","oversvamn","regn"]],
+     ["Havet stiger vid kusterna",["havsniva","havet stiger","kust","havsytan"]],["Värmeböljor, torka eller skogsbränder",["varmebolj","torka","brand"]],
+     ["Längre växtsäsong",["vaxtsasong","skord","odla"]],["Nya arter och skadedjur",["arter","fasting","skadedjur","norrut"]]],
+  a:`<p>Det blir varmare, särskilt på vintern, med mindre snö och kortare tid med is. Det blir mer nederbörd och fler översvämningar, men också fler värmeböljor och torra somrar med risk för skogsbränder. Havet stiger, vilket hotar kusterna i södra Sverige. Växtsäsongen blir längre, så vissa grödor kan ge mer. Arter flyttar norrut, och nya skadedjur och fästingar sprids.</p>`},
+ {id:"v7", g:["vx","hu"], w:["Växthus fråga 7","Hållbar fråga 9"], l:"losningar", r:["Begrepp C","Hållbar bild 6"],
+  q:"Hur kan vi som privatpersoner påverka utsläppen av koldioxid?",
+  p:[["Resa klimatsmart",["cykl","kollektiv","\\bga\\b","promen","samak","elbil","mindre bil","\\btag\\b","\\btaget\\b"]],["Flyga mindre",["flyg"]],
+     ["Äta mindre kött",["kott","vegetar","vegan"]],["Köpa mindre eller begagnat",["begagnat","kop mindre","konsumera mindre","reparer","second","ateranv"]],
+     ["Spara energi",["spara","energi","slacka","lampa"]],["Påverka som konsument eller väljare",["miljomark","konsumentmakt","rosta","paverka"]]],
+  a:`<ul><li>Cykla, gå, åka kollektivt eller samåka i stället för att ta bilen.</li><li>Flyga mindre.</li><li>Äta mindre kött.</li><li>Köpa mindre, köpa begagnat och laga saker.</li><li>Spara energi hemma.</li><li>Välja miljömärkt och använda sin konsumentmakt, och rösta på politiker som vill minska utsläppen.</li></ul>`},
+ {id:"v8", g:["vx","hu"], w:["Växthus fråga 8–9","Hållbar fråga 10"], l:"ozon", r:["Växthus bild 14","Begrepp D"],
+  q:"Vad är ozon? Hur bildas marknära ozon?",
+  p:[["En gas av tre syreatomer",["tre syre","o3"]],["Ozonskiktet skyddar mot UV",["uv","ultraviolett","solglasog","skydd"]],
+     ["Marknära ozon kommer från avgaser och kväveoxider",["kvaveoxid","avgas","nox"]],["Solljus behövs",["\\bsol"]],
+     ["Skadar lungor, ögon och växter",["lung","ogon","vaxt","skad"]]],
+  a:`<p>Ozon, O₃, är en gas som består av tre syreatomer. Högt upp i atmosfären finns ozonskiktet, som fungerar som jordens solglasögon och skyddar oss mot farlig UV-strålning.</p><p>Marknära ozon bildas när avgaser, till exempel kväveoxider, belyses av starkt solljus. Det skadar lungor, ögon och växtlighet.</p>`},
+ {id:"v12", g:["vx","hu"], w:["Växthus fråga 12","Hållbar fråga 13"], l:"ozon", r:["Växthus bild 14","Begrepp D"],
+  q:"Hur kan livet på jorden påverkas om ozonskiktet fortsätter att förtunnas?",
+  p:[["Mer UV-strålning når jorden",["uv","ultraviolett","stralning"]],["Mer hudcancer",["cancer"]],["Ögonskador",["ogon"]],["Skadar växter och plankton",["vaxt","plankton","skord"]]],
+  a:`<p>Då når mer UV-strålning jordytan. Det ger mer hudcancer och ögonskador hos människor och skadar växter och plankton, som är början på många näringskedjor.</p>`},
+ {id:"v13", g:["vx","hu"], w:["Växthus fråga 13","Hållbar fråga 2"], l:"resurser", r:["Hållbar bild 7–8","Begrepp B"],
+  q:"Vad menas med ekologiskt fotavtryck, och vilken enhet mäts det i? Jämför Sverige med medelvärdet i världen. Konsumerar vi lagom eller överkonsumerar vi?",
+  p:[["Yta mark och vatten som behövs",["yta","mark","omrade"]],["För vår konsumtion och vårt avfall",["konsum","avfall","standard","levnad"]],
+     ["Mäts i hektar per person",["hektar","\\bha\\b"]],["Svensk ca 7 hektar",["\\b7\\b","sju"]],["Världen ca 2,2 hektar",["2[,.]2"]],
+     ["Vi överkonsumerar",["overkonsum","jordklot","jordar","for mycket"]]],
+  a:`<p>Det ekologiska fotavtrycket är hur stor yta mark och vatten en person eller ett land behöver för sin konsumtion och för att ta hand om avfallet. Det mäts i hektar per person.</p><p>En svensk har ett fotavtryck på ungefär 7 hektar, medan genomsnittet i världen är ungefär 2,2 hektar. Om alla levde som vi skulle det behövas ungefär tre jordklot. Vi konsumerar alltså inte lagom, vi överkonsumerar.</p>`},
+ {id:"v14", g:["vx"], w:["Växthus fråga 14"], l:"orsaker", r:["Växthus bild 15","Begrepp C"],
+  q:"Vad är forskare oense om när det gäller klimatförändringar?",
+  p:[["Hur mycket som beror på naturliga variationer",["natur","variation"]],["Hur pålitliga gamla mätningar är",["gamla","matning"]],
+     ["Hur effekterna blir regionalt",["region","lokal"]],["Överens om att människan påverkar",["overens","manniska"]]],
+  a:`<p>Forskarna är oense om hur stor del av klimatförändringarna som beror på naturliga variationer, hur pålitliga gamla temperaturmätningar är och hur effekterna blir på regional nivå, eftersom det är svårt att förutsäga. Att människan påverkar klimatet är de i huvudsak överens om.</p>`},
+
+ /* ---------- Hållbar utveckling, bild 13 ---------- */
+ {id:"h1", g:["hu"], w:["Hållbar fråga 1"], l:"hallbar", r:["Hållbar bild 1","Begrepp B"],
+  q:"Vilka är de tre aspekterna i ett hållbart samhälle? Förklara!",
+  p:[["Ekologisk",["ekolog"]],["Natur, arter, vatten och jord bevaras",["natur","arter","vatten","jord","miljo"]],
+     ["Ekonomisk",["ekonom"]],["Arbete och välfärd över tid",["arbete","valfard","livskraft","jobb"]],
+     ["Social",["social"]],["Människors hälsa och behov, inte på andras bekostnad",["manniskor","halsa","kultur","bekostnad","rattvis","behov"]],
+     ["Alla tre måste samspela",["helhet","samspel","alla tre","tillsammans"]]],
+  a:`<p><b>Ekologisk hållbarhet.</b> Naturen, arterna, vattnet och jorden bevaras på lång sikt.</p><p><b>Ekonomisk hållbarhet.</b> Ekonomin är livskraftig och ger arbete och välfärd över tid.</p><p><b>Social hållbarhet.</b> Människors behov, hälsa och kultur tas tillvara, och utvecklingen sker inte på andras bekostnad.</p><p>För hållbar utveckling måste alla tre samspela. Det kallas helhetssyn.</p>`},
+ {id:"h3", g:["hu"], w:["Hållbar fråga 3"], l:"losningar", r:["Begrepp B"],
+  q:"Välj en produkt och resonera i korta drag om hur dess livscykel ser ut, alltså gör en snabb livscykelanalys.",
+  p:[["Råvara",["ravara","odl","bryt","utvinn","bomull","olja","malm"]],["Tillverkning",["tillverk","fabrik","produce","sys"]],
+     ["Transport",["transport","frakt","bat","lastbil","flyg"]],["Användning",["anvand","tvatt","ladd","drift"]],
+     ["Avfall eller återvinning",["avfall","atervinn","kast","sopor","slang","ateranv"]]],
+  a:`<p>Exempel, en t-shirt i bomull.</p><ul><li><b>Råvara.</b> Bomullen odlas med mycket vatten och bekämpningsmedel.</li><li><b>Tillverkning.</b> Tyget färgas och sys i en fabrik, ofta i Asien, med energi och kemikalier.</li><li><b>Transport.</b> Tröjan fraktas till Sverige med båt och lastbil.</li><li><b>Användning.</b> Den tvättas många gånger, vilket kräver vatten och el.</li><li><b>Avfall.</b> Den slängs, eller lämnas vidare och återanvänds.</li></ul><p>Störst påverkan har odlingen och tillverkningen, så det bästa är att använda tröjan länge eller köpa begagnat.</p>`},
+ {id:"h4", g:["hu","mi"], w:["Hållbar fråga 4","Miljö fråga 12"], l:"resurser", r:["Utanför underlaget"],
+  q:"Vilken typ av konsumtion ger störst ekologiskt fotavtryck utomlands av oss svenskar?",
+  p:[["Mat och livsmedel",["\\bmat\\b","livsmedel","kott","kaffe","frukt","foder"]],["Kläder och elektronik",["klad","elektronik","mobil","prylar","varor"]],
+     ["Det vi importerar",["import","utomlands","andra lander","tillverkas"]]],
+  a:`<p>Det vi importerar, framför allt mat och varor som kläder och elektronik. Kött, foder, kaffe och frukt odlas på mark i andra länder, och kläder och elektronik tillverkas där. Naturvårdsverket räknar med att ungefär två tredjedelar av utsläppen från svensk konsumtion sker utomlands.</p>`},
+ {id:"h5", g:["hu","mi"], w:["Hållbar fråga 5","Miljö fråga 13"], l:"losningar", r:["Hållbar bild 6","Begrepp B"],
+  q:"Hur kan man som svensk minska sitt ekologiska fotavtryck?",
+  p:[["Äta mindre kött och slänga mindre mat",["kott","vegetar","matsvinn","svinn","lokal"]],["Resa klimatsmart och flyga mindre",["flyg","cykl","kollektiv","bil"]],
+     ["Köpa mindre, begagnat eller laga",["kop","begagnat","reparer","laga","second","lana"]],["Spara energi",["energi","spara","\\bel\\b","varme"]],
+     ["Återvinna",["atervinn","sorter"]]],
+  a:`<ul><li>Äta mindre kött och slänga mindre mat.</li><li>Flyga mindre och cykla, gå eller åka kollektivt.</li><li>Köpa färre saker, köpa begagnat och laga det som går sönder.</li><li>Spara energi hemma.</li><li>Sortera och återvinna avfallet.</li></ul>`},
+ {id:"h6", g:["hu"], w:["Hållbar fråga 6"], l:"overgodning", r:["Miljö bild 16","Begrepp E"],
+  q:"Hur kan köttproduktion i inlandet leda till övergödning i Östersjön?",
+  p:[["Gödsel och gödslade foderåkrar",["gods","foder"]],["Överskott av kväve och fosfor",["kvave","fosfor","narsalt","naring"]],
+     ["Rinner via grundvatten och älvar till havet",["grundvatt","alv","back","vattendrag","rinner","till havet","ut i havet"]],
+     ["Algblomning och syrebrist",["alg","syre","doda bottnar"]]],
+  a:`<p>Djuren ger mycket gödsel, och fodret odlas på åkrar som gödslas. Det kväve och den fosfor som växterna inte tar upp rinner med grundvattnet, bäckarna och älvarna ut i Östersjön. Där ger näringen algblomning. När algerna bryts ner förbrukas syret, och det blir syrebrist och döda bottnar.</p>`},
+ {id:"h8", g:["hu"], w:["Hållbar fråga 8"], l:"losningar", r:["Begrepp B","Hållbar bild 2"],
+  q:"Vad är skillnaden mellan cirkulärt tänkande och linjärt tänkande?",
+  p:[["Linjärt: ta, tillverka, använda, slänga",["linjar","slit","slang","kast"]],["Cirkulärt: återanvända, reparera, återvinna",["cirkul","kretslopp","ateranv","reparer","atervinn"]],
+     ["Resurserna hålls kvar i omlopp",["omlopp","resurs","avfall","ta slut"]]],
+  a:`<p>Linjärt tänkande, slit och släng, betyder att vi tar resurser, tillverkar, använder och kastar. Cirkulärt tänkande, eller kretsloppstänkande, betyder att vi återanvänder, reparerar och återvinner, så att resurserna hålls i omlopp och det blir mindre avfall.</p>`},
+ {id:"h11", g:["hu","mi"], w:["Hållbar fråga 11","Miljö fråga 14"], l:"resurser", r:["Hållbar bild 8","Begrepp B"],
+  q:"Vad menas med bärkraft, alltså miljöns bärkraft?",
+  p:[["Hur mycket belastning miljön tål",["belastning","\\btal","klarar","palfrestning"]],["Utan att skadas på lång sikt",["lang sikt","langsiktig","skad","aterhamt","aterskap"]],
+     ["Jordens bärkraft överskrids i dag",["overskrid","1[,.]5","overkonsum","jordklot"]]],
+  a:`<p>Bärkraft är hur mycket belastning en miljö, eller hela jorden, tål utan att skadas på lång sikt. I dag överskrids jordens bärkraft. På lång sikt skulle det behövas 1,5 jordklot för det mänskligheten använder.</p>`},
+ {id:"h12", g:["hu"], w:["Hållbar fråga 12"], l:"ozon", r:["Växthus bild 14","Begrepp D"],
+  q:"Varför förtunnas ozonskiktet, som finns på hög höjd i atmosfären?",
+  p:[["Freoner, CFC",["freon","cfc"]],["Från kylskåp och sprayer",["kylskap","spray"]],["Bryts ner av solens UV-strålning",["uv","solstral","bryts ner","bryts ned","solljus"]],
+     ["Kloret bryter ner ozonet",["klor"]]],
+  a:`<p>Freoner, CFC, är klorhaltiga gaser som förr användes i kylskåp och sprayer. De reagerar inte med något nere vid marken, så efter några år når de upp till ozonskiktet. Där bryts de ner av de starka solstrålarna, och kloret som frigörs bryter ner ozonet.</p>`},
+ {id:"h14", g:["hu"], w:["Hållbar fråga 14"], l:"losningar", r:["Hållbar bild 10","Begrepp B"], need:5,
+  q:"Nämn 5 av FN:s globala mål till 2030.",
+  p:[["Ingen fattigdom",["fattig"]],["Ingen hunger",["hunger","svalt"]],["God hälsa",["halsa"]],["God utbildning",["utbildning","skola"]],
+     ["Jämställdhet",["jamstalld"]],["Rent vatten och sanitet",["vatten","sanitet"]],["Hållbar energi",["energi"]],["Arbetsvillkor och tillväxt",["arbet","tillvaxt"]],
+     ["Industri, innovationer, infrastruktur",["industri","innovation","infrastruktur"]],["Minskad ojämlikhet",["ojamlik"]],["Hållbara städer",["stad"]],
+     ["Hållbar konsumtion och produktion",["konsumtion","produktion"]],["Bekämpa klimatförändringarna",["klimat"]],["Hav och marina resurser",["\\bhav","marin"]],
+     ["Ekosystem och biologisk mångfald",["ekosystem","mangfald"]],["Fred och rättvisa",["fred","inkluder","rattvis"]],["Partnerskap",["partnerskap","genomforande"]]],
+  a:`<p>Agenda 2030 har 17 mål, till exempel ingen fattigdom, ingen hunger, god hälsa och välbefinnande, god utbildning för alla, jämställdhet, rent vatten och sanitet, hållbar energi för alla, hållbar konsumtion och produktion och bekämpa klimatförändringarna.</p>`},
+ {id:"h15", g:["hu"], w:["Hållbar fråga 15"], l:"losningar", r:["Utanför underlaget"],
+  q:"Vad är COP29?",
+  p:[["FN:s klimatmöte",["\\bfn","klimatmote","klimatkonferens","klimattoppmote","cop"]],["I Baku, Azerbajdzjan",["baku","azerbaj"]],["År 2024",["2024"]],
+     ["Handlade om pengar till fattigare länder",["300","finans","pengar","fattig","utvecklingsland"]]],
+  a:`<p>COP29 var FN:s 29:e årliga klimatmöte. Det hölls i Baku i Azerbajdzjan i november 2024. Mötet handlade mest om klimatfinansiering. De rika länderna lovade minst 300 miljarder dollar per år till 2035 för att hjälpa fattigare länder att minska sina utsläpp och anpassa sig. Många fattiga länder tyckte att det var för lite.</p>`},
+
+ /* ---------- Miljöproblem, bild 20 ---------- */
+ {id:"m1", g:["mi"], w:["Miljö fråga 1"], l:"forsurning", r:["Miljö bild 5–7","Begrepp E"],
+  q:"Hur bildas surt regn?",
+  p:[["Förbränning av fossila bränslen",["fossil","forbrann","bensin","olja","\\bkol\\b","avgas"]],["Svaveldioxid",["svavel"]],["Kväveoxider",["kvaveoxid","nox","kvave"]],
+     ["Reagerar med vatten och bildar syror",["syra","syror","vatten"]],["Faller ner med regnet",["regn","nedfall","nederbord","faller"]]],
+  a:`<p>När vi förbränner fossila bränslen som bensin, olja och kol bildas svaveldioxid, eftersom bränslena innehåller svavel. I varma motorer reagerar luftens kväve med syre och bildar kväveoxider. Svaveldioxid och kväveoxider från industri och trafik reagerar med vatten i luften och bildar svavelsyra och salpetersyra, som faller ner med regnet.</p>`},
+ {id:"m2", g:["mi"], w:["Miljö fråga 2"], l:"forsurning", r:["Miljö bild 10","Miljö bild 13","Begrepp E"],
+  q:"Vilka skador orsakar det sura regnet på träd och i marken?",
+  p:[["Barrträd skadas, skogsdöd",["barr","trad","skog"]],["Näringsämnen urlakas",["urlak","naringsamne","lakas"]],["Aluminium frigörs",["aluminium"]],
+     ["Material och statyer vittrar",["vittr","stat"]]],
+  a:`<p>Barrträden skadas, och i värsta fall dör hela skogar. Näringsämnen urlakas ur marken, så att träden får sämre näring. Aluminium frigörs ur marken och kan rinna ut i sjöar, där det skadar fiskar. Försurningen gör också att material vittrar snabbare, till exempel gamla statyer.</p>`},
+ {id:"m3", g:["mi"], w:["Miljö fråga 3"], l:"forsurning", r:["Miljö bild 11","Begrepp E"],
+  q:"Vad kan man göra för att stoppa försurning?",
+  p:[["Minska utsläppen av svavel- och kväveoxider",["minska","utslapp"]],["Rena avgaser och rökgaser",["rening","rena","filter","katalysator"]],
+     ["Kalka sjöarna",["kalk"]],["Ändra livsstil, mindre bilåkande",["livsstil","mindre bil","kollektiv","cykl"]]],
+  a:`<p>Det viktigaste är att minska utsläppen av svavel- och kväveoxider, till exempel genom renare bränslen, rening av avgaser och rökgaser och att använda mindre fossila bränslen. Man kan också kalka försurade sjöar, men det är bara första hjälpen och löser inte orsaken. Vi kan dessutom ändra vår livsstil och åka mindre bil.</p>`},
+ {id:"m4", g:["mi"], w:["Miljö fråga 4"], l:"forsurning", r:["Begrepp E"],
+  q:"Vad kan du ändra i din livsstil för att minska försurningen?",
+  p:[["Åka mindre bil",["cykl","\\bga\\b","promen","kollektiv","samak","mindre bil","bilen"]],["Spara energi",["energi","spara","\\bel\\b"]],
+     ["Välja fossilfritt",["elbil","fossilfri","fornybar","biogas"]],["Konsumera mindre",["konsum","kop","flyg"]]],
+  a:`<p>Jag kan åka mindre bil och i stället cykla, gå, åka kollektivt eller samåka. Jag kan spara energi, välja förnybar energi och flyga mindre. Jag kan också köpa färre varor, eftersom tillverkning och transporter ger utsläpp av svavel- och kväveoxider.</p>`},
+ {id:"m5", g:["mi"], w:["Miljö fråga 5"], l:"overgodning", r:["Miljö bild 15–16","Begrepp E"],
+  q:"Nämn olika orsaker till varför sjöar och hav drabbas av övergödning.",
+  p:[["Jordbruk och gödsel",["jordbruk","gods"]],["Skogsbruk",["skogsbruk","skog"]],["Avlopp och reningsverk",["avlopp","reningsverk"]],
+     ["Kväveoxider från trafik och industri",["trafik","industri","kvaveoxid","bil"]],["Kväve och fosfor",["kvave","fosfor","narsalt"]]],
+  a:`<ul><li>Jordbruk och skogsbruk, där överskott av gödsel med kväve och fosfor sprids via grundvattnet till vattendragen.</li><li>Kväveoxider från trafik och industri, som faller ner och ökar mängden kväve.</li><li>Reningsverk och enskilda avlopp, som släpper ut närsalter. Reningsverken tar bort ungefär 90 % av fosforn men är sämre på kväve.</li></ul>`},
+ {id:"m6", g:["mi"], w:["Miljö fråga 6"], l:"overgodning", r:["Miljö bild 16–17","Begrepp E"],
+  q:"Vilka konsekvenser får övergödningen på våra sjöar?",
+  p:[["Algblomning",["alg"]],["Nedbrytning förbrukar syre",["nedbryt","bakteri","forbrukar"]],["Syrebrist",["syre"]],
+     ["Svavelväte",["svavelvate","ruttna agg"]],["Fiskar och bottendjur dör",["doda bottnar","fisk","dor","bottendjur"]],["Grumligt vatten",["grumlig","ljus","igenvaxt"]]],
+  a:`<p>För mycket näring ger algblomning, och vattnet blir grumligt så att det blir mindre ljus på djupet. När algerna dör bryts de ner av bakterier som förbrukar syre. Det blir syrebrist på botten. Då klarar sig bara svavelbakterier, som bildar svavelväte som luktar ruttna ägg. Fiskar och bottendjur dör, och det blir döda bottnar.</p>`},
+ {id:"m7", g:["mi"], w:["Miljö fråga 7"], l:"forsurning", r:["Miljö bild 11–12","Begrepp E"],
+  q:"Vilken första hjälp kan vi ge åt övergödda och försurade sjöar?",
+  p:[["Kalkning",["kalk"]],["Kalken neutraliserar surheten",["neutralis","hoja ph","hojer ph","mindre sur"]],
+     ["Måste göras om, löser inte orsaken",["jamna mellanrum","om och om","upprepa","flera ganger","orsak","loser inte"]],
+     ["Mot övergödning måste tillförseln av näring minska",["minska","naring","gods","rening"]]],
+  a:`<p>Försurade sjöar kalkas. Kalken neutraliserar det sura vattnet så att pH stiger. Det är första hjälpen och måste göras med jämna mellanrum, eftersom det inte löser orsaken.</p><p>Kalk hjälper inte mot övergödning, som handlar om för mycket näring och inte om lågt pH. Där är det viktigaste att minska tillförseln av kväve och fosfor.</p>`},
+ {id:"m8", g:["mi"], w:["Miljö fråga 8"], l:"vaxthus", r:["Begrepp C","Miljö bild 19"],
+  q:"Vilken är den viktigaste källan till utsläpp av koldioxid?",
+  p:[["Förbränning av fossila bränslen",["fossil","forbrann","olja","\\bkol\\b","bensin","naturgas"]],["Till exempel transporter, industri och energi",["transport","bil","industri","energi","\\bel\\b","kraftverk"]]],
+  a:`<p>Förbränning av fossila bränslen, alltså kol, olja och naturgas, till exempel i bilar, flyg, industrier och kraftverk.</p>`},
+ {id:"m9", g:["mi"], w:["Miljö fråga 9"], l:"flode", r:["Begrepp C","Energi bild 5"],
+  q:"Om du eldar med ved hemma släpps det ut koldioxid. Varför påverkar inte detta koldioxidhalten i atmosfären på samma sätt som om du eldar med olja?",
+  p:[["Ved är biobränsle",["biobransle","\\bved","trad"]],["Kolet togs nyligen upp ur luften",["nyligen","tagit upp","tog upp","fotosyntes","kort"]],
+     ["Olja är lagrat kol från miljontals år",["miljon","lagrat","berggrund","fossil"]],["Olja tillför extra kol till kretsloppet",["extra","tillfor","okar","nytt kol","mer kol"]]],
+  a:`<p>Ved är ett biobränsle. När veden brinner frigörs kol som trädet nyligen har tagit upp ur luften genom fotosyntesen, så kretsloppet blir kort. Nya träd tar upp samma koldioxid igen.</p><p>Olja är ett fossilt bränsle. Kolet i oljan har legat lagrat i berggrunden i miljontals år. När oljan brinner tillförs extra kol till kretsloppet, och halten koldioxid i luften ökar.</p>`},
+ {id:"m10", g:["mi"], w:["Miljö fråga 10"], l:"overgodning", r:["Begrepp E"],
+  q:"Vad är skillnaden mellan övergödda sjöar och försurade sjöar?",
+  p:[["Försurning: pH sjunker",["ph","sur"]],["Orsakas av syror och surt regn",["syra","surt regn","svavel"]],
+     ["Övergödning: för mycket näring",["naring","kvave","fosfor","narsalt"]],["Leder till algblomning och syrebrist",["syre","alg"]]],
+  a:`<p>I en försurad sjö har pH sjunkit, eftersom syror från surt regn har kommit dit. Vattnet är ofta klart, men fiskar och andra djur dör.</p><p>I en övergödd sjö finns för mycket näring, kväve och fosfor. Det ger algblomning och grumligt vatten, och när algerna bryts ner blir det syrebrist.</p>`},
+ {id:"m11", g:["mi"], w:["Miljö fråga 11"], l:"resurser", r:["Utanför underlaget"],
+  q:"Varför finns en del av vårt ekologiska fotavtryck utanför Sverige?",
+  p:[["Vi importerar mycket",["import","utomlands","andra lander","kop"]],["Varorna odlas eller tillverkas där",["tillverk","odl","produce","fabrik"]],
+     ["Marken och utsläppen finns där",["mark","yta","utslapp"]]],
+  a:`<p>Vi importerar mycket mat och många varor. De odlas eller tillverkas i andra länder, så marken, vattnet och utsläppen som behövs för dem finns där och inte i Sverige. Fotavtrycket hör ändå till oss, eftersom det är vår konsumtion som orsakar det.</p>`}
+];
+
+/* ===================== RESONERA ===================== */
+const RES = [
+ {id:"r1", lv:"A", l:"kallor", r:["Energi bild 12","Energi bild 15","Energi bild 9"],
+  q:"Sverige behöver mer el. Ska vi bygga mer kärnkraft eller mer vindkraft? Väg för- och nackdelar mot varandra och dra en slutsats.",
+  p:[["Kärnkraft: mycket energi, inga avgaser",["karnkraft","mycket energi","avgas","stabil","jamn"]],["Kärnkraft: radioaktivt avfall",["radioaktiv","avfall","slutforvar","stralning"]],
+     ["Vindkraft: förnybar, inga utsläpp",["vind","fornybar","utslapp","avfall"]],["Vindkraft: varierar med vädret, många verk",["vader","blaser","manga","landskap"]],
+     ["Kopplar till klimat eller hållbarhet",["klimat","koldioxid","vaxthus","hallbar","generation"]],["Slutsats med motivering",["slutsats","darfor","jag tycker","alltsa","sammanfattning","bast"]]],
+  a:`<p>Kärnkraft ger stora mängder el oavsett väder och släpper inte ut koldioxid. Men avfallet är radioaktivt i mycket lång tid och måste slutförvaras, och det lämnar vi över till kommande generationer, vilket inte är helt hållbart. Uran är också kapitalenergi som tar slut.</p><p>Vindkraft är förnybar och ger varken avgaser eller avfall. Men varje verk ger lite el, så det behövs väldigt många, de förändrar landskapet och elen varierar med vädret.</p><p>Båda är bättre för klimatet än fossila bränslen. Min slutsats är att vi behöver mer vindkraft, eftersom den är förnybar och inte lämnar farligt avfall. Men vi behöver också något som ger el när det inte blåser, och där kan vattenkraften som går att lagra i magasin hjälpa till. Det viktigaste är att elen inte kommer från fossila bränslen.</p>`},
+ {id:"r2", lv:"A", l:"forsurning", r:["Miljö bild 7","Miljö bild 16","Växthus bild 14"],
+  q:"Kväveoxider från bilar påverkar flera miljöproblem samtidigt. Förklara hur, och resonera om vilken åtgärd som skulle göra mest nytta.",
+  p:[["Försurning genom salpetersyra",["forsur","salpetersyra","surt regn","syra"]],["Övergödning genom nitrat",["overgod","nitrat","kvave","naring"]],
+     ["Marknära ozon med solljus",["marknara","ozon"]],["Bilarna släpper också ut koldioxid",["koldioxid","vaxthus","klimat"]],
+     ["Föreslår och jämför åtgärder",["kollektiv","cykl","elbil","rening","katalysator","mindre bil","fossilfri"]],["Slutsats med motivering",["slutsats","darfor","jag tycker","alltsa","mest nytta","bast"]]],
+  a:`<p>I den varma motorn reagerar luftens kväve med syre och bildar kväveoxider. I luften blir de salpetersyra. Syran sänker pH och ger försurning. Nitratet från syran fungerar som gödning och bidrar till övergödning. När solen lyser på avgaserna bildas dessutom marknära ozon, som skadar lungor och växter. Samma bilar släpper också ut koldioxid, som förstärker växthuseffekten.</p><p>Rening av avgaserna minskar kväveoxiderna, men inte koldioxiden. Att köra mindre bil, eller byta till el eller kollektivtrafik, minskar alla fyra problemen på en gång.</p><p>Min slutsats är att färre fossila bilar gör mest nytta, eftersom en enda åtgärd då hjälper mot försurning, övergödning, marknära ozon och global uppvärmning.</p>`},
+ {id:"r3", lv:"A", l:"resurser", r:["Hållbar bild 8","Energi bild 9","Utanför underlaget"],
+  q:"Sverige har nästan fossilfri el, men ett av världens större ekologiska fotavtryck. Resonera om hur det hänger ihop och vad som borde göras.",
+  p:[["Elen kommer från vatten-, kärn- och vindkraft",["vattenkraft","karnkraft","vind","fossilfri","\\bel\\b","elen"]],["Fotavtrycket ca 7 hektar, tre jordklot",["\\b7\\b","jordklot","hektar","2[,.]2"]],
+     ["Stor del av fotavtrycket finns utomlands",["import","utomlands","andra lander"]],["Konsumtion: mat, kläder, flyg",["kott","mat","klad","flyg","konsum","prylar"]],
+     ["Social hållbarhet eller u-länder",["fattig","u-land","ulander","bekostnad","social","rattvis"]],["Slutsats med motivering",["slutsats","darfor","jag tycker","alltsa","borde"]]],
+  a:`<p>Svensk el kommer nästan bara från vattenkraft, kärnkraft och vindkraft, så utsläppen inom landet är ganska låga. Men det ekologiska fotavtrycket räknar all vår konsumtion. En svensk behöver ungefär 7 hektar, mot världssnittet 2,2 hektar. Om alla levde som vi skulle det behövas tre jordklot.</p><p>Det hänger ihop eftersom mycket av det vi köper, som mat, foder, kläder och elektronik, produceras i andra länder. Där används marken och där sker utsläppen. Dessutom flyger vi mycket. Det sker delvis på bekostnad av fattigare länder, som också drabbas hårdast av klimatförändringarna, och det strider mot social hållbarhet.</p><p>Min slutsats är att det inte räcker med ren el. Vi måste konsumera mindre och smartare: äta mindre kött, köpa färre och mer hållbara saker och flyga mindre. Staten kan hjälpa till med styrmedel, men konsumentmakten är stor.</p>`},
+ {id:"r4", lv:"A", l:"losningar", r:["Hållbar bild 6","Växthus bild 17"],
+  q:"Vem har störst ansvar för att lösa klimatproblemet: staten, företagen eller vi som privatpersoner? Resonera.",
+  p:[["Staten: lagar, skatter, avtal",["stat","lag","skatt","styrmedel","avtal","cop","politik"]],["Företagen: teknik och produkter",["foretag","teknik","produkt","miljomark"]],
+     ["Privatpersoner: livsstil och konsumentmakt",["privat","livsstil","konsument","vi sjalva","individ"]],["Visar att de hänger ihop",["tillsammans","samspel","beror pa","paverkar varandra","alla"]],
+     ["Exempel",["till exempel","t ex","t.ex","exempel"]],["Slutsats med motivering",["slutsats","darfor","jag tycker","alltsa"]]],
+  a:`<p>Staten kan göra mest på en gång, genom lagar, skatter och bidrag och genom internationella avtal och klimatmöten som COP. En koldioxidskatt påverkar till exempel alla som köper bensin.</p><p>Företagen utvecklar miljövänlig teknik och bestämmer hur varorna tillverkas. Om de satsar på miljömärkta och reparerbara produkter blir det lättare för alla att välja rätt.</p><p>Vi privatpersoner påverkar genom livsstil och konsumentmakt, till exempel vad vi äter, hur vi reser och vad vi köper. En person gör lite, men många tillsammans gör mycket. Vi väljer också vilka politiker som styr.</p><p>Min slutsats är att staten har störst ansvar, eftersom lagar och skatter påverkar alla samtidigt. Men de tre hänger ihop. Politikerna gör det som väljarna vill, och företagen säljer det vi köper. En kan inte göra allt, men alla kan göra lite.</p>`},
+ {id:"r5", lv:"A", l:"orsaker", r:["Växthus bild 7","Växthus bild 15","Begrepp C"],
+  q:"En influencer säger: Klimatet har alltid förändrats, så dagens uppvärmning är naturlig. Värdera påståendet.",
+  p:[["Det stämmer att klimatet förändrats förr",["stammer","forr","alltid","naturlig","istid"]],["Dagens förändring går mycket snabbare",["snabb","hastighet","kort tid"]],
+     ["Följer koldioxiden från fossila bränslen",["koldioxid","co2","fossil","400 000","400000"]],["Forskarna är överens om människans påverkan",["overens","forskare","manniska"]],
+     ["Vad forskarna är oense om",["oense","variation","region","matning"]],["Källkritik: vem säger det och varför",["kall","avsandare","syfte","influencer","vem"]]],
+  a:`<p>Det stämmer att klimatet har förändrats förr, till exempel under istiderna. Men det betyder inte att dagens uppvärmning är naturlig.</p><p>Under de senaste 1000 åren låg temperaturen och koldioxiden ganska stilla, tills båda rusade uppåt efter 1900. Halten koldioxid är nu högre än på över 400 000 år, och ökningen följer vår förbränning av fossila bränslen. Förändringen går dessutom mycket snabbare än förr.</p><p>Forskarna är oense om detaljer, som hur stor del som beror på naturliga variationer och hur effekterna blir regionalt. Men de är överens om att människan påverkar klimatet.</p><p>En influencer är ingen forskare, och jag vet inte vilket syfte hen har. Min slutsats är att påståendet är vilseledande, eftersom det tar något som är sant och drar fel slutsats av det.</p>`},
+ {id:"r6", lv:"A", l:"resurser", r:["Hållbar bild 9","Hållbar bild 2"],
+  q:"De rika länderna har släppt ut mest, men de fattiga länderna drabbas hårdast av klimatförändringarna. Förklara varför och resonera om vad som är rättvist.",
+  p:[["Rika länder har släppt ut mest",["rika","usa","eu","slappt ut","utslapp"]],["Fattiga länder har sämre anpassningsförmåga",["anpass","resurser","sjukvard","infrastruktur","pengar"]],
+     ["Konkreta effekter: svält, vatten, sjukdomar, översvämningar",["svalt","vatten","sjukdom","oversvamn","flykting"]],["Kopplar till social hållbarhet",["social","bekostnad","rattvis","hallbar"]],
+     ["Möjlig lösning, till exempel klimatfinansiering",["300","finans","stod","hjalp","bistand","cop"]],["Slutsats med motivering",["slutsats","darfor","jag tycker","alltsa"]]],
+  a:`<p>De rika länderna har länge släppt ut mest växthusgaser och har byggt sin välfärd på fossila bränslen. Men fattiga länder drabbas hårdast, eftersom de har sämre förmåga att anpassa sig. Sänkt matproduktion leder till svält när handelsförutsättningarna är dåliga. Sämre tillgång till rent vatten blir värre utan resurser för vattenrening. Fler sjukdomar sprids när sjukvården är svag, och översvämningar ger miljöflyktingar när husen och infrastrukturen är dåliga.</p><p>Det strider mot social hållbarhet, eftersom vår utveckling sker på andras bekostnad. Redan vid Rio-konferensen 1992 sades att de rika länderna har ett särskilt ansvar.</p><p>Min slutsats är att det rättvisa är att de rika länderna minskar sina utsläpp mest och betalar för att hjälpa de fattiga länderna att anpassa sig, som de lovade vid COP29. Annars får de som orsakat minst betala mest.</p>`}
+];
+/* ===================== PROVET ===================== */
+const PA = [
+ {q:"Vad säger energiprincipen?", o:["Energi kan inte skapas eller förstöras, bara omvandlas.","Energi förbrukas och försvinner när vi använder den.","Energins kvalitet ökar vid varje omvandling.","Energi kan bara omvandlas till värme."], c:0, e:"Energin finns alltid kvar, men kvaliteten minskar vid varje omvandling.", r:["Energi bild 2"]},
+ {q:"En vattenkokare får 2 000 J el. 1 800 J värmer vattnet. Vilken verkningsgrad har den?", o:["90 %","11 %","1,1 %","200 %"], c:0, e:"1 800 ÷ 2 000 × 100 = 90 %. Nyttig delat med tillförd.", r:["Energi bild 4"]},
+ {q:"Vilken av de här är flödesenergi?", o:["Vindkraft","Kärnkraft","Naturgas","Kol"], c:0, e:"Vindkraft är förnybar. Kärnkraft, naturgas och kol är kapitalenergi som tar slut.", r:["Energi bild 8"]},
+ {q:"Vilken gas har högst GWP enligt genomgången?", o:["HFC-134a","Metan","Lustgas","Koldioxid"], c:0, e:"HFC-134a har GWP ungefär 1 430, lustgas 265, metan 28 och koldioxid 1.", r:["Växthus bild 13"]},
+ {q:"Varför påverkar ved klimatet mindre än olja?", o:["Kolet i veden togs nyligen upp ur luften, så kretsloppet är kort.","Ved ger ingen koldioxid när den brinner.","Ved brinner vid lägre temperatur.","Olja innehåller mer svavel."], c:0, e:"Ved ger också koldioxid, men det är kol som trädet nyss tog upp. Olja tillför kol som legat lagrat i miljontals år.", r:["Begrepp C"]},
+ {q:"Vilka ämnen orsakar surt regn?", o:["Svaveldioxid och kväveoxider","Koldioxid och metan","Freoner","Fosfor och kväve"], c:0, e:"Svavel- och kväveoxider reagerar med vatten och bildar syror.", r:["Miljö bild 5–7"]},
+ {q:"Vilket ämne luktar ruttna ägg på döda bottnar?", o:["Svavelväte","Metan","Ammoniak","Ozon"], c:0, e:"När syret tar slut bildar svavelbakterier svavelväte.", r:["Miljö bild 16"]},
+ {q:"Vad skyddar ozonskiktet oss mot?", o:["UV-strålning","Värmestrålning från jorden","Surt regn","Radioaktiv strålning"], c:0, e:"Ozonskiktet fungerar som jordens solglasögon mot ultraviolett strålning.", r:["Växthus bild 14"]},
+ {q:"Vilken av de här är en fondresurs?", o:["Skog","Olja","Vind","Järnmalm"], c:0, e:"En fondresurs ger avkastning om den vårdas, som skog och fiskevatten. Olja och malm är lagerresurser, vind är en flödesresurs.", r:["Hållbar bild 3"]},
+ {q:"Hur stort är en svensks ekologiska fotavtryck enligt genomgången?", o:["Ungefär 7 hektar, tre jordklot","Ungefär 0,8 hektar","Ungefär 2,2 hektar","Ungefär 10 hektar"], c:0, e:"Svensk 7 hektar, världssnittet 2,2, en amerikan 10 och en pakistanier 0,8.", r:["Hållbar bild 8"]},
+ {q:"Vilken energikälla stod för störst del av Sveriges elproduktion 2023?", o:["Vattenkraft","Kärnkraft","Vindkraft","Solkraft"], c:0, e:"Vattenkraft 40 %, kärnkraft 29 %, vindkraft 21 %, värmekraft 8 % och solkraft 2 %.", r:["Energi bild 9"]},
+ {q:"Vad var Rio-konferensen 1992?", o:["FN-mötet där hållbar utveckling antogs som gemensamt mål","Mötet där Brundtlandrapporten skrevs","Det första mötet om ozonskiktet","Ett möte om Östersjöns övergödning"], c:0, e:"Brundtlandkommissionen kom 1987. I Rio 1992 antogs hållbar utveckling som gemensamt mål för alla länder.", r:["Hållbar bild 2"]}
+];
+
+const PB = [
+ {t:"Energi", r:["Energi bild 2–5"], x:"Enligt {energiprincipen} kan energi inte skapas eller förstöras. Vid varje omvandling minskar energins {kvalitet}, och en del blir {spillvärme} som vi inte kan använda. Hur stor del av energin som blir nyttig kallas {verkningsgrad}. I naturen fångar producenterna solens energi genom {fotosyntes}. Energin {flödar} genom ekosystemet, medan materian {cirkulerar}.", d:["cellandning","mängd","kapitalenergi"]},
+ {t:"Försurning och övergödning", r:["Miljö bild 5–18"], x:"Surt regn bildas när {svaveldioxid} och kväveoxider reagerar med vatten och bildar syror. Då sjunker {pH-värdet} i mark och sjöar. Som första hjälpen kan man {kalka} sjöarna. Övergödning beror på för mycket {närsalter}, främst kväve och {fosfor}. Det ger {algblomning}, och när algerna bryts ner blir det {syrebrist} på botten.", d:["koldioxid","ozon","kalium"]},
+ {t:"Klimat och ozon", r:["Växthus bild 3","Växthus bild 12–14"], x:"Utan den naturliga växthuseffekten skulle jordens medeltemperatur vara ungefär {−18 °C} i stället för {+15 °C}. Människans utsläpp förstärker effekten, och det kallas {global uppvärmning}. För att jämföra gaser räknar man om dem till {koldioxidekvivalenter} med hjälp av {GWP}. Ozonskiktet bryts ner av {freoner}, medan {marknära ozon} bildas av avgaser och solljus.", d:["0 °C","+30 °C","svavelväte"]}
+];
+
+const PC = [
+ {t:"Energikälla och nackdel", r:["Energi bild 11–17"], rows:[
+  ["Kärnkraft","Radioaktivt avfall som måste slutförvaras"],
+  ["Vattenkraft","Stora ingrepp i naturen och torrlagda stränder"],
+  ["Vindkraft","Det behövs många verk och elen varierar med vädret"],
+  ["Fossila bränslen","Koldioxid, svaveloxider och kväveoxider"],
+  ["Biobränsle","Mycket aska och konkurrens om råvaran"],
+  ["Solceller","Låg verkningsgrad och dyr teknik"],
+  ["Vågenergi","Kan störa livet i havet"]]},
+ {t:"Gas och var den kommer ifrån", r:["Begrepp C","Begrepp D"], rows:[
+  ["Koldioxid","Förbränning av fossila bränslen och avskogning"],
+  ["Metan","Kors matsmältning, risodlingar och soptippar"],
+  ["Lustgas","Gödsling av jordbruksmark"],
+  ["Freoner","Gamla kylskåp och sprayer"],
+  ["Svaveldioxid","Svavel i fossila bränslen, ger surt regn"],
+  ["Marknära ozon","Kväveoxider från avgaser plus solljus"]]},
+ {t:"Hållbarhetsbegrepp", r:["Hållbar bild 3–8","Begrepp B"], rows:[
+  ["Flödesresurs","Solstrålning, vind och vågor"],
+  ["Lagerresurs","Kol, olja och metaller"],
+  ["Fondresurs","Skog och fiskevatten"],
+  ["Ekosystemtjänst","Pollinering, syre och vattnets kretslopp"],
+  ["Bärkraft","Hur mycket belastning miljön tål på lång sikt"],
+  ["Konsumentmakt","Att påverka genom vad man köper"],
+  ["Styrmedel","Lagar, skatter, bidrag och information"]]}
+];
+
+const PD = [
+ {q:"En bensinbil får 100 kJ energi från bensinen. 35 kJ blir rörelseenergi. Vilken verkningsgrad har bilen?", a:35, tol:0.5, u:"%", s:"35 ÷ 100 × 100 = 35 %. Resten, 65 kJ, blir mest värme.", r:["Energi bild 4"]},
+ {q:"En glödlampa får 60 J el varje sekund. Verkningsgraden är 7 %. Hur mycket ljus ger den varje sekund?", a:4.2, tol:0.05, u:"J", s:"60 × 0,07 = 4,2 J ljus. Resten, 55,8 J, blir värme.", r:["Energi bild 4"]},
+ {q:"En elbil får 50 kWh el. Verkningsgraden är 70 %. Hur mycket blir rörelseenergi?", a:35, tol:0.5, u:"kWh", s:"50 × 0,70 = 35 kWh.", r:["Energi bild 4"]},
+ {q:"En solcell får 2 000 J solenergi och ger 400 J el. Vilken verkningsgrad har den?", a:20, tol:0.5, u:"%", s:"400 ÷ 2 000 × 100 = 20 %.", r:["Energi bild 4","Energi bild 16"]},
+ {q:"En värmepump ger fyra gånger så mycket värme som elen den får. Hur mycket värme ger 1 000 kWh el?", a:4000, tol:1, u:"kWh", s:"1 000 × 4 = 4 000 kWh. Den extra värmen hämtas ur marken, luften eller vattnet, så energiprincipen gäller fortfarande.", r:["Energi bild 18"]},
+ {q:"En gård släpper ut 200 kg metan per år. Metan har GWP 28. Hur många kg koldioxidekvivalenter blir det?", a:5600, tol:1, u:"kg", s:"200 × 28 = 5 600 kg koldioxidekvivalenter.", r:["Växthus bild 12–13"]},
+ {q:"En annan gård släpper ut 20 000 kg koldioxid, 1 000 kg metan (GWP 28) och 100 kg lustgas (GWP 265) per år. Hur mycket blir det totalt i koldioxidekvivalenter?", a:74500, tol:1, u:"kg", s:"20 000 × 1 + 1 000 × 28 + 100 × 265 = 20 000 + 28 000 + 26 500 = 74 500 kg.", r:["Växthus bild 12"]}
+];
+
+const PE = [
+ {id:"x1", lv:"E", l:"vaxthus", r:["Växthus bild 2–3","Begrepp C"],
+  q:"Beskriv skillnaden mellan den naturliga och den förstärkta växthuseffekten. Ge exempel på två växthusgaser.",
+  p:[["Gaserna fångar värmestrålning från jorden",["varme","fangar","absorber","stralar tillbaka","stralning"]],["Naturlig: +15 °C i stället för −18 °C",["15","18"]],
+     ["Förstärkt: människans utsläpp",["manniska","utslapp","fossil"]],["Ger global uppvärmning",["uppvarmning","varmare","temperatur"]],
+     ["Exempel på gaser",["koldioxid","metan","lustgas","vattenanga","freon","ozon"]]],
+  a:`<p>Växthusgaserna släpper igenom solstrålningen men fångar en del av värmestrålningen från jorden och sänder tillbaka den. Den naturliga växthuseffekten gör att medeltemperaturen är ungefär +15 °C i stället för −18 °C, så att vi kan leva här.</p><p>Den förstärkta växthuseffekten beror på människans utsläpp, till exempel koldioxid från fossila bränslen och metan från kor. Den gör att temperaturen stiger, och det kallas global uppvärmning.</p>`},
+ {id:"x2", lv:"C", l:"overgodning", r:["Miljö bild 15–18","Begrepp E"],
+  q:"Förklara orsaker och konsekvenser av övergödning, och föreslå två åtgärder.",
+  p:[["Orsak: jordbruk och gödsel",["jordbruk","gods"]],["Orsak: avlopp eller trafik",["avlopp","reningsverk","trafik","kvaveoxid"]],
+     ["Kväve och fosfor",["kvave","fosfor","narsalt"]],["Algblomning",["alg"]],["Syrebrist och döda bottnar",["syre","doda bottnar","svavelvate"]],
+     ["Två åtgärder",["mindre godsel","rening","vatmark","skyddszon","dranering","minska"]]],
+  a:`<p>Övergödning orsakas av för mycket närsalter, främst kväve och fosfor. De kommer från jordbrukets gödsel, från avlopp och reningsverk och från kväveoxider från trafik och industri.</p><p>Näringen ger algblomning. När algerna dör bryts de ner av bakterier som förbrukar syret. Det leder till syrebrist, svavelväte och döda bottnar där fiskar och bottendjur dör.</p><p>Åtgärder är att gödsla mindre och bättre, eftersom bara ungefär 45 % tas upp av växterna, att bygga bättre reningsverk och att anlägga våtmarker och skyddszoner som fångar näringen innan den når havet.</p>`},
+ {id:"x3", lv:"C", l:"kallor", r:["Energi bild 12","Energi bild 14"],
+  q:"Jämför vattenkraft och kärnkraft. Vad är likt och vad skiljer dem åt?",
+  p:[["Båda ger mycket el utan koldioxid",["koldioxid","utslapp","avgas","fossilfri"]],["Vattenkraft är förnybar, kärnkraft tar slut",["fornybar","flodes","kapital","tar slut"]],
+     ["Vattenkraft kan lagras i magasin",["lagra","magasin"]],["Vattenkraft: ingrepp i naturen",["ingrepp","natur","torrlagd","fisk"]],
+     ["Kärnkraft: radioaktivt avfall",["radioaktiv","avfall","slutforvar"]]],
+  a:`<p>Båda ger stora mängder el utan att släppa ut koldioxid, och tillsammans står de för ungefär 70 % av Sveriges el.</p><p>Vattenkraft är flödesenergi och förnybar, och vattnet kan lagras i magasin tills elen behövs. Nackdelen är stora ingrepp i naturen, torrlagda stränder och påverkan på fiskar och ekosystem.</p><p>Kärnkraft är kapitalenergi, eftersom uranet tar slut. Den ger väldigt mycket energi ur lite bränsle, men avfallet är radioaktivt i mycket lång tid och måste slutförvaras.</p>`},
+ {id:"x4", lv:"A", l:"resurser", r:["Hållbar bild 5","Hållbar bild 4","Växthus bild 4"],
+  q:"Varför är biologisk mångfald viktig, och hur hotas den av andra miljöproblem? Koppla ihop minst två områden och dra en slutsats.",
+  p:[["Ekonomiska skäl",["ekonom","mat","lakemedel","skogsbruk","livsmedel"]],["Ekologiska skäl: stabilitet",["ekolog","stabil","motstandskraft","storning"]],
+     ["Etiska skäl eller välbefinnande",["etisk","ratt","valbefinnande","friluft"]],["Hotas av klimatförändringar",["klimat","uppvarmning","arter flyttar","livsmiljo"]],
+     ["Hotas av försurning eller övergödning",["forsur","overgod","doda bottnar","fisk"]],["Slutsats med motivering",["slutsats","darfor","jag tycker","alltsa"]]],
+  a:`<p>Biologisk mångfald är variationen av arter, gener och ekosystem. Den är viktig av ekonomiska skäl, eftersom det är sårbart att basera all mat på några få arter och eftersom naturen ger oss läkemedel och skog. Den är viktig av ekologiska skäl, eftersom ett ekosystem med många arter är stabilare och tål störningar bättre. Den är också viktig för vårt välbefinnande, och etiskt har vi ingen rätt att utrota andra arter.</p><p>Mångfalden hotas av flera miljöproblem samtidigt. Klimatförändringarna ändrar livsmiljöerna, så att arter måste flytta eller dör ut. Försurningen gör att fiskar dör i sjöarna, och övergödningen ger döda bottnar där inga bottendjur överlever.</p><p>Min slutsats är att man inte kan skydda mångfalden genom att bara lösa ett problem. Eftersom fossila bränslen ligger bakom både klimatförändringarna och försurningen, skulle minskad förbränning hjälpa mångfalden på flera sätt samtidigt.</p>`}
+];
+
+/* ===================== QUIZ ===================== */
+const QZ = [
+ {q:"Vad är spillvärme?", o:["Värme som inte går att använda som nyttig energi","Värme från solen","Värme som lagras i vattenmagasin","Värme från en värmepump"], c:0, e:"Energin finns kvar men har fått för låg kvalitet för att vi ska ha nytta av den.", r:["Begrepp A"]},
+ {q:"Vilken energiform har lägst kvalitet?", o:["Värme","Elektrisk energi","Mekanisk energi","Rörelseenergi"], c:0, e:"Värme är svår att omvandla till andra former. Elektrisk och mekanisk energi har hög kvalitet.", r:["Energi bild 3"]},
+ {q:"Vilken verkningsgrad har en glödlampa enligt genomgången?", o:["Ungefär 7 %","Ungefär 30 %","Ungefär 70 %","Ungefär 90 %"], c:0, e:"Det mesta av elen blir värme i stället för ljus.", r:["Energi bild 4"]},
+ {q:"Vilken roll har nedbrytarna i ett ekosystem?", o:["De bryter ner döda organismer så att näringen kan användas igen","De fångar solens energi","De äter producenterna","De bildar syre"], c:0, e:"Producenter bildar näring, konsumenter äter och nedbrytare bryter ner.", r:["Begrepp A"]},
+ {q:"Hur mycket mer energi ger klyvning av en uranatom jämfört med förbränning av en kolatom?", o:["100 miljoner gånger mer","100 gånger mer","Lika mycket","Tio gånger mer"], c:0, e:"Därför ger lite uran väldigt mycket energi.", r:["Energi bild 12"]},
+ {q:"Vad är en fördel med vattenkraft som vindkraft saknar?", o:["Energin kan lagras i magasin","Den ger inga ingrepp i naturen","Den är kapitalenergi","Den behöver inga kraftledningar"], c:0, e:"Vattnet kan sparas i magasin tills elen behövs. Vindkraften beror på om det blåser.", r:["Energi bild 14–15"]},
+ {q:"Hur lång livslängd har solceller enligt genomgången?", o:["25–35 år","5 år","15 år","100 år"], c:0, e:"De är mycket driftsäkra. Värmepumpar håller ungefär 15 år.", r:["Energi bild 16"]},
+ {q:"Vad används Sveriges energi till enligt genomgången?", o:["Ungefär lika mycket till bostäder och service, transporter och industri","Mest till transporter","Mest till industrin","Nästan bara till bostäder"], c:0, e:"Bostäder och service 36 %, transporter 32 % och industri 32 %.", r:["Energi bild 6"]},
+ {q:"Vem formulerade definitionen av hållbar utveckling 1987?", o:["Brundtlandkommissionen","Rio-konferensen","Naturvårdsverket","IPCC"], c:0, e:"Brundtlandkommissionen 1987. Rio-konferensen kom 1992.", r:["Hållbar bild 1"]},
+ {q:"Vilken dimension av hållbarhet handlar om att utvecklingen inte ska ske på andras bekostnad?", o:["Social","Ekologisk","Ekonomisk","Teknisk"], c:0, e:"Social hållbarhet handlar om människors behov, hälsa och kultur.", r:["Hållbar bild 1"]},
+ {q:"Vad är ekosystemtjänster?", o:["Nytta vi får av naturens processer, som pollinering och syre","Företag som städar naturen","Myndigheter som skyddar miljön","Lagar om naturskydd"], c:0, e:"Exempel är syre, pollinering, vattnets kretslopp, mat och friluftsliv.", r:["Hållbar bild 4"]},
+ {q:"Hur många jordklot skulle behövas på lång sikt för det mänskligheten använder i dag, enligt genomgången?", o:["1,5","3","0,8","10"], c:0, e:"Tre jordklot gäller om alla levde som svenskar.", r:["Hållbar bild 8"]},
+ {q:"Vad menas med linjärt tänkande?", o:["Ta, tillverka, använda och slänga","Återanvända och återvinna","Att tänka långsiktigt","Att planera i steg"], c:0, e:"Linjärt kallas också slit och släng. Motsatsen är cirkulärt tänkande.", r:["Begrepp B"]},
+ {q:"Vilka är två svenska miljömärkningar som nämns i genomgången?", o:["KRAV och Svanen","Fairtrade och Energistjärnan","FSC och MSC","CE och ISO"], c:0, e:"Frivilliga åtaganden som hjälper konsumenterna att välja.", r:["Hållbar bild 6"]},
+ {q:"Hur många nationella miljökvalitetsmål har Sverige?", o:["16","17","12","8"], c:0, e:"Riksdagen har beslutat om 16 miljökvalitetsmål. FN:s globala mål är 17.", r:["Hållbar bild 11"]},
+ {q:"Vilket miljömål har en glad grön gubbe på bilden i genomgången?", o:["Skyddande ozonskikt","Begränsad klimatpåverkan","Ingen övergödning","Levande skogar"], c:0, e:"Freonerna har förbjudits och ozonskiktet håller på att läka.", r:["Hållbar bild 11"]},
+ {q:"Vilken medeltemperatur skulle jorden ha utan växthuseffekten?", o:["Ungefär −18 °C","Ungefär 0 °C","Ungefär +15 °C","Ungefär −50 °C"], c:0, e:"Med växthuseffekten är den ungefär +15 °C.", r:["Växthus bild 3"]},
+ {q:"Hur länge stannar metan i atmosfären ungefär?", o:["12 år","120 år","1000 år","1 år"], c:0, e:"Metan är tjock men kortlivad. Lustgas stannar ungefär 120 år.", r:["Växthus bild 13"]},
+ {q:"Vad betyder GWP?", o:["Hur mycket mer en gas värmer än samma mängd koldioxid","Hur länge en gas finns kvar","Hur mycket av en gas som släpps ut","Hur giftig en gas är"], c:0, e:"Global Warming Potential, räknat över 100 år. Koldioxid har GWP 1.", r:["Begrepp C"]},
+ {q:"Hur mycket har havsytan stigit enligt genomgången?", o:["17 cm","1,7 cm","1,7 m","17 m"], c:0, e:"Det står på bilden Effekter som redan märks.", r:["Växthus bild 10"]},
+ {q:"Vad händer i havet när det tar upp koldioxid?", o:["Det bildas kolsyra och pH sjunker","Det bildas syre och pH stiger","Havet blir varmare","Det bildas salt"], c:0, e:"Havsförsurning gör det svårt för djur med kalkskal, som koraller och musslor.", r:["Miljö bild 9"]},
+ {q:"Vilket land släppte ut mest koldioxid 2018 enligt genomgången?", o:["Kina","USA","Indien","Tyskland"], c:0, e:"Kina ungefär 28 %, USA 15 %, EU 10 % och Indien 7 %.", r:["Växthus bild 16"]},
+ {q:"Vad är forskarna i huvudsak överens om?", o:["Att människan påverkar klimatet","Hur effekterna blir i varje region","Att gamla mätningar är helt pålitliga","Att klimatet inte förändras"], c:0, e:"De är oense om detaljer, som naturliga variationer och regionala effekter.", r:["Växthus bild 15"]},
+ {q:"Varför användes freoner i kylskåp och sprayer?", o:["De reagerade inte med något, var inte giftiga och tålde kyla och värme","De var billiga att tillverka av olja","De luktade gott","De skyddade mot UV-strålning"], c:0, e:"Just för att de är så stabila hinner de nå ozonskiktet.", r:["Växthus bild 14"]},
+ {q:"Vad behövs för att marknära ozon ska bildas?", o:["Kväveoxider från avgaser och starkt solljus","Freoner och kyla","Koldioxid och regn","Svavel och vatten"], c:0, e:"Därför är det mest marknära ozon på varma, soliga dagar i trafikerade områden.", r:["Växthus bild 14"]},
+ {q:"Vad betyder pH 4 jämfört med pH 5?", o:["Tio gånger surare","Dubbelt så surt","Lite mindre surt","Lika surt"], c:0, e:"Varje steg på pH-skalan är en tiodubbling.", r:["Miljö bild 4"]},
+ {q:"Vad bildas när kväveoxider reagerar med vatten i luften?", o:["Salpetersyra","Kolsyra","Svavelväte","Ozon"], c:0, e:"Salpetersyran ger både försurning och, genom nitratet, gödning.", r:["Miljö bild 7"]},
+ {q:"Vilket ämne frigörs i försurad mark och skadar fiskar?", o:["Aluminium","Kalk","Fosfor","Syre"], c:0, e:"Aluminium följer med vattnet ut i sjöarna.", r:["Begrepp E"]},
+ {q:"Varför räcker inte kalkning för att lösa försurningen?", o:["Den tar inte bort orsaken, utsläppen","Kalk är giftigt för fiskar","Kalk gör vattnet surare","Kalk sprider övergödning"], c:0, e:"Kalkning är första hjälpen och måste göras om med jämna mellanrum.", r:["Miljö bild 11"]},
+ {q:"Hur stor del av fosforn tar reningsverken bort enligt genomgången?", o:["Ungefär 90 %","Ungefär 45 %","Ungefär 10 %","Allt"], c:0, e:"De är sämre på kväve.", r:["Miljö bild 16"]},
+ {q:"Hur stor del av gödseln tas verkligen upp av växterna enligt genomgången?", o:["Ungefär 45 %","Ungefär 90 %","Nästan allt","Ungefär 10 %"], c:0, e:"Resten kan rinna ut i vattendragen. Därför är mindre gödsling en viktig åtgärd.", r:["Miljö bild 18"]},
+ {q:"Hur mycket mer naturresurser använder vi i dag jämfört med i början av 1900-talet?", o:["Ungefär tio gånger mer","Ungefär dubbelt så mycket","Ungefär lika mycket","Ungefär hundra gånger mer"], c:0, e:"Ökad konsumtion är en av tre orsaker bakom miljöförstöringen.", r:["Miljö bild 19"]}
+];
+
+/* ===================== KORT ===================== */
+const CARDS = [
+ ["A","Energiprincipen","Energi kan inte skapas eller förstöras, bara omvandlas från en form till en annan."],
+ ["A","Energiomvandling","När energi byter form, till exempel kemisk energi i bensin till rörelseenergi och värme i en bil."],
+ ["A","Energikvalitet","Hur användbar en energiform är. Elektrisk och mekanisk energi har hög kvalitet, värme har låg."],
+ ["A","Spillvärme","Värme som inte går att använda som nyttig energi. Energin finns kvar men har fått lägre kvalitet."],
+ ["A","Verkningsgrad","Hur stor del av den tillförda energin som blir nyttig energi. Nyttig ÷ tillförd × 100."],
+ ["A","Nyttig och tillförd energi","Det vi vill få ut, respektive det vi stoppar in i systemet."],
+ ["A","Energiflöde","Energin kommer från solen, fångas av producenterna, går vidare i näringskedjan och lämnar som värme."],
+ ["A","Fotosyntes","Producenterna omvandlar ljusenergi till kemisk energi."],
+ ["A","Producent, konsument, nedbrytare","Producenter bildar näring, konsumenter äter och nedbrytare bryter ner döda organismer."],
+ ["A","Materians kretslopp","Materia skapas eller förstörs inte utan cirkulerar mellan levande och icke levande delar. Energin bara flödar."],
+ ["A","Kapitalenergi","Begränsade, ej förnybara energikällor som tar slut, till exempel fossila bränslen och kärnbränsle."],
+ ["A","Flödesenergi","Förnybara energikällor som ständigt nybildas, till exempel sol, vind, vatten, vågor och biobränsle."],
+ ["A","Fossila bränslen","Kol, olja och naturgas, bildade av döda växter och djur för miljontals år sedan. Ger koldioxid och andra utsläpp."],
+ ["A","Kärnkraft","Energi från klyvning av uran-235. Mycket energi, men radioaktivt avfall som måste slutförvaras."],
+ ["A","Biobränsle","Bränsle från växter eller djur, som ved, flis och biogas. Förnybart men ger utsläpp och kan konkurrera om mark."],
+ ["A","Vattenkraft","Energi från rinnande vatten. Kan lagras i magasin men påverkar ekosystem och landskap."],
+ ["A","Vindkraft","Energi från vind. Inga utsläpp, men det behövs många verk och elen varierar med vädret."],
+ ["A","Solfångare och solceller","Solfångare ger värme, solceller ger el. Inga utsläpp, men dyr teknik och låg verkningsgrad."],
+ ["A","Vågenergi","Energi från havets vågor. Inga avgaser, men tekniken är under utveckling och kan påverka livet i havet."],
+ ["A","Värmepump","Hämtar värme ur mark, luft eller vatten. Ger ungefär 3–5 gånger så mycket värme som elen den får."],
+ ["A","Energianvändning i Sverige","Ungefär lika mycket till bostäder och service, transporter och industri."],
+ ["B","Hållbar utveckling","Utveckling som tillgodoser dagens behov utan att äventyra kommande generationers möjligheter. Brundtlandkommissionen 1987."],
+ ["B","Ekologisk hållbarhet","Naturen, arterna, vattnet och jorden bevaras på lång sikt."],
+ ["B","Ekonomisk hållbarhet","Ekonomin är livskraftig och ger arbete och välfärd över tid."],
+ ["B","Social hållbarhet","Människors behov, hälsa och kultur tas tillvara, och utvecklingen sker inte på andras bekostnad."],
+ ["B","Helhetssyn","Alla tre dimensionerna av hållbarhet måste samspela."],
+ ["B","Rio-konferensen 1992","FN-möte där hållbar utveckling antogs som gemensamt mål för världens länder."],
+ ["B","Flödesresurser","Resurser som inte förbrukas, till exempel solstrålning, vind och vågor."],
+ ["B","Lagerresurser","Resurser som minskar när vi använder dem, till exempel kol, olja och metaller."],
+ ["B","Fondresurser","Resurser som ger avkastning om de vårdas, till exempel skog och fiskevatten."],
+ ["B","Ekosystemtjänster","Nytta vi får av naturens processer, som syre, pollinering, vattnets kretslopp, mat och friluftsliv."],
+ ["B","Biologisk mångfald","Variationen av arter, gener och ekosystem. Viktig av ekonomiska, ekologiska och etiska skäl och för vårt välbefinnande."],
+ ["B","Ekologiskt fotavtryck","Hur stor yta mark och vatten en person eller ett land behöver för sin konsumtion och sitt avfall. Mäts i hektar per person."],
+ ["B","Bärkraft","Hur mycket belastning en miljö eller jorden tål utan att skadas på lång sikt."],
+ ["B","Överkonsumtion","När vi använder mer resurser än jorden hinner återskapa."],
+ ["B","Linjärt tänkande","Slit och släng: ta resurser, tillverka, använda och kasta."],
+ ["B","Cirkulärt tänkande","Kretsloppstänkande: återanvända, reparera och återvinna så att resurserna hålls i omlopp."],
+ ["B","Livscykelanalys","En genomgång av en produkts miljöpåverkan från råvara och tillverkning via transport och användning till avfall."],
+ ["B","Styrmedel","Lagar, skatter, bidrag och information som politiker använder för att påverka beteenden."],
+ ["B","Konsumentmakt","Vi kan påverka genom vad vi väljer att köpa eller inte köpa."],
+ ["B","Miljömärkning","Till exempel Svanen och KRAV, som hjälper konsumenterna att välja."],
+ ["B","Miljökvalitetsmål","Sveriges 16 nationella miljömål, beslutade av riksdagen."],
+ ["B","Agenda 2030","FN:s 17 globala mål för en hållbar värld till år 2030."],
+ ["B","Klimatångest","Oro över klimatförändringarna. Det hjälper att fokusera på det man kan påverka och att agera tillsammans med andra."],
+ ["B","U-länder och sårbarhet","Fattiga länder drabbas hårdast av klimatförändringarna, eftersom de har sämre möjlighet att anpassa sig."],
+ ["C","Växthuseffekten","Atmosfärens gaser släpper igenom solstrålningen men fångar och sänder tillbaka en del av värmestrålningen från jorden."],
+ ["C","Naturlig växthuseffekt","Gör att jordens medeltemperatur är ungefär +15 °C i stället för −18 °C."],
+ ["C","Förstärkt växthuseffekt","Människans utsläpp av växthusgaser ökar effekten och höjer medeltemperaturen. Det kallas global uppvärmning."],
+ ["C","Växthusgas","En gas som absorberar värmestrålning, till exempel vattenånga, koldioxid, metan, lustgas, ozon och freoner."],
+ ["C","Koldioxid, CO₂","Bildas vid förbränning, avskogning och cellandning. Den viktigaste växthusgasen som människan påverkar."],
+ ["C","Metan, CH₄","Bildas bland annat vid idisslares matsmältning, i risodlingar, i soptippar och vid gödselhantering."],
+ ["C","Lustgas, N₂O","Bildas främst vid gödsling av jordbruksmark och vid vissa industriprocesser."],
+ ["C","Freoner, CFC och HFC","Konstgjorda gaser från kylskåp och sprayer. Mycket kraftiga växthusgaser som också bryter ner ozonskiktet."],
+ ["C","GWP","Hur mycket mer en gas värmer än samma mängd koldioxid under 100 år. CO₂ 1, metan ca 28, lustgas ca 265–273."],
+ ["C","Koldioxidekvivalenter","Utsläpp av olika gaser omräknade till koldioxid med GWP, så att de kan jämföras och läggas ihop."],
+ ["C","Livslängd i atmosfären","Hur länge en gas stannar. CO₂ hundratals år eller mer, metan ca 12 år, lustgas ca 110–120 år."],
+ ["C","Kolets kretslopp","Kol cirkulerar mellan atmosfär, hav, växter och djur och berggrund. Fossilt kol tillför extra kol."],
+ ["C","Biobränsle och koldioxid","Biobränsle frigör kol som växten nyligen tagit upp, så kretsloppet är kort. Olja frigör kol som legat lagrat i miljontals år."],
+ ["C","Global uppvärmning","Den observerade höjningen av jordens medeltemperatur."],
+ ["C","Havsförsurning","Havet tar upp koldioxid, vilket sänker pH och skadar bland annat koraller och musslor."],
+ ["C","Återkopplingar","Processer som förstärker eller dämpar uppvärmningen, till exempel att smältande is gör att jorden reflekterar mindre solljus."],
+ ["C","Klimatåtgärder","Minska utsläppen med förnybar energi, energieffektivisering och mindre flyg och kött, politiska beslut, internationella avtal och klimatmöten."],
+ ["D","Ozon, O₃","En gas av tre syreatomer."],
+ ["D","Ozonskiktet","Ligger högt upp i atmosfären och skyddar mot farlig UV-strålning, ungefär som solglasögon."],
+ ["D","Freoner och ozon","Freonerna bryts ner av UV-ljus högt upp. Kloret som frigörs bryter ner ozonet, och ozonskiktet tunnas ut."],
+ ["D","Ozonförtunning","Mer UV-strålning ger mer hudcancer och ögonskador och skadar växter och plankton."],
+ ["D","Marknära ozon","Bildas när kväveoxider och andra ämnen i avgaser belyses av solljus. Skadar lungor, ögon och växter."],
+ ["E","pH-skalan","Mäter hur surt eller basiskt något är. pH 7 är neutralt, lägre är surare. Varje steg är en tiodubbling."],
+ ["E","Försurning","pH sjunker i mark och vatten, bland annat på grund av surt regn."],
+ ["E","Surt regn","Svaveldioxid och kväveoxider från industri, trafik och förbränning reagerar med vatten och bildar syror som faller med regnet."],
+ ["E","Konsekvenser av försurning","Skadade barrträd, urlakade näringsämnen, aluminium som frigörs och skadar fiskar."],
+ ["E","Kalkning","Kalk tillförs för att neutralisera sura sjöar. Första hjälpen, men löser inte orsaken."],
+ ["E","Övergödning","För mycket närsalter, främst kväve och fosfor, i vattnet. Kallas också eutrofiering."],
+ ["E","Närsalter","Ämnen som växter och alger behöver för att växa, till exempel kväve och fosfor."],
+ ["E","Algblomning","Kraftig tillväxt av alger. När de dör bryts de ner av bakterier som förbrukar syre."],
+ ["E","Döda bottnar","När syret tar slut bildar svavelbakterier svavelväte som luktar ruttna ägg. Fisk och bottendjur dör."],
+ ["E","Åtgärder mot övergödning","Mindre och bättre anpassad gödsling, bättre rening av avlopp, skyddszoner och våtmarker."],
+ ["E","Försurning eller övergödning","Försurning är sjunkande pH av syror. Övergödning är för mycket näring som ger syrebrist."],
+ ["E","Orsaker bakom miljöförstöringen","Ökad konsumtion, fler och längre transporter och beroende av fossila bränslen."],
+ ["G","Salpetersyra","Bildas när kväveoxider reagerar med vatten i luften. Ger både försurning och gödning genom nitratjonen."],
+ ["G","Språngskiktet","Gränsen mellan varmt ytvatten och kallt bottenvatten. Under det blandas inget nytt syre in."],
+ ["G","Svavelväte","Gas som svavelbakterier bildar när syret tar slut. Luktar ruttna ägg."],
+ ["G","Täcke-analogin","Koldioxid är ett tunt täcke, metan ett tjockt men kortlivat, lustgas ett tjockt och långlivat och HFC ett mycket tjockt."],
+ ["G","COP","FN:s årliga klimatmöte. COP29 hölls i Baku 2024 och handlade om pengar till fattigare länder."]
+];
+const CARDCAT = {A:"Energi",B:"Hållbarhet",C:"Klimat",D:"Ozon",E:"Försurning och övergödning",G:"Från genomgångarna"};
+
+/* ===================== VARFÖR-KEDJOR ===================== */
+const CHAINS = [
+ {q:"Varför ger bilkörning surt regn?", s:["Bensin innehåller svavel, som blir svaveldioxid när den brinner.","I den varma motorn reagerar luftens kväve med syre och bildar kväveoxider.","Oxiderna reagerar med vatten i luften och bildar svavelsyra och salpetersyra.","Syrorna faller ner med regnet, och pH sjunker i mark och sjöar."]},
+ {q:"Varför blir det syrebrist när det kommer för mycket näring?", s:["Kväve och fosfor ger algblomning.","Algerna dör och sjunker till botten.","Bakterier bryter ner dem, och nedbrytningen förbrukar syre.","Under språngskiktet blandas inget nytt syre in, så syret tar slut.","Svavelbakterier bildar svavelväte, och fiskar och bottendjur dör."]},
+ {q:"Varför påverkar ved klimatet mindre än olja?", s:["Båda ger koldioxid när de brinner.","Kolet i veden tog trädet nyligen upp ur luften genom fotosyntesen.","Nya träd tar upp samma koldioxid igen, så kretsloppet är kort.","Kolet i oljan har legat lagrat i berggrunden i miljontals år.","Oljan tillför extra kol till kretsloppet, så halten koldioxid ökar."]},
+ {q:"Varför bidrar korna mer än traktorerna till gårdens klimatpåverkan?", s:["Korna och gödseln ger metan och lustgas.","Metan värmer ungefär 28 gånger mer än koldioxid, lustgas ungefär 265 gånger mer.","Räknat i koldioxidekvivalenter blir 500 kg metan 14 000 kg och 50 kg lustgas 13 250 kg.","Traktorernas 10 000 kg koldioxid blir mindre än djurens och gödselns del."]},
+ {q:"Varför drabbas fattiga länder hårdast av klimatförändringarna?", s:["Klimatförändringarna ger torka, sämre skördar, vattenbrist, sjukdomar och översvämningar.","Fattiga länder har sämre resurser att anpassa sig, som sjukvård, vattenrening och starka byggnader.","Därför blir följderna svält, brist på rent vatten, sjukdomsspridning och miljöflyktingar.","De har ofta släppt ut minst, så det strider mot social hållbarhet."]},
+ {q:"Varför är en elbil bättre än en bensinbil i Sverige?", s:["En elbil har verkningsgrad på ungefär 70 %, en bensinbil 30–40 %.","Mindre energi går alltså förlorad som spillvärme.","Elbilen släpper inte ut avgaser, alltså varken koldioxid eller kväveoxider.","Svensk el kommer mest från vattenkraft, kärnkraft och vindkraft, inte från fossila bränslen.","Därför minskar elbilen på en gång global uppvärmning, försurning, övergödning och marknära ozon."]},
+ {q:"Varför skadar freoner ozonskiktet fast de inte är giftiga?", s:["Freoner reagerar inte med något nere vid marken.","Därför hinner de stiga ända upp till ozonskiktet efter några år.","Där bryts de ner av den starka UV-strålningen, och klor frigörs.","Kloret bryter ner ozonet, så skiktet tunnas ut.","Mer UV når jorden och ger hudcancer, ögonskador och skadade växter och plankton."]},
+ {q:"Varför dör fiskarna i en försurad sjö?", s:["Surt regn sänker pH i marken och sjön.","Det sura vattnet löser ut aluminium ur marken.","Aluminiumet rinner ut i sjön och skadar fiskarna.","Vid för lågt pH dör fiskarna och många andra djur."]},
+ {q:"Varför har en svensk ett mycket större fotavtryck än världssnittet?", s:["Vi har hög levnadsstandard och konsumerar mycket.","Mycket av det vi köper, som mat, kläder och elektronik, produceras i andra länder.","Där används mark och vatten, och där sker utsläppen.","Därför blir fotavtrycket ungefär 7 hektar, mot världssnittet 2,2.","Om alla levde så skulle det behövas tre jordklot, så vi överkonsumerar."]}
+];
+{
+/* ===================== HJÄLP ===================== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const K = "nk2-";
+const get = (k, d) => { try { const v = localStorage.getItem(K + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+const set = (k, v) => { try { localStorage.setItem(K + k, JSON.stringify(v)); } catch (e) {} };
+const del = k => { try { localStorage.removeItem(K + k); } catch (e) {} };
+const tagCls = t => /^(Begrepp|Mål)/.test(t) ? "ins" : /^Utanför/.test(t) ? "ut" : "gen";
+const tags = arr => (arr || []).map(t => `<span class="tag ${tagCls(t)}">${esc(t)}</span>`).join(" ");
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TITLE = {}; TOPICS.forEach(t => TITLE[t.id] = t.t);
+const readMore = id => id ? `<button class="lnk small" data-topic="${id}">Läs mer: ${esc(TITLE[id])}</button>` : "";
+
+/* ===================== FLIKAR ===================== */
+const TABS = $$("nav.tabs button").map(b => b.dataset.tab);
+const nav = $("nav.tabs");
+function show(id, push) {
+  if (!TABS.includes(id)) id = "start";
+  $$("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id));
+  $$("section.panel").forEach(p => p.classList.toggle("active", p.id === id));
+  const btn = $(`nav.tabs button[data-tab="${id}"]`);
+  if (btn && btn.scrollIntoView) { try { btn.scrollIntoView({block:"nearest", inline:"nearest"}); } catch (e) {} }
+  if (push) {
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    const top = nav.getBoundingClientRect().top + window.scrollY;
+    if (window.scrollY > top) window.scrollTo(0, top);
+  }
+}
+nav.addEventListener("click", e => { const b = e.target.closest("button[data-tab]"); if (b) show(b.dataset.tab, true); });
+function openTopic(id) {
+  show("las", true);
+  const d = $("#t-" + id);
+  if (d) { d.open = true; setTimeout(() => d.scrollIntoView({block:"start"}), 30); }
+}
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]");
+  if (g) { e.preventDefault(); show(g.dataset.go, true); return; }
+  const t = e.target.closest("[data-topic]");
+  if (t) { e.preventDefault(); openTopic(t.dataset.topic); }
+});
+window.addEventListener("hashchange", () => show(location.hash.slice(1), false));
+
+/* ===================== START ===================== */
+const gdone = get("goals", {});
+$("#goals").innerHTML = GOALS.map((g, i) => `<li><label><input type="checkbox" data-g="${i}" ${gdone[i] ? "checked" : ""}><span><b>${i + 1}. ${esc(g[0])}.</b> Du ska kunna ${esc(g[1])} <button class="lnk" data-topic="${g[2]}">Läs</button></span></label></li>`).join("");
+$("#goals").addEventListener("change", e => { const c = e.target.closest("input[data-g]"); if (!c) return; gdone[c.dataset.g] = c.checked; set("goals", gdone); });
+
+/* ===================== LÄS ===================== */
+$("#topics").innerHTML = TOPICS.map(t => `<details class="topic" id="t-${t.id}"><summary><span>${esc(t.t)}</span><small>${esc(t.s)}</small></summary><div class="tbody"><div class="tags" style="margin:10px 0 4px">${tags(t.r)}</div>${t.h}</div></details>`).join("");
+$("#openall").addEventListener("click", () => $$("details.topic").forEach(d => d.open = true));
+$("#closeall").addEventListener("click", () => $$("details.topic").forEach(d => d.open = false));
+
+/* ===================== SKRIVFRÅGOR ===================== */
+function grade(q, text) { const n = norm(text); return q.p.map(([, pats]) => pats.some(p => new RegExp(p).test(n))); }
+function verdict(q, k) {
+  const tot = q.p.length, need = q.need || Math.ceil(tot * 0.75), mid = q.need ? Math.ceil(q.need * 0.6) : Math.ceil(tot * 0.4);
+  if (k >= need) return ["v0", "Bra! Det viktigaste är med."];
+  if (k >= mid) return ["v1", "På god väg. Lägg till det som saknas."];
+  return ["v2", "Det saknas en del. Läs modellsvaret och försök igen."];
+}
+function countLine(q, k) {
+  return q.need ? `Du har nämnt <b class="cnt">${k}</b> mål. Det ska vara minst ${q.need}.` : `Du har med <b class="cnt">${k}</b> av ${q.p.length} delar. Bocka i det du skrev med egna ord.`;
+}
+function fbHTML(q, hits) {
+  const k = hits.filter(Boolean).length, [c, v] = verdict(q, k);
+  return `<div class="fb"><p class="verdict ${c}">${v}</p><p class="small" style="margin:0">${countLine(q, k)}</p>
+   <ul class="checks">${q.p.map((p, i) => `<li><label><input type="checkbox" ${hits[i] ? "checked" : ""}><span class="${hits[i] ? "hit" : ""}">${esc(p[0])}</span></label></li>`).join("")}</ul>
+   <div class="ans"><p><b>Modellsvar</b></p>${q.a}<div class="tags" style="margin-top:8px">${tags(q.r)} ${readMore(q.l)}</div></div></div>`;
+}
+function sqHTML(q, label) {
+  const done = get("d-" + q.id, false);
+  const w = (q.w || []).join(" · ");
+  return `<div class="sq${done ? " done" : ""}" data-id="${q.id}"><div class="where">${q.lv ? `<span class="lvl">${q.lv}</span>` : ""}${label ? `<b>${esc(label)}</b>` : ""}${w ? `<span>${esc(w)}</span>` : ""}</div>
+   <div class="qt">${esc(q.q)}</div><textarea aria-label="Ditt svar" placeholder="Skriv ditt svar här">${esc(get("a-" + q.id, ""))}</textarea>
+   <div class="row"><button class="btn primary" data-act="grade">Rätta</button></div><div class="fbwrap"></div></div>`;
+}
+function wireSQ(root, list, onDone) {
+  const byId = {}; list.forEach(q => byId[q.id] = q);
+  root.addEventListener("input", e => { const ta = e.target.closest("textarea"); if (!ta) return; set("a-" + ta.closest(".sq").dataset.id, ta.value); });
+  root.addEventListener("click", e => {
+    const b = e.target.closest('[data-act="grade"]'); if (!b) return;
+    const box = b.closest(".sq"), q = byId[box.dataset.id], ta = box.querySelector("textarea");
+    box.querySelector(".fbwrap").innerHTML = fbHTML(q, grade(q, ta.value));
+    box.classList.add("done"); set("d-" + q.id, true); if (onDone) onDone();
+  });
+  root.addEventListener("change", e => {
+    const c = e.target.closest(".checks input"); if (!c) return;
+    const box = c.closest(".sq"), q = byId[box.dataset.id];
+    const k = box.querySelectorAll(".checks input:checked").length, [cl, v] = verdict(q, k);
+    const vd = box.querySelector(".verdict"); vd.className = "verdict " + cl; vd.textContent = v;
+    box.querySelector(".cnt").textContent = k;
+  });
+}
+
+/* ---------- Lärarens frågor ---------- */
+const GROUPS = [["alla","Alla"],["en","Energi"],["hu","Hållbar"],["vx","Växthus"],["mi","Miljö"]];
+let qf = get("qf", "alla"); if (!GROUPS.some(g => g[0] === qf)) qf = "alla";
+function renderQ() {
+  $("#qfilter").innerHTML = GROUPS.map(([k, n]) => `<button class="chip" data-f="${k}" aria-pressed="${qf === k}">${n} (${k === "alla" ? QS.length : QS.filter(q => q.g.includes(k)).length})</button>`).join("");
+  const list = QS.filter(q => qf === "alla" || q.g.includes(qf));
+  $("#qlist").innerHTML = list.map(q => sqHTML(q, "")).join("");
+  qprog();
+}
+function qprog() { const n = QS.filter(q => get("d-" + q.id, false)).length; $("#qprog").textContent = `Du har rättat ${n} av ${QS.length} frågor.`; }
+$("#qfilter").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; qf = b.dataset.f; set("qf", qf); renderQ(); });
+wireSQ($("#qlist"), QS, qprog);
+$("#qreset").addEventListener("click", () => { QS.forEach(q => { del("a-" + q.id); del("d-" + q.id); }); renderQ(); });
+renderQ();
+
+/* ---------- Resonera ---------- */
+function renderR() { $("#rlist").innerHTML = RES.map((q, i) => sqHTML(q, "Uppgift " + (i + 1))).join(""); rprog(); }
+function rprog() { const n = RES.filter(q => get("d-" + q.id, false)).length; $("#rprog").textContent = `Du har rättat ${n} av ${RES.length} uppgifter.`; }
+wireSQ($("#rlist"), RES, rprog);
+$("#rreset").addEventListener("click", () => { RES.forEach(q => { del("a-" + q.id); del("d-" + q.id); }); renderR(); });
+renderR();
+
+/* ===================== PROVET ===================== */
+const score = {A:null, B:null, C:null, D:null};
+const maxB = PB.reduce((s, t) => s + (t.x.match(/\{[^}]+\}/g) || []).length, 0);
+const maxC = PC.reduce((s, t) => s + t.rows.length, 0);
+const MAX = {A:PA.length, B:maxB, C:maxC, D:PD.length};
+function total() {
+  const done = Object.keys(score).filter(k => score[k] != null);
+  if (!done.length) { $("#ptotal").innerHTML = `<p class="small" style="margin:0">Rätta delarna A till D, så visas din poäng här. Del E rättar du själv med hjälp av checklistan.</p>`; return; }
+  const p = done.reduce((s, k) => s + score[k], 0), m = done.reduce((s, k) => s + MAX[k], 0);
+  const pct = Math.round(p / m * 100);
+  const msg = pct >= 85 ? "Mycket bra. Lägg tiden på skrivuppgifterna och Resonera." : pct >= 60 ? "Bra grund. Gå tillbaka till Läs för det du missade." : "Läs avsnitten igen och gör om delarna. Det sitter efter några varv.";
+  $("#ptotal").innerHTML = `<p class="small" style="margin:0">Del ${done.join(", ")}</p><p class="score">${p} av ${m}</p><p style="margin:4px 0 0">${msg}</p>`;
+}
+
+/* Del A */
+let paOrder = [], paSel = [], paDone = false;
+function renderPA() {
+  paOrder = PA.map(q => shuffle(q.o.map((_, i) => i))); paSel = PA.map(() => -1); paDone = false;
+  $("#pA").innerHTML = PA.map((q, i) => `<div class="mcq" data-i="${i}"><div class="where"><b>${i + 1}</b></div><div class="qt">${esc(q.q)}</div>${paOrder[i].map(oi => `<button class="opt" data-o="${oi}">${esc(q.o[oi])}</button>`).join("")}<div class="ex"></div></div>`).join("");
+  $("#pAscore").textContent = ""; score.A = null; total();
+}
+$("#pA").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b || paDone) return;
+  const box = b.closest(".mcq"), i = +box.dataset.i;
+  box.querySelectorAll(".opt").forEach(o => o.classList.toggle("sel", o === b)); paSel[i] = +b.dataset.o;
+});
+$("#pAgrade").addEventListener("click", () => {
+  if (paDone) return; paDone = true; let p = 0;
+  $$("#pA .mcq").forEach(box => {
+    const i = +box.dataset.i, q = PA[i];
+    if (paSel[i] === q.c) p++;
+    box.querySelectorAll(".opt").forEach(o => { const oi = +o.dataset.o; o.classList.remove("sel"); if (oi === q.c) o.classList.add("right"); else if (oi === paSel[i]) o.classList.add("wrong"); });
+    box.querySelector(".ex").innerHTML = `<div class="expl">${paSel[i] === q.c ? "<b>Rätt.</b> " : paSel[i] < 0 ? "<b>Inget svar.</b> " : "<b>Fel.</b> "}${esc(q.e)}<div class="tags" style="margin-top:6px">${tags(q.r)}</div></div>`;
+  });
+  score.A = p; $("#pAscore").textContent = `Del A: ${p} av ${PA.length} rätt.`; total();
+});
+$("#pAreset").addEventListener("click", renderPA);
+
+/* Del B */
+function renderPB() {
+  $("#pB").innerHTML = PB.map((t, ti) => {
+    const ans = (t.x.match(/\{([^}]+)\}/g) || []).map(s => s.slice(1, -1));
+    const bank = shuffle(ans.concat(t.d));
+    let j = 0;
+    const body = esc(t.x).replace(/\{([^}]+)\}/g, (m, a) => `<select data-a="${esc(a)}" aria-label="Lucka ${++j}"><option value="">Välj ord</option>${bank.map(w => `<option>${esc(w)}</option>`).join("")}</select>`);
+    return `<div class="gap" data-t="${ti}"><div class="where" style="line-height:1.4"><b>${esc(t.t)}</b></div>${body}<div class="ex"></div></div>`;
+  }).join("");
+  $("#pBscore").textContent = ""; score.B = null; total();
+}
+$("#pBgrade").addEventListener("click", () => {
+  let p = 0;
+  $$("#pB .gap").forEach(g => {
+    g.querySelectorAll(".fix").forEach(f => f.remove());
+    g.querySelectorAll("select").forEach(s => {
+      const ok = s.value === s.dataset.a; if (ok) p++;
+      s.classList.toggle("right", ok); s.classList.toggle("wrong", !ok);
+      if (!ok) s.insertAdjacentHTML("afterend", `<span class="fix">${esc(s.dataset.a)}</span>`);
+    });
+    g.querySelector(".ex").innerHTML = `<div class="tags" style="margin-top:4px">${tags(PB[+g.dataset.t].r)}</div>`;
+  });
+  score.B = p; $("#pBscore").textContent = `Del B: ${p} av ${maxB} rätt.`; total();
+});
+$("#pBreset").addEventListener("click", renderPB);
+
+/* Del C */
+function renderPC() {
+  $("#pC").innerHTML = PC.map((t, ti) => {
+    const opts = shuffle(t.rows.map(r => r[1]));
+    return `<div class="match" data-t="${ti}"><div class="where"><b>${esc(t.t)}</b></div>${shuffle(t.rows).map(r => `<div class="mr"><b>${esc(r[0])}</b><select data-a="${esc(r[1])}" aria-label="${esc(r[0])}"><option value="">Välj</option>${opts.map(o => `<option>${esc(o)}</option>`).join("")}</select></div>`).join("")}<div class="ex"></div></div>`;
+  }).join("");
+  $("#pCscore").textContent = ""; score.C = null; total();
+}
+$("#pCgrade").addEventListener("click", () => {
+  let p = 0;
+  $$("#pC .match").forEach(m => {
+    m.querySelectorAll(".fix").forEach(f => f.remove());
+    m.querySelectorAll("select").forEach(s => {
+      const ok = s.value === s.dataset.a; if (ok) p++;
+      s.classList.toggle("right", ok); s.classList.toggle("wrong", !ok);
+      if (!ok) s.insertAdjacentHTML("afterend", `<span class="fix">Rätt: ${esc(s.dataset.a)}</span>`);
+    });
+    m.querySelector(".ex").innerHTML = `<div class="tags" style="margin-top:6px">${tags(PC[+m.dataset.t].r)}</div>`;
+  });
+  score.C = p; $("#pCscore").textContent = `Del C: ${p} av ${maxC} rätt.`; total();
+});
+$("#pCreset").addEventListener("click", renderPC);
+
+/* Del D */
+function renderPD() {
+  $("#pD").innerHTML = PD.map((q, i) => `<div class="calc" data-i="${i}"><div class="where"><b>${i + 1}</b></div><div class="qt">${esc(q.q)}</div><label><input type="text" inputmode="decimal" autocomplete="off" aria-label="Svar uppgift ${i + 1}"><span class="unit">${esc(q.u)}</span></label><div class="ex"></div></div>`).join("");
+  $("#pDscore").textContent = ""; score.D = null; total();
+}
+$("#pDgrade").addEventListener("click", () => {
+  let p = 0;
+  $$("#pD .calc").forEach(c => {
+    const q = PD[+c.dataset.i], inp = c.querySelector("input");
+    const v = parseFloat(inp.value.replace(/\s/g, "").replace(",", "."));
+    const ok = !isNaN(v) && Math.abs(v - q.a) <= q.tol; if (ok) p++;
+    inp.classList.toggle("right", ok); inp.classList.toggle("wrong", !ok);
+    c.querySelector(".ex").innerHTML = `<div class="sol">${ok ? "<b>Rätt.</b> " : "<b>Inte riktigt.</b> "}${esc(q.s)}<div class="tags" style="margin-top:6px">${tags(q.r)}</div></div>`;
+  });
+  score.D = p; $("#pDscore").textContent = `Del D: ${p} av ${PD.length} rätt.`; total();
+});
+$("#pDreset").addEventListener("click", renderPD);
+
+/* Del E */
+$("#pE").innerHTML = PE.map((q, i) => sqHTML(q, "Uppgift " + (i + 1))).join("");
+wireSQ($("#pE"), PE);
+
+renderPA(); renderPB(); renderPC(); renderPD();
+
+/* ===================== QUIZ ===================== */
+const QSETS = [["kunskap","Kunskapsfrågor"],["begrepp","Begreppen"]];
+let qz = {set:get("qzset","kunskap"), list:[], i:0, p:0, ans:false};
+function cardTag(c) { return c[0] === "G" ? "Genomgångarna" : "Begrepp " + c[0]; }
+function makeBegrepp() {
+  return shuffle(CARDS).slice(0, 10).map(c => {
+    const same = CARDS.filter(x => x !== c && x[0] === c[0]), other = CARDS.filter(x => x !== c && x[0] !== c[0]);
+    const wrong = shuffle(same).slice(0, 3); while (wrong.length < 3) wrong.push(shuffle(other)[0]);
+    return {q:c[2], o:[c[1]].concat(wrong.map(w => w[1])), c:0, e:`${c[1]}: ${c[2]}`, r:[cardTag(c)], pre:"Vilket begrepp passar beskrivningen?"};
+  });
+}
+function newRound() {
+  qz.list = qz.set === "begrepp" ? makeBegrepp() : shuffle(QZ).slice(0, 10);
+  qz.list.forEach(q => q.ord = shuffle(q.o.map((_, i) => i)));
+  qz.i = 0; qz.p = 0; qz.ans = false; renderQuiz();
+}
+function renderQuiz() {
+  $("#quizset").innerHTML = QSETS.map(([k, n]) => `<button class="chip" data-s="${k}" aria-pressed="${qz.set === k}">${n}</button>`).join("");
+  const box = $("#quizbox");
+  if (qz.i >= qz.list.length) {
+    const p = qz.p, n = qz.list.length;
+    box.innerHTML = `<div class="qbox"><p class="qnum">Klart</p><p class="score">${p} av ${n}</p><p>${p >= 9 ? "Snyggt, det sitter." : p >= 6 ? "Bra. Kör en omgång till, frågorna blandas om." : "Kör en omgång till, och läs i Läs om det du missade."}</p><div class="row"><button class="btn primary" id="qzagain">Ny omgång</button></div></div>`;
+    return;
+  }
+  const q = qz.list[qz.i];
+  box.innerHTML = `<div class="qbox"><p class="qnum">Fråga ${qz.i + 1} av ${qz.list.length} · ${qz.p} rätt hittills</p>${q.pre ? `<p class="small" style="margin:6px 0 0">${esc(q.pre)}</p>` : ""}<p class="qtext">${esc(q.q)}</p>${q.ord.map(oi => `<button class="opt" data-o="${oi}">${esc(q.o[oi])}</button>`).join("")}<div class="ex"></div></div>`;
+}
+$("#quizset").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (!b) return; qz.set = b.dataset.s; set("qzset", qz.set); newRound(); });
+$("#quizbox").addEventListener("click", e => {
+  if (e.target.closest("#qzagain")) { newRound(); return; }
+  if (e.target.closest("#qznext")) { qz.i++; qz.ans = false; renderQuiz(); return; }
+  const b = e.target.closest(".opt"); if (!b || qz.ans) return;
+  qz.ans = true; const q = qz.list[qz.i], oi = +b.dataset.o, ok = oi === q.c; if (ok) qz.p++;
+  $$("#quizbox .opt").forEach(o => { const k = +o.dataset.o; if (k === q.c) o.classList.add("right"); else if (k === oi) o.classList.add("wrong"); });
+  $("#quizbox .ex").innerHTML = `<div class="expl">${ok ? "<b>Rätt.</b> " : "<b>Fel.</b> "}${esc(q.e)}<div class="tags" style="margin-top:6px">${tags(q.r)}</div></div><div class="row"><button class="btn primary" id="qznext">${qz.i + 1 < qz.list.length ? "Nästa" : "Se resultat"}</button></div>`;
+});
+if (!QSETS.some(s => s[0] === qz.set)) qz.set = "kunskap";
+newRound();
+
+/* ===================== KORT ===================== */
+const known = get("known", {});
+let cf = get("cf", "alla"), deck = [], ci = 0, flipped = false;
+function buildDeck() {
+  const base = CARDS.filter(c => cf === "alla" || c[0] === cf);
+  deck = base.filter(c => !known[c[1]]).concat(base.filter(c => known[c[1]]));
+  ci = 0; flipped = false;
+}
+function renderCards() {
+  const cats = ["alla"].concat(Object.keys(CARDCAT));
+  $("#cardfilter").innerHTML = cats.map(k => `<button class="chip" data-c="${k}" aria-pressed="${cf === k}">${k === "alla" ? "Alla" : esc(CARDCAT[k])} (${k === "alla" ? CARDS.length : CARDS.filter(c => c[0] === k).length})</button>`).join("");
+  const c = deck[ci];
+  if (!c) { $("#fcontent").innerHTML = `<div class="fa">Inga kort här.</div>`; $("#fcount").textContent = ""; return; }
+  $("#fside").textContent = flipped ? "Förklaring" : "Begrepp · tryck för att vända";
+  $("#fcontent").innerHTML = flipped
+    ? `<div class="fa">${esc(c[2])}</div><div class="where">${tags([cardTag(c)])}</div>`
+    : `<div class="fq">${esc(c[1])}</div>`;
+  const nk = deck.filter(x => known[x[1]]).length;
+  $("#fcount").textContent = `${ci + 1} av ${deck.length} · ${nk} kan du`;
+  $("#fknow").textContent = known[c[1]] ? "Markerad ✓" : "Jag kan den";
+}
+function flip() { flipped = !flipped; renderCards(); }
+function step(d) { if (!deck.length) return; ci = (ci + d + deck.length) % deck.length; flipped = false; renderCards(); }
+$("#flash").addEventListener("click", flip);
+$("#flash").addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
+  else if (e.key === "ArrowRight") step(1); else if (e.key === "ArrowLeft") step(-1);
+});
+$("#fnext").addEventListener("click", () => step(1));
+$("#fprev").addEventListener("click", () => step(-1));
+$("#fknow").addEventListener("click", () => { const c = deck[ci]; if (!c) return; if (known[c[1]]) delete known[c[1]]; else known[c[1]] = 1; set("known", known); step(1); });
+$("#freset").addEventListener("click", () => { Object.keys(known).forEach(k => delete known[k]); set("known", known); buildDeck(); renderCards(); });
+$("#cardfilter").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; cf = b.dataset.c; set("cf", cf); buildDeck(); renderCards(); });
+if (cf !== "alla" && !CARDCAT[cf]) cf = "alla";
+buildDeck(); renderCards();
+
+/* ===================== RÖDA TRÅDEN ===================== */
+const X = [20, 132, 244, 356], W = 104;
+const BOX = [
+ [20,14,216,52,"src",[["h","Jordbruket"],["s","gödsel och kor"]]],
+ [244,14,216,52,"src",[["h","Fossila bränslen"],["s","kol, olja och naturgas"]]],
+ [X[0],112,W,60,"gas",[["h","Kväve och"],["h","fosfor"]]],
+ [X[1],112,W,60,"gas",[["h","Metan och"],["h","lustgas"]]],
+ [X[2],112,W,60,"gas",[["h","Koldioxid"],["s","CO₂"]]],
+ [X[3],112,W,60,"gas",[["h","Svavel- och"],["h","kväveoxider"]]],
+ [X[0],228,W,56,"prob",[["h","Övergödning"]]],
+ [X[1],228,W,56,"prob",[["h","Förstärkt"],["h","växthuseffekt"]]],
+ [X[3],228,W,56,"prob",[["h","Försurning"],["s","surt regn"]]],
+ [X[0],336,W,84,"eff",[["h","Algblomning"],["s","→ syrebrist"],["s","→ döda bottnar"]]],
+ [X[1],336,W,84,"eff",[["h","Global"],["h","uppvärmning"],["s","varmare, havet"],["s","stiger, is smälter"]]],
+ [X[2],336,W,84,"eff",[["h","Havs-"],["h","försurning"],["s","svårt för djur"],["s","med kalkskal"]]],
+ [X[3],336,W,84,"eff",[["h","Skogsdöd,"],["h","döda fiskar"],["s","aluminium"],["s","frigörs"]]],
+ [20,448,216,66,"gas",[["h","Freoner"],["s","klor bryter ner ozonskiktet"],["s","→ mer UV-strålning"]]],
+ [244,448,216,66,"gas",[["h","Avgaser + solljus"],["s","→ marknära ozon som"],["s","skadar lungor och växter"]]],
+ [20,530,440,58,"sol",[["h","Det som hjälper mot nästan allt"],["s","mindre fossila bränslen, mindre gödsel och kött,"],["s","energieffektivisering och förnybar energi"]]]
+];
+const ARR = [[72,66,72,108],[184,66,184,108],[296,66,296,108],[408,66,408,108],
+ [72,172,72,224],[184,172,184,224],[276,172,226,224],[306,172,306,332],[408,172,408,224],
+ [72,284,72,332],[184,284,184,332],[408,284,408,332]];
+function boxSVG([x, y, w, h, cls, lines]) {
+  const sz = lines.map(l => l[0] === "h" ? 16 : 14.5), tot = sz.reduce((a, b) => a + b, 0);
+  let ty = y + (h - tot) / 2;
+  const txt = lines.map((l, i) => { ty += sz[i]; return `<text x="${x + w / 2}" y="${(ty - 4).toFixed(1)}" text-anchor="middle" class="${l[0] === "h" ? "t-h" : "t-s"}">${esc(l[1])}</text>`; }).join("");
+  return `<rect class="bx ${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>${txt}`;
+}
+$("#mapsvg").insertAdjacentHTML("beforeend",
+  `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>` +
+  BOX.map(boxSVG).join("") +
+  ARR.map(([a, b, c, d]) => `<line class="ar" x1="${a}" y1="${b}" x2="${c}" y2="${d}" marker-end="url(#ah)"/>`).join("") +
+  `<text x="300" y="250" text-anchor="end" class="t-n">CO₂ löses</text><text x="300" y="267" text-anchor="end" class="t-n">i havet</text>`);
+$(".mapwrap").insertAdjacentHTML("afterend", `<p class="small" style="margin:-4px 0 18px">Gult är källorna, blågrönt är utsläppen, rött är miljöproblemen och streckat är följderna. Grönt är lösningen.</p>`);
+$("#chains").innerHTML = CHAINS.map(c => `<details class="chain"><summary>${esc(c.q)}</summary><ol>${c.s.map(s => `<li>${esc(s)}</li>`).join("")}</ol></details>`).join("");
+
+/* ===================== START PÅ RÄTT FLIK ===================== */
+show(location.hash.slice(1), false);
+}
+</script>
+</body>
+</html>
