@@ -407,84 +407,38 @@ const GOALS = [
 /* ===================== LÄS ===================== */
 const TOPICS = [
  {id:"energi", t:"Energi och verkningsgrad", s:"Mål 1", r:["Energi bild 2–4","Begrepp A"], h:`
-  <p><span class="term">Energiprincipen</span> säger att energi inte kan skapas eller förstöras. Den kan bara omvandlas från en form till en annan. När en bil kör omvandlas den kemiska energin i bensinen till rörelseenergi och värme. Det kallas en <span class="term">energiomvandling</span>.</p>
-  <p>Vid varje omvandling minskar energins kvalitet. <span class="term">Energikvalitet</span> är ett mått på hur användbar en energiform är, alltså hur lätt den kan omvandlas till andra former. Elektrisk och mekanisk energi har hög kvalitet. Värme har låg kvalitet, eftersom den är svår att omvandla till andra energiformer eller till arbete.</p>
-  <p>Värme som vi inte kan använda kallas <span class="term">spillvärme</span>. Energin finns kvar, men den har spridits ut och fått så låg kvalitet att vi inte har nytta av den.</p>
+  <p><span class="term">Energiprincipen</span>: energi kan inte skapas eller förstöras, bara omvandlas. När en bil kör blir bensinens kemiska energi till rörelseenergi och värme.</p>
+  <p><span class="term">Energikvalitet</span> visar hur användbar energin är. El och rörelseenergi har hög kvalitet. Värme har låg kvalitet. Värme vi inte kan använda kallas <span class="term">spillvärme</span>.</p>
   <h4>Verkningsgrad</h4>
-  <p><span class="term">Verkningsgrad</span> visar hur bra ett system är på att omvandla energi till det vi faktiskt vill ha. Den <b>tillförda energin</b> är det vi stoppar in. Den <b>nyttiga energin</b> är det vi vill få ut. Ju högre verkningsgrad, desto mindre går förlorat som spillvärme.</p>
   <div class="formula">Verkningsgrad (%) = nyttig energi ÷ tillförd energi × 100</div>
-  <table class="vit">
-   <tr><th>Elbil</th><td class="n">ca 70 %</td><td>Mycket effektiv.</td></tr>
-   <tr><th>Bensinbil</th><td class="n">30–40 %</td><td>Mindre effektiv, mycket blir värme.</td></tr>
-   <tr><th>Vattenkokare</th><td class="n">ca 90 %</td><td>Nästan all el blir värme i vattnet, och där är värmen just det vi vill ha.</td></tr>
-   <tr><th>Glödlampa</th><td class="n">ca 7 %</td><td>Lite blir ljus, det mesta blir värme.</td></tr>
-  </table>
-  <h4>Så räknar du</h4>
-  <p>En glödlampa får 100 J elenergi och ger 7 J ljus. Verkningsgraden blir 7 ÷ 100 × 100 = 7 %. Resten, 93 J, blir värme. Energin har inte försvunnit, den har bara bytt form.</p>
-  <p class="tip">Nyttig delat med tillförd, aldrig tvärtom. Svaret kan aldrig bli över 100 %.</p>`},
-
+  <p>Elbil ca 70 %, bensinbil 30–40 %, vattenkokare ca 90 %, glödlampa ca 7 %.</p>
+  <p>Exempel: en glödlampa får 100 J el och ger 7 J ljus. 7 ÷ 100 × 100 = 7 %. Resten blir värme.</p>
+  <p class="tip">Nyttig delat med tillförd. Aldrig över 100 %.</p>
+`},
  {id:"flode", t:"Energiflöde och kretslopp", s:"Mål 2", r:["Energi bild 5","Begrepp A","Begrepp C"], h:`
-  <p>Nästan all energi i ekosystemen kommer från solen. Producenterna, alltså växter och alger, fångar ljusenergin genom <span class="term">fotosyntes</span> och omvandlar den till kemisk energi. Energin går sedan vidare i näringskedjan till konsumenterna som äter, och till nedbrytarna som bryter ner döda organismer.</p>
-  <p>I varje steg används energi till liv och rörelse, och den lämnar ekosystemet som värme. Därför säger man att energin <b>flödar</b> genom systemet. Den kan inte användas en gång till, och därför behövs ständigt ny energi från solen.</p>
-  <p>Materia fungerar på ett annat sätt. Den kan inte skapas eller förstöras, utan <b>cirkulerar</b> mellan levande och icke levande delar av naturen. Det kallas <span class="term">materians kretslopp</span>.</p>
-  <h4>Producent, konsument, nedbrytare</h4>
-  <p>Producenterna bildar näring med hjälp av solljus. Konsumenterna äter producenter eller andra konsumenter. Nedbrytarna, till exempel bakterier och svampar, bryter ner döda organismer så att näringsämnena kan användas igen.</p>
+  <p>Energin kommer från solen. Växter fångar ljuset genom <span class="term">fotosyntes</span> och gör om det till kemisk energi. Energin går vidare till djuren som äter, och till nedbrytarna. I varje steg blir en del till värme. Därför <b>flödar</b> energin och måste hela tiden fyllas på från solen.</p>
+  <p>Materia försvinner aldrig utan <b>cirkulerar</b>. Det kallas <span class="term">materians kretslopp</span>.</p>
   <h4>Kolets kretslopp</h4>
-  <p>Växterna tar upp koldioxid ur luften vid fotosyntesen. Växter och djur släpper ut koldioxid när de andas, och nedbrytarna gör det när de bryter ner döda organismer. Kolet cirkulerar mellan atmosfären, haven, växter och djur och berggrunden.</p>
-  <p>Kol, olja och naturgas är kol som legat lagrat i berggrunden i miljontals år. När vi förbränner fossila bränslen tillför vi extra kol till kretsloppet, och halten koldioxid i luften ökar.</p>
-  <p>När biobränsle brinner frigörs kol som växten nyligen har tagit upp ur luften. Kretsloppet blir kort, och nya växter kan ta upp samma koldioxid igen.</p>
-  <p class="tip">Energin flödar, materian cirkulerar.</p>`},
-
+  <p>Växter tar upp koldioxid vid fotosyntesen. Växter, djur och nedbrytare släpper ut koldioxid när de andas. När vi eldar fossila bränslen tillför vi kol som legat i berggrunden i miljontals år, och koldioxiden i luften ökar. Biobränsle släpper bara ut kol som växten nyss tog upp.</p>
+  <p class="tip">Energin flödar, materian cirkulerar.</p>
+`},
  {id:"kallor", t:"Energikällor", s:"Mål 3", r:["Energi bild 7–8","Energi bild 11–18","Begrepp A"], h:`
-  <p>Energikällorna delas in i två grupper. <span class="term">Kapitalenergi</span> är begränsad och inte förnybar, och den tar slut när vi använder den. Exempel är fossila bränslen och kärnkraft. <span class="term">Flödesenergi</span> är förnybar och nybildas hela tiden. Exempel är biobränsle, vattenkraft, vindkraft, solenergi, vågenergi och mark-, luft- och vattenvärme.</p>
-  <div class="src"><h4>Fossila bränslen <span class="tag gen">Energi bild 11</span></h4>
-  <p>Kol, olja och naturgas. De bildades av döda växter och djur för miljontals år sedan. Kapitalenergi.</p>
-  <div class="pc"><div class="plus"><b>Fördelar</b><ul><li>Lättåtkomliga i stora mängder och till lågt pris.</li><li>Utvecklad teknik, till exempel värmeanläggningar och förbränningsmotorer.</li></ul></div>
-  <div class="minus"><b>Nackdelar</b><ul><li>Utvinning, transport och användning skadar miljön.</li><li>Kolbrytning ger dammig och smutsig miljö, och olja kan läcka ut.</li><li>Utsläpp av koldioxid, svaveloxider och kväveoxider.</li><li>Kol innehåller höga halter av tungmetaller.</li><li>De tar slut.</li></ul></div></div></div>
-
-  <div class="src"><h4>Kärnkraft <span class="tag gen">Energi bild 12</span></h4>
-  <p>Energi från klyvning av uran-235. Kapitalenergi.</p>
-  <div class="pc"><div class="plus"><b>Fördelar</b><ul><li>Mycket stora mängder energi ur en liten mängd materia.</li><li>Klyvning av en uranatom ger 100 miljoner gånger mer energi än förbränning av en kolatom.</li><li>Inga avgaser, bara kylvatten från reaktorn.</li></ul></div>
-  <div class="minus"><b>Nackdelar</b><ul><li>Klyvningsprodukterna är ofta starkt radioaktiva.</li><li>De sänder ut farlig strålning under mycket lång tid.</li><li>Avfallet måste slutförvaras säkert.</li></ul></div></div></div>
-
-  <div class="src"><h4>Biobränsle <span class="tag gen">Energi bild 13</span></h4>
-  <p>Bränsle från växter eller djur, till exempel ved, flis och biogas. Flödesenergi.</p>
-  <div class="pc"><div class="plus"><b>Fördelar</b><ul><li>Bildas genom fotosyntes och är förnybart.</li><li>Liten miljöpåverkan och lite avgaser.</li><li>Kan produceras i Sverige, ofta lokalt.</li></ul></div>
-  <div class="minus"><b>Nackdelar</b><ul><li>Råvaran kunde ha använts till andra produkter, och odlingen kan konkurrera om mark.</li><li>Förbränningen ger mycket aska, och röken kan innehålla föroreningar.</li><li>Energiskog och kalhyggen förändrar landskapet.</li></ul></div></div></div>
-
-  <div class="src"><h4>Vattenkraft <span class="tag gen">Energi bild 14</span></h4>
-  <p>Energi från rinnande vatten. Flödesenergi.</p>
-  <div class="pc"><div class="plus"><b>Fördelar</b><ul><li>Vattnet kan lagras i magasin och användas när elen behövs.</li><li>Inget miljöfarligt avfall.</li></ul></div>
-  <div class="minus"><b>Nackdelar</b><ul><li>Stora ingrepp i naturen som påverkar ekosystemen, till exempel fiskar i älvarna.</li><li>Torrlagda stränder och kraftledningsgator.</li></ul></div></div></div>
-
-  <div class="src"><h4>Vindkraft <span class="tag gen">Energi bild 15</span></h4>
-  <div class="pc"><div class="plus"><b>Fördelar</b><ul><li>Inga avfallsprodukter och inga avgaser.</li></ul></div>
-  <div class="minus"><b>Nackdelar</b><ul><li>Varje verk ger lite energi, så det behövs väldigt många.</li><li>Förändrar landskapsbilden kraftigt.</li><li>Elproduktionen varierar med vädret.</li></ul></div></div></div>
-
-  <div class="src"><h4>Solenergi <span class="tag gen">Energi bild 16</span></h4>
-  <p><span class="term">Solfångare</span> ger värme och <span class="term">solceller</span> ger el.</p>
-  <div class="pc"><div class="plus"><b>Fördelar</b><ul><li>Ingen miljöpåverkan och inga utsläpp under drift.</li><li>Mycket driftsäkra, livslängd 25–35 år.</li><li>En kostnad i början, sedan är energin i princip gratis.</li></ul></div>
-  <div class="minus"><b>Nackdelar</b><ul><li>Solcellerna omvandlar bara en liten del av solens energi till el, alltså låg verkningsgrad.</li><li>Tekniken är dyr och tar mycket plats.</li></ul></div></div></div>
-
-  <div class="src"><h4>Vågenergi <span class="tag gen">Energi bild 17</span></h4>
-  <div class="pc"><div class="plus"><b>Fördelar</b><ul><li>Inga utsläpp av farliga avgaser.</li></ul></div>
-  <div class="minus"><b>Nackdelar</b><ul><li>Generatorn står på ungefär 25 meters djup och påverkar livet i havet.</li><li>Tekniken är fortfarande under utveckling.</li></ul></div></div></div>
-
-  <div class="src"><h4>Värmepump <span class="tag gen">Energi bild 18</span></h4>
-  <p>Mark-, luft- och vattenvärme. En värmepump hämtar värme ur marken, luften eller vattnet.</p>
-  <div class="pc"><div class="plus"><b>Fördelar</b><ul><li>Den behöver el, men ger ungefär 3–5 gånger så mycket värme som elen man stoppar in. Genomgången säger ungefär fem gånger.</li><li>Billigare, effektivare och miljövänligare sedan 2000.</li><li>Inga utsläpp.</li></ul></div>
-  <div class="minus"><b>Nackdelar</b><ul><li>Dyr att köpa.</li><li>Livslängd ungefär 15 år.</li></ul></div></div></div>`},
-
+  <p><span class="term">Kapitalenergi</span> tar slut: fossila bränslen och kärnkraft. <span class="term">Flödesenergi</span> är förnybar: biobränsle, vatten, vind, sol, vågor och värmepump.</p>
+  <table class="vit">
+   <tr><th>Källa</th><th>Fördel</th><th>Nackdel</th></tr>
+   <tr><td><b>Fossila</b> (kol, olja, naturgas)</td><td>Billiga, mycket finns, utvecklad teknik</td><td>Koldioxid, svavel- och kväveoxider. Tar slut.</td></tr>
+   <tr><td><b>Kärnkraft</b> (uran-235)</td><td>Mycket energi ur lite bränsle, inga avgaser</td><td>Radioaktivt avfall som måste förvaras säkert i mycket lång tid</td></tr>
+   <tr><td><b>Biobränsle</b> (ved, flis, biogas)</td><td>Förnybart, kan produceras i Sverige</td><td>Tar mark, ger aska och rök</td></tr>
+   <tr><td><b>Vattenkraft</b></td><td>Vattnet kan sparas i magasin, inget farligt avfall</td><td>Stora ingrepp i naturen, påverkar fisk i älvarna</td></tr>
+   <tr><td><b>Vindkraft</b></td><td>Inga avgaser eller avfall</td><td>Behövs många verk, syns, beror på vädret</td></tr>
+   <tr><td><b>Solenergi</b></td><td>Inga utsläpp, håller 25–35 år</td><td>Dyr och låg verkningsgrad</td></tr>
+   <tr><td><b>Vågenergi</b></td><td>Inga utsläpp</td><td>Påverkar livet i havet, ny teknik</td></tr>
+   <tr><td><b>Värmepump</b></td><td>Ger ca fem gånger mer värme än elen den använder</td><td>Dyr att köpa, håller ca 15 år</td></tr>
+  </table>
+`},
  {id:"sverige", t:"Sveriges energi", s:"Mål 4", r:["Energi bild 6","Energi bild 9–10","Begrepp A"], h:`
-  <h4>Vad använder vi energin till? <span class="tag gen">Energi bild 6</span></h4>
-  <p>Energin i Sverige delas ungefär lika mellan tre sektorer.</p>
-  <div class="bars">
-   <div class="bar"><span>Bostäder och service</span><span class="tr"><span class="fl" style="display:block;width:36%"></span></span><span class="v">36 %</span></div>
-   <div class="bar"><span>Transporter</span><span class="tr"><span class="fl" style="display:block;width:32%"></span></span><span class="v">32 %</span></div>
-   <div class="bar"><span>Industri</span><span class="tr"><span class="fl" style="display:block;width:32%"></span></span><span class="v">32 %</span></div>
-  </div>
-  <h4>Sveriges elproduktion 2023 <span class="tag gen">Energi bild 9</span></h4>
-  <p>Totalt 163 TWh. Nästan all el kommer från vattenkraft, kärnkraft och vindkraft, alltså inte från fossila bränslen.</p>
+  <p>Energin används ungefär lika mycket till <b>bostäder och service</b> (36 %), <b>transporter</b> (32 %) och <b>industri</b> (32 %).</p>
+  <h4>Sveriges el 2023</h4>
   <div class="bars">
    <div class="bar"><span>Vattenkraft</span><span class="tr"><span class="fl" style="display:block;width:40%"></span></span><span class="v">40 %</span></div>
    <div class="bar"><span>Kärnkraft</span><span class="tr"><span class="fl" style="display:block;width:29%"></span></span><span class="v">29 %</span></div>
@@ -492,15 +446,13 @@ const TOPICS = [
    <div class="bar"><span>Värmekraft</span><span class="tr"><span class="fl" style="display:block;width:8%"></span></span><span class="v">8 %</span></div>
    <div class="bar"><span>Solkraft</span><span class="tr"><span class="fl" style="display:block;width:2%"></span></span><span class="v">2 %</span></div>
   </div>
-  <h4>Energikonsumtionen 1800–2022 <span class="tag gen">Energi bild 10</span></h4>
-  <p>Grafen visar att Sverige först använde mest biomassa, alltså ved, och kol. Efter andra världskriget ökade oljan kraftigt och var störst runt 1970. Sedan dess har kärnkraft, vattenkraft och biomassa ersatt en stor del av oljan, och vindkraften har vuxit de senaste åren. I dag använder Sverige ungefär 450 TWh energi per år.</p>
-  <p>Kom ihåg skillnaden. Elen är bara en del av all energi. Bensin och diesel till bilar räknas också som energi, och där är oljan fortfarande stor.</p>
-  <h4>Varför använder Sverige mycket energi? <span class="tag ut">Utanför underlaget</span></h4>
-  <p>Det är kallt en stor del av året, så husen måste värmas upp. Landet är stort och glest befolkat, vilket ger långa transporter. Sverige har mycket energikrävande industri, som skogs- och pappersindustri, stålverk och gruvor. Vi har också hög levnadsstandard och konsumerar mycket.</p>`},
-
+  <p>Elen är nästan fossilfri. Men elen är bara en del av all energi. Bensin och diesel räknas också, och där är oljan fortfarande stor.</p>
+  <p>Förr använde Sverige mest ved och kol, och runt 1970 mest olja. Sedan har kärnkraft, vattenkraft och biobränsle tagit över.</p>
+  <p>Sverige använder mycket energi eftersom det är kallt, landet är stort med långa transporter och vi har energikrävande industri. <span class="tag ut">Utanför underlaget</span></p>
+`},
  {id:"hallbar", t:"Hållbar utveckling", s:"Mål 5", r:["Hållbar bild 1–2","Begrepp B"], h:`
-  <p><span class="term">Hållbar utveckling</span> är en utveckling som tillgodoser dagens behov utan att äventyra kommande generationers möjligheter att tillgodose sina behov. Definitionen kommer från Brundtlandkommissionen 1987.</p>
-  <svg viewBox="0 0 320 210" role="img" aria-label="Tre cirklar för social, ekologisk och ekonomisk hållbarhet som överlappar i mitten" style="display:block;width:100%;max-width:340px;margin:8px auto">
+  <p><span class="term">Hållbar utveckling</span> tillgodoser dagens behov utan att förstöra för kommande generationer. Definitionen kommer från Brundtlandkommissionen 1987.</p>
+  <svg viewBox="0 0 320 210" role="img" aria-label="Tre cirklar för social, ekologisk och ekonomisk hållbarhet som överlappar i mitten" style="display:block;width:100%;max-width:300px;margin:8px auto">
    <circle cx="160" cy="72" r="62" fill="var(--red)" fill-opacity=".18" stroke="var(--red)" stroke-width="2"/>
    <circle cx="112" cy="140" r="62" fill="var(--gen)" fill-opacity=".18" stroke="var(--gen)" stroke-width="2"/>
    <circle cx="208" cy="140" r="62" fill="var(--hl)" fill-opacity=".35" stroke="var(--warn)" stroke-width="2"/>
@@ -509,244 +461,88 @@ const TOPICS = [
    <text x="234" y="164" text-anchor="middle" font-family="var(--head)" font-weight="700" font-size="14" fill="var(--ink)">Ekonomisk</text>
    <text x="160" y="124" text-anchor="middle" font-family="var(--hand)" font-weight="700" font-size="17" fill="var(--red)">helhet</text>
   </svg>
-  <p><b>Ekologisk hållbarhet</b> betyder att naturen, arterna, vattnet och jorden bevaras på lång sikt. Läraren frågar: Hur påverkas organismer? Hur påverkas vatten och jord? Vad blir den långsiktiga påverkan på miljön?</p>
-  <p><b>Ekonomisk hållbarhet</b> betyder att ekonomin är livskraftig och ger arbete och välfärd över tid. Frågorna är: Hur påverkas den lokala, nationella och internationella ekonomin? Ger det möjlighet till arbete? Ger det långsiktig vinning för individen och samhället?</p>
-  <p><b>Social hållbarhet</b> betyder att människors behov, hälsa och kultur tas tillvara och att utvecklingen inte sker på andras bekostnad. Frågorna är: Hur påverkas människor och kulturen? Sker det på bekostnad av andra?</p>
-  <p>För att nå hållbar utveckling måste alla tre dimensionerna samspela. Det kallas <span class="term">helhetssyn</span>.</p>
-  <h4>Lite historia <span class="tag gen">Hållbar bild 2</span></h4>
-  <p>Brundtlandkommissionen 1987 försökte svara på hur vi kan få ekonomisk utveckling utan att förstöra jorden. Vid FN:s miljökonferens i Rio de Janeiro 1992, <span class="term">Rio-konferensen</span>, antogs hållbar utveckling som ett gemensamt mål för alla länder. De rika länderna har ett särskilt ansvar att arbeta för en ekonomi som ger tillväxt och hållbar utveckling i alla länder.</p>
-  <p>Hur ser det ut i dag? Synen på miljöproblem har ändrats från slit och släng till kretsloppstänkande. Men de ekonomiska klyftorna har ökat, och de fattigaste drabbas hårdast av de globala miljöproblemen.</p>`},
-
+  <p><b>Ekologisk:</b> naturen, vattnet och jorden bevaras. <b>Ekonomisk:</b> ekonomin ger arbete och välfärd över tid. <b>Social:</b> människors hälsa och behov tas tillvara, inte på andras bekostnad. Alla tre måste samspela, det kallas <span class="term">helhetssyn</span>.</p>
+  <p><span class="term">Rio-konferensen</span> 1992 gjorde hållbar utveckling till ett mål för alla länder. Rika länder har störst ansvar. Synen har gått från slit och släng till kretsloppstänkande.</p>
+`},
  {id:"resurser", t:"Resurser, fotavtryck och mångfald", s:"Mål 6", r:["Hållbar bild 3–5","Hållbar bild 7–9","Begrepp B"], h:`
-  <h4>Tre sorters resurser <span class="tag gen">Hållbar bild 3</span></h4>
-  <p><span class="term">Flödesresurser</span> flödar hela tiden och kan inte förbrukas, till exempel solstrålning, vind och vågor. <span class="term">Lagerresurser</span> minskar när vi använder dem, till exempel kol, olja och metaller. <span class="term">Fondresurser</span> är som ett kapital som ger avkastning om det vårdas, till exempel skog och fiskevatten.</p>
-  <h4>Ekosystemtjänster <span class="tag gen">Hållbar bild 4</span></h4>
-  <p><span class="term">Ekosystemtjänster</span> är de processer i naturen som vi har nytta av och är direkt beroende av. Exempel är syre, näringsämnenas kretslopp, vattnets kretslopp, insekternas pollinering, material och föda och möjligheten till friluftsliv.</p>
-  <h4>Biologisk mångfald <span class="tag gen">Hållbar bild 5</span></h4>
-  <p><span class="term">Biologisk mångfald</span> är variationen av arter, gener och ekosystem. Läraren tar upp fyra skäl att bevara den.</p>
-  <ul>
-   <li><b>Ekonomiska.</b> Det är sårbart att basera all mat på ett fåtal arter, och naturen ger oss läkemedel och skog.</li>
-   <li><b>Ekologiska.</b> Ett ekosystem med många arter är stabilare och tål störningar bättre.</li>
-   <li><b>Människans välbefinnande.</b> Badstränder, friluftsområden och naturupplevelser.</li>
-   <li><b>Etiska.</b> Vad har vi för rätt att plundra, förorena och utrota andra arter?</li>
-  </ul>
-  <h4>Ekologiskt fotavtryck <span class="tag gen">Hållbar bild 7–8</span></h4>
-  <p>Det <span class="term">ekologiska fotavtrycket</span> visar hur stor yta mark och vatten en person eller ett land behöver för sin konsumtion och för att ta hand om avfallet. Marken behövs för jordbruk, skogsbruk, gruvdrift och mycket mer. Fotavtrycket mäts i <b>hektar per person</b>.</p>
-  <div class="bars">
-   <div class="bar"><span>Amerikan</span><span class="tr"><span class="fl" style="display:block;width:100%"></span></span><span class="v">10 ha</span></div>
-   <div class="bar"><span>Svensk</span><span class="tr"><span class="fl" style="display:block;width:70%"></span></span><span class="v">7 ha</span></div>
-   <div class="bar"><span>Världssnitt</span><span class="tr"><span class="fl" style="display:block;width:22%"></span></span><span class="v">2,2 ha</span></div>
-   <div class="bar"><span>Pakistanier</span><span class="tr"><span class="fl" style="display:block;width:8%"></span></span><span class="v">0,8 ha</span></div>
-  </div>
-  <p>Om alla levde som svenskar skulle det behövas ungefär tre jordklot. Mänskligheten som helhet överskrider jordens <span class="term">bärkraft</span>, alltså hur mycket belastning jorden tål utan att skadas på lång sikt. På lång sikt behövs 1,5 jordklot för det vi använder i dag. Det kallas <span class="term">överkonsumtion</span>: vi använder mer än jorden hinner återskapa. Svaret på frågan om svenskar konsumerar lagom är alltså nej, vi överkonsumerar.</p>
-  <h4>Vad är en hållbar nivå? <span class="tag ut">Utanför underlaget</span></h4>
-  <p>Läraren skriver inte ut vilken nivå som är hållbar, men den går att räkna fram ur hennes siffror. Om världssnittet 2,2 hektar kräver 1,5 jordklot, räcker ett jordklot till ungefär 2,2 ÷ 1,5 ≈ 1,5 hektar per person. Det stämmer med Global Footprint Network, som räknar med att jorden har ungefär 1,5 hektar per person att dela på. Ett fotavtryck under det skulle fungera även om alla levde likadant.</p>
-  <p>Siffran är ingen fast gräns. Den blir mindre när vi blir fler människor, och en del av ytan behövs också för vilda djur och växter.</p>
-  <p class="note"><b>Obs.</b> Räknar man så blir en svensk med 7 hektar närmare fem jordklot än tre. På provet är det säkrast att använda lärarens siffror: 7 hektar och tre jordklot.</p>
-  <h4>Fotavtrycket utomlands <span class="tag gen">Miljö bild 20</span> <span class="tag ut">Utanför underlaget</span></h4>
-  <p>En stor del av vårt fotavtryck finns i andra länder, eftersom mycket av det vi köper odlas eller tillverkas där. Marken, vattnet och utsläppen används alltså utomlands. Naturvårdsverket räknar med att ungefär två tredjedelar av utsläppen från svensk konsumtion sker i andra länder, framför allt genom import av mat och andra varor som kläder och elektronik.</p>
-  <h4>U-ländernas sårbarhet <span class="tag gen">Hållbar bild 9</span></h4>
-  <p>Fattiga länder drabbas hårdast av klimatförändringarna, eftersom de har sämre möjligheter att anpassa sig.</p>
-  <table class="vit stack">
-   <tr><th>Effekt</th><th>Svag anpassningsförmåga</th><th>Sårbarhet</th></tr>
-   <tr><td data-l="Effekt">Sänkt livsmedelsproduktion</td><td data-l="Svag förmåga">Dåliga handelsförutsättningar</td><td data-l="Sårbarhet">Ökad svält</td></tr>
-   <tr><td data-l="Effekt">Sämre tillgång till färskvatten</td><td data-l="Svag förmåga">Sämre resurser för vattenrening</td><td data-l="Sårbarhet">Brist på rent vatten</td></tr>
-   <tr><td data-l="Effekt">Fler insektsburna sjukdomar</td><td data-l="Svag förmåga">Sämre hälso- och sjukvård</td><td data-l="Sårbarhet">Mer sjukdomar</td></tr>
-   <tr><td data-l="Effekt">Kustområden översvämmas</td><td data-l="Svag förmåga">Sämre infrastruktur och byggnader</td><td data-l="Sårbarhet">Miljöflyktingar och fler döda vid stormar</td></tr>
-  </table>`},
-
+  <h4>Tre sorters resurser</h4>
+  <p><span class="term">Flödesresurser</span> tar aldrig slut (sol, vind). <span class="term">Lagerresurser</span> minskar när vi använder dem (olja, metaller). <span class="term">Fondresurser</span> förnyas om de vårdas (skog, fisk).</p>
+  <p><span class="term">Ekosystemtjänster</span> är nytta vi får gratis av naturen, till exempel syre, pollinering och rent vatten.</p>
+  <p><span class="term">Biologisk mångfald</span> är variationen av arter, gener och ekosystem. Den är viktig av ekonomiska skäl (mat, läkemedel), ekologiska skäl (stabilare natur), för vårt välbefinnande och av etiska skäl.</p>
+  <h4>Ekologiskt fotavtryck</h4>
+  <p>Hur stor yta mark och vatten, i <b>hektar per person</b>, som behövs för det vi konsumerar. Amerikan 10 ha, svensk 7 ha, världssnitt 2,2 ha, pakistanier 0,8 ha.</p>
+  <p>Om alla levde som svenskar skulle det behövas ungefär <b>tre jordklot</b>. Mänskligheten använder 1,5 jordklot. Det kallas <span class="term">överkonsumtion</span>, och vi överskrider jordens <span class="term">bärkraft</span>.</p>
+  <p>Fattiga länder drabbas hårdast av klimatförändringarna, eftersom de har sämre möjligheter att anpassa sig. De får till exempel svält, brist på rent vatten och översvämningar.</p>
+`},
  {id:"losningar", t:"Lösningar och mål", s:"Mål 11", r:["Hållbar bild 6","Hållbar bild 10–12","Växthus bild 17","Begrepp B"], h:`
-  <h4>Hur når vi ett hållbart samhälle? <span class="tag gen">Hållbar bild 6</span></h4>
-  <ul>
-   <li><b>Statliga styrmedel.</b> Lagar, ekonomiska styrmedel som skatter och bidrag, och information.</li>
-   <li><b>Tekniska lösningar.</b> Miljövänlig teknik.</li>
-   <li><b>Den enskildes ansvar.</b> Att människor ändrar sin livsstil.</li>
-   <li><b>Frivilliga åtaganden.</b> Till exempel miljömärkningarna KRAV och Svanen.</li>
-   <li><b>Konsumentmakt.</b> Vi påverkar genom vad vi väljer att köpa eller inte köpa.</li>
-  </ul>
   <h4>Vem kan göra vad?</h4>
-  <table class="vit">
-   <tr><th>Stater</th><td>Lagar, skatter och bidrag, information, internationella avtal och klimatmöten.</td></tr>
-   <tr><th>Företag</th><td>Miljövänlig teknik, energieffektivisering, miljömärkta varor, produkter som håller länge och kan repareras och återvinnas.</td></tr>
-   <tr><th>Vi själva</th><td>Cykla, gå och åka kollektivt, flyga mindre, äta mindre kött, köpa mindre och begagnat, välja miljömärkt, spara energi och sortera avfall.</td></tr>
-  </table>
-  <h4>Linjärt och cirkulärt tänkande</h4>
-  <p><span class="term">Linjärt tänkande</span>, eller slit och släng, betyder att vi tar resurser, tillverkar, använder och kastar. <span class="term">Cirkulärt tänkande</span>, eller kretsloppstänkande, betyder att vi återanvänder, reparerar och återvinner så att resurserna hålls i omlopp.</p>
-  <h4>Livscykelanalys</h4>
-  <p>En <span class="term">livscykelanalys</span> går igenom en produkts miljöpåverkan från vaggan till graven: råvara, tillverkning, transport, användning och avfall.</p>
-  <p>Exempel med en t-shirt i bomull. Bomullen odlas med mycket vatten och bekämpningsmedel. Tyget färgas och sys i en fabrik, ofta i Asien. Tröjan fraktas till Sverige med båt och lastbil. Den tvättas många gånger, vilket kräver vatten och el. Till sist kastas den, eller lämnas vidare och återanvänds. Störst påverkan har ofta odlingen och tillverkningen, så det bästa är att använda tröjan länge.</p>
-  <h4>Sveriges 16 miljökvalitetsmål <span class="tag gen">Hållbar bild 11</span></h4>
-  <p>Riksdagen har beslutat om 16 nationella <span class="term">miljökvalitetsmål</span>.</p>
-  <ol class="goalsgrid">
-   <li>Begränsad klimatpåverkan</li><li>Frisk luft</li><li>Bara naturlig försurning</li><li>Giftfri miljö</li><li>Skyddande ozonskikt</li><li>Säker strålmiljö</li><li>Ingen övergödning</li><li>Levande sjöar och vattendrag</li><li>Grundvatten av god kvalitet</li><li>Hav i balans samt levande kust och skärgård</li><li>Myllrande våtmarker</li><li>Levande skogar</li><li>Ett rikt odlingslandskap</li><li>Storslagen fjällmiljö</li><li>God bebyggd miljö</li><li>Ett rikt växt- och djurliv</li>
-  </ol>
-  <p>På bilden har bara Skyddande ozonskikt en glad grön gubbe. De flesta andra mål är röda eller gula, alltså mål som inte nås.</p>
-  <h4>Agenda 2030 <span class="tag gen">Hållbar bild 10</span></h4>
-  <p>FN:s 17 <span class="term">globala mål</span> för en hållbar värld till år 2030. Bilden kallar dem millenniemål, men millenniemålen var de äldre målen som gällde till 2015.</p>
-  <ol class="goalsgrid">
-   <li>Ingen fattigdom</li><li>Ingen hunger</li><li>God hälsa och välbefinnande</li><li>God utbildning för alla</li><li>Jämställdhet</li><li>Rent vatten och sanitet</li><li>Hållbar energi för alla</li><li>Anständiga arbetsvillkor och ekonomisk tillväxt</li><li>Hållbar industri, innovationer och infrastruktur</li><li>Minskad ojämlikhet</li><li>Hållbara städer och samhällen</li><li>Hållbar konsumtion och produktion</li><li>Bekämpa klimatförändringarna</li><li>Hav och marina resurser</li><li>Ekosystem och biologisk mångfald</li><li>Fredliga och inkluderande samhällen</li><li>Genomförande och globalt partnerskap</li>
-  </ol>
-  <h4>Klimatmöten och COP29 <span class="tag ut">Utanför underlaget</span></h4>
-  <p>COP är FN:s årliga klimatmöte, där världens länder förhandlar om hur utsläppen ska minska. COP29 hölls i Baku i Azerbajdzjan i november 2024. Mötet handlade mest om pengar. De rika länderna lovade att bidra med minst 300 miljarder dollar per år till 2035, för att hjälpa fattigare länder att minska sina utsläpp och anpassa sig till ett varmare klimat. Många fattiga länder tyckte att det var alldeles för lite.</p>
-  <h4>Klimatångest <span class="tag gen">Hållbar bild 12</span> <span class="tag gen">Växthus bild 17</span></h4>
-  <p><span class="term">Klimatångest</span> är oro och ångest över klimatförändringarna. Det hjälper att fokusera på det man själv kan påverka och att göra saker tillsammans med andra. Som det står i genomgången: en kan inte göra allt, men alla kan göra lite.</p>`},
-
+  <p><b>Stater:</b> lagar, skatter och bidrag, information och internationella avtal. <b>Företag:</b> miljövänlig teknik och produkter som håller länge. <b>Vi själva:</b> cykla och åka kollektivt, flyga mindre, äta mindre kött, köpa begagnat och välja miljömärkt (KRAV, Svanen).</p>
+  <p><span class="term">Linjärt tänkande</span> är slit och släng. <span class="term">Cirkulärt tänkande</span> är att återanvända, reparera och återvinna.</p>
+  <p>En <span class="term">livscykelanalys</span> visar en produkts miljöpåverkan från råvara till avfall. För en t-shirt ger odling och tillverkning mest påverkan, så det bästa är att använda den länge.</p>
+  <h4>Mål</h4>
+  <p>Sverige har 16 <span class="term">miljökvalitetsmål</span>, till exempel Begränsad klimatpåverkan, Bara naturlig försurning, Ingen övergödning och Skyddande ozonskikt. Bara ozonmålet är på väg att nås.</p>
+  <p>FN:s <span class="term">Agenda 2030</span> har 17 globala mål, till exempel Ingen fattigdom och Bekämpa klimatförändringarna.</p>
+  <p><span class="term">Klimatångest</span> är oro över klimatet. Det hjälper att göra det man själv kan. En kan inte göra allt, men alla kan göra lite.</p>
+`},
  {id:"vaxthus", t:"Växthuseffekten", s:"Mål 7", r:["Växthus bild 2–3","Växthus bild 11–13","Begrepp C"], h:`
-  <p><span class="term">Växthuseffekten</span> fungerar ungefär som ett växthus. Solstrålningen kommer in genom atmosfären och värmer jordytan. Jorden strålar sedan ut värme mot rymden, men växthusgaserna i atmosfären fångar en del av värmestrålningen och sänder tillbaka den mot jorden.</p>
-  <p>Den <span class="term">naturliga växthuseffekten</span> gör att jordens medeltemperatur är ungefär <b>+15 °C</b>. Utan den skulle den vara ungefär <b>−18 °C</b>, och då hade det till exempel inte gått att bo i Sverige.</p>
-  <p>Den <span class="term">förstärkta växthuseffekten</span> beror på människans utsläpp av växthusgaser. Den gör att medeltemperaturen stiger, och det kallas <span class="term">global uppvärmning</span>.</p>
-  <h4>Växthusgaserna <span class="tag gen">Växthus bild 11</span></h4>
-  <table class="vit">
-   <tr><th>Gas</th><th>Hur den bildas</th></tr>
-   <tr><td>Vattenånga, H₂O</td><td>Avdunstning. Den största delen av den naturliga växthuseffekten.</td></tr>
-   <tr><td>Koldioxid, CO₂</td><td>Förbränning av fossila bränslen och biomassa, avskogning och cellandning.</td></tr>
-   <tr><td>Metan, CH₄</td><td>Idisslares matsmältning, risodlingar, soptippar och gödselhantering.</td></tr>
-   <tr><td>Lustgas, N₂O</td><td>Kallas också dikväveoxid. Gödsling av jordbruksmark och vissa industriprocesser.</td></tr>
-   <tr><td>Ozon, O₃</td><td>Bildas av avgaser och solljus nära marken.</td></tr>
-   <tr><td>Freoner, CFC och HFC</td><td>Konstgjorda gaser från kylskåp och sprayer. Mycket kraftiga växthusgaser.</td></tr>
-  </table>
-  <p class="note"><b>Obs.</b> Bilden har också med svaveldioxid. I instruktionen hör svaveldioxid till försurningen och surt regn, så den är inget bra exempel på en växthusgas.</p>
-  <h4>Jämför gaserna <span class="tag gen">Växthus bild 13</span></h4>
-  <p><span class="term">GWP</span>, Global Warming Potential, visar hur mycket mer en gas värmer än samma mängd koldioxid under 100 år. Genomgången jämför gaserna med täcken runt jorden.</p>
-  <table class="vit">
-   <tr><th>Gas</th><th>Täcke</th><th class="n">GWP</th><th class="n">Livslängd</th></tr>
-   <tr><td>CO₂</td><td>Tunt täcke</td><td class="n">1</td><td class="n">100–1000 år</td></tr>
-   <tr><td>CH₄</td><td>Tjockt, kortlivat</td><td class="n">ca 28</td><td class="n">ca 12 år</td></tr>
-   <tr><td>N₂O</td><td>Tjockt, långlivat</td><td class="n">ca 265</td><td class="n">ca 120 år</td></tr>
-   <tr><td>HFC-134a</td><td>Mycket tjockt</td><td class="n">ca 1 430</td><td class="n">ca 14 år</td></tr>
-  </table>
-  <p>Koldioxid värmer minst per kilo, men vi släpper ut enormt mycket av den och den stannar mycket länge i atmosfären. Därför är koldioxid den viktigaste växthusgasen som människan påverkar. Instruktionen anger lustgasens GWP till 265–273.</p>
-  <h4>Koldioxidekvivalenter <span class="tag gen">Växthus bild 12</span></h4>
-  <p>För att kunna lägga ihop olika gaser räknar man om dem till <span class="term">koldioxidekvivalenter</span>. Man tar mängden gas gånger dess GWP.</p>
-  <table class="vit">
-   <tr><td>10 000 kg koldioxid × 1</td><td class="n">10 000 kg</td></tr>
-   <tr><td>500 kg metan × 28</td><td class="n">14 000 kg</td></tr>
-   <tr><td>50 kg lustgas × 265</td><td class="n">13 250 kg</td></tr>
-   <tr><th>Gårdens utsläpp totalt</th><th class="n">37 250 kg</th></tr>
-  </table>
-  <p class="tip">Korna och gödseln bidrar mer än traktorerna!</p>
-  <h4>Vilken är viktigast? <span class="tag gen">Växthus bild 18</span></h4>
-  <p>Instuderingsfråga 3 frågar efter gasen som står för ungefär 80 %. Svaret läraren vill ha är troligen <b>koldioxid</b>, som står för ungefär 80 % av de växthusgaser som släpps ut. Vattenångan står för den största delen av den naturliga växthuseffekten, men den styr vi inte direkt med våra utsläpp.</p>`},
-
+  <p>Solen värmer jordytan, och jorden strålar ut värme. Växthusgaserna fångar en del av värmen och skickar tillbaka den. Den <span class="term">naturliga växthuseffekten</span> ger jorden <b>+15 °C</b> i stället för <b>−18 °C</b>.</p>
+  <p>Den <span class="term">förstärkta växthuseffekten</span> beror på människans utsläpp och ger <span class="term">global uppvärmning</span>.</p>
+  <h4>Växthusgaserna</h4>
+  <p><b>Koldioxid</b> kommer från förbränning och avskogning. <b>Metan</b> kommer från kor, risodling och soptippar. <b>Lustgas</b> (dikväveoxid) kommer från gödsling. Till växthusgaserna hör också <b>vattenånga</b>, <b>ozon</b> och <b>freoner</b>.</p>
+  <p class="note"><b>Obs.</b> Svaveldioxid är ingen växthusgas, den ger försurning.</p>
+  <h4>GWP</h4>
+  <p><span class="term">GWP</span> visar hur mycket en gas värmer jämfört med koldioxid. Koldioxid 1, metan ca 28, lustgas ca 265. Koldioxid värmer minst per kilo, men vi släpper ut mest av den och den stannar i 100–1000 år. Därför är koldioxiden viktigast. Den står för ungefär 80 % av de utsläpp vi gör.</p>
+  <p><span class="term">Koldioxidekvivalenter</span> = mängd gas × GWP. Exempel: 500 kg metan × 28 = 14 000 kg koldioxidekvivalenter.</p>
+`},
  {id:"klimat", t:"Klimatförändringar", s:"Mål 8", r:["Växthus bild 4–10","Växthus bild 15–16","Begrepp C"], h:`
-  <h4>Vad graferna visar <span class="tag gen">Växthus bild 5–9</span></h4>
-  <ul>
-   <li>Jordens medeltemperatur har stigit från ungefär 13,7 °C runt 1900 till ungefär 14,4 °C runt år 2000.</li>
-   <li>År 2026 är på väg att bli mer än 1,5 °C varmare än före industrialiseringen.</li>
-   <li>Under de senaste 1000 åren låg koldioxid och temperatur ganska stilla, tills de rusade uppåt efter 1900. Halten koldioxid är högre än på över 400 000 år. Orsaken är förbränningen av fossila bränslen.</li>
-   <li>Världshavets nivå har stigit stadigt sedan 1880.</li>
-   <li>Havsvattnets pH har sjunkit, havet blir surare.</li>
-  </ul>
-  <h4>Effekter som redan märks <span class="tag gen">Växthus bild 10</span></h4>
-  <ul>
-   <li>Medeltemperaturen har ökat med 1,64 °C år 2026.</li>
-   <li>Kortare tid med is, och glaciärer och havsis smälter.</li>
-   <li>Mer koldioxid i luften. Halten är i dag drygt 0,04 %.</li>
-   <li>Havsytan har stigit med 17 cm.</li>
-   <li>Havet blir surare, alltså lägre pH.</li>
-   <li>Fåglar lägger ägg tidigare, och arter flyttar till nya områden.</li>
-  </ul>
-  <h4>Vad som väntas <span class="tag gen">Växthus bild 4</span></h4>
-  <ul>
-   <li><b>Förändrad nederbörd och stigande hav.</b> Mer avdunstning ger både vattenbrist och översvämningar. Havet stiger när vattnet blir varmare och isen på land smälter.</li>
-   <li><b>Natur och jordbruk.</b> Jordbruket ökar i vissa områden och minskar i andra. Arter flyttar och den biologiska mångfalden minskar.</li>
-   <li><b>Sämre hälsa.</b> Fler dör av väderrelaterade orsaker och fler får infektionssjukdomar.</li>
-  </ul>
-  <h4>Havsförsurning <span class="tag gen">Miljö bild 9</span></h4>
-  <p>Havet tar upp koldioxid från luften. Koldioxiden reagerar med vattnet och bildar kolsyra, så pH sjunker. Kalkhalten i vattnet minskar, och djur med kalkskal som koraller och musslor får svårt att växa. Vissa djur får ont om mat, medan maneter och vissa alger gynnas.</p>
-  <h4>Återkopplingar</h4>
-  <p><span class="term">Återkopplingar</span> är processer som förstärker eller dämpar uppvärmningen. När vit is smälter blir ytan mörkare, så jorden reflekterar mindre solljus och blir ännu varmare.</p>
-  <h4>Så påverkas Sverige <span class="tag ut">Utanför underlaget</span></h4>
-  <p>Det blir varmare, särskilt på vintern, med mindre snö och kortare tid med is på sjöarna. Det blir mer nederbörd och fler översvämningar, men också fler värmeböljor och torra somrar med risk för skogsbränder. Havet stiger, vilket hotar kusterna i södra Sverige. Växtsäsongen blir längre, vilket kan ge större skördar. Arter flyttar norrut, och nya skadedjur och fästingar sprids.</p>
-  <h4>Vem släpper ut mest? <span class="tag gen">Växthus bild 16</span></h4>
-  <p>År 2018 stod Kina för ungefär 28 % av världens koldioxidutsläpp, USA för 15 %, EU för 10 % och Indien för 7 %.</p>
-  <h4>Vad forskare är oense om <span class="tag gen">Växthus bild 15</span></h4>
-  <p>Forskarna är i huvudsak överens om att människan påverkar klimatet. De är oense om hur stor del som beror på naturliga variationer, hur pålitliga gamla temperaturmätningar är och hur effekterna blir på regional nivå, eftersom det är svårt att förutsäga.</p>`},
-
+  <h4>Det som redan händer</h4>
+  <p>Temperaturen har stigit ungefär 1,6 °C sedan före industrialiseringen. Koldioxiden i luften (drygt 0,04 %) är högre än på 400 000 år. Isar smälter, havet har stigit 17 cm och havet blir surare.</p>
+  <h4>Det som väntas</h4>
+  <p>Mer extremväder, både torka och översvämningar. Havet stiger ännu mer. Arter flyttar och den biologiska mångfalden minskar. Fler blir sjuka.</p>
+  <p><span class="term">Havsförsurning</span>: havet tar upp koldioxid som blir kolsyra. pH sjunker, och koraller och musslor får svårt att bygga sina kalkskal.</p>
+  <p><span class="term">Återkoppling</span>: när vit is smälter blir ytan mörkare och tar upp mer värme. Då blir det ännu varmare.</p>
+  <p>Mest koldioxid släppte Kina ut (28 %), sedan USA (15 %), EU (10 %) och Indien (7 %), år 2018.</p>
+  <p>Forskarna är överens om att människan påverkar klimatet. De diskuterar hur mycket som är naturligt och hur effekterna blir i olika regioner.</p>
+`},
  {id:"ozon", t:"Ozon", s:"Mål 9", r:["Växthus bild 14","Begrepp D"], h:`
-  <p><span class="term">Ozon</span>, O₃, är en gas som består av tre syreatomer. Det finns väldigt lite ozon i atmosfären, men det är väldigt viktigt för livet på jorden.</p>
-  <h4>Ozonskiktet skyddar</h4>
-  <p><span class="term">Ozonskiktet</span> ligger högt upp i atmosfären. Det fungerar som jordens solglasögon och fångar upp farlig ultraviolett strålning, UV-strålning.</p>
-  <p><span class="term">Freoner</span>, CFC, är klorhaltiga gaser som förr användes i kylskåp och sprayer. De verkade perfekta, eftersom de inte reagerade med något, inte var giftiga och tålde både kyla och värme. Men efter några år stiger de upp till ozonskiktet, där de bryts ner av de starka solstrålarna. Då frigörs klor, och kloret bryter ner ozonet så att ozonskiktet tunnas ut.</p>
-  <p>Om ozonskiktet blir tunnare når mer UV-strålning jorden. Det ger mer hudcancer och ögonskador hos människor och skadar växter och plankton.</p>
-  <h4>Marknära ozon skadar</h4>
-  <p><span class="term">Marknära ozon</span> bildas när avgaser, till exempel kväveoxider, belyses av starkt solljus. Redan vid låga halter skadar det levande material. Det ger irritation i lungor och ögon och skadar växtligheten.</p>
-  <p class="tip">Ozon högt upp skyddar oss. Ozon nere vid marken är en förorening.</p>
-  <p>Ozon är också en växthusgas. Bland miljömålen är Skyddande ozonskikt det enda med en glad grön gubbe på bilden, eftersom freonerna har förbjudits och skiktet håller på att läka.</p>`},
-
+  <p><span class="term">Ozon</span>, O₃, består av tre syreatomer.</p>
+  <p><span class="term">Ozonskiktet</span> högt upp är jordens solglasögon och stoppar farlig UV-strålning. <span class="term">Freoner</span> (CFC) från gamla kylskåp och sprayer frigör klor, som bryter ner ozonet. Mer UV ger hudcancer och skadar växter. Freonerna är förbjudna, och skiktet läker.</p>
+  <p><span class="term">Marknära ozon</span> bildas av avgaser och solljus. Det irriterar lungor och ögon och skadar växter.</p>
+  <p class="tip">Ozon högt upp skyddar. Ozon vid marken är en förorening.</p>
+`},
  {id:"forsurning", t:"Försurning", s:"Mål 10", r:["Miljö bild 4–13","Begrepp E"], h:`
-  <h4>pH-skalan <span class="tag gen">Miljö bild 4</span></h4>
-  <p><span class="term">pH-skalan</span> visar hur surt eller basiskt något är. pH 7 är neutralt. Lägre värden är surare, och högre värden är basiska. Varje steg är en tiodubbling, så pH 5 är tio gånger surare än pH 6.</p>
+  <p>pH 7 är neutralt, under 7 är surt och över 7 är basiskt. Varje steg är tio gånger, så pH 5 är tio gånger surare än pH 6.</p>
   <div class="ph" role="img" aria-label="pH-skala från 0, surt, till 14, basiskt"></div>
-  <div class="phl"><span>0 batterisyra</span><span>3 ättika</span><span>7 neutralt</span><span>9 bikarbonat</span><span>14</span></div>
-  <h4>Orsaker <span class="tag gen">Miljö bild 5–7</span></h4>
-  <p><span class="term">Försurning</span> betyder att pH sjunker i mark och vatten. Den största orsaken är <span class="term">surt regn</span>. Fossila bränslen som bensin, olja och kol innehåller svavel, som bildar svaveldioxid vid förbränningen. I varma motorer reagerar dessutom luftens kväve med syre och bildar kväveoxider. Svaveldioxid och kväveoxider från industri, trafik och förbränning reagerar med vatten i luften och bildar syror, som faller ner med regnet eller som torrt nedfall.</p>
-  <p>Så här går det till med kvävet, enligt bild 7:</p>
-  <div class="formula">N₂ + O₂ → 2 NO &nbsp;(i en varm motor, över 1200 °C)<br>2 NO + O₂ → 2 NO₂<br>NO₂ + vatten → salpetersyra, HNO₃<br>HNO₃ + H₂O → H₃O⁺ + NO₃⁻</div>
-  <p>Salpetersyran har två effekter. Oxoniumjonen H₃O⁺ försurar. Nitratjonen NO₃⁻ fungerar som gödning. Kväveoxiderna bidrar alltså både till försurning och till övergödning.</p>
-  <h4>Konsekvenser <span class="tag gen">Miljö bild 9–13</span></h4>
-  <ul>
-   <li>Barrträd skadas, och i värsta fall dör hela skogar.</li>
-   <li>Näringsämnen urlakas ur marken.</li>
-   <li>Aluminium frigörs ur marken och skadar fiskar och andra djur i vattnet.</li>
-   <li>Vid för lågt pH i sjöarna dör fiskarna.</li>
-   <li>Människor kan skadas via dricksvattnet om pH blir för lågt.</li>
-   <li>Material vittrar snabbare, så att till exempel gamla statyer vittrar sönder.</li>
-  </ul>
-  <h4>Åtgärder <span class="tag gen">Miljö bild 11</span></h4>
-  <ul>
-   <li>Minska utsläppen av svavel- och kväveoxider, till exempel med renare bränslen och rening av avgaser och rökgaser.</li>
-   <li><span class="term">Kalkning</span>. Kalk neutraliserar sura sjöar. Det är första hjälpen och måste göras med jämna mellanrum, men det löser inte orsaken.</li>
-   <li>Ändrad livsstil, till exempel att åka mindre bil, cykla, gå och åka kollektivt.</li>
-  </ul>`},
-
+  <div class="phl"><span>0 surt</span><span>7 neutralt</span><span>14 basiskt</span></div>
+  <h4>Orsak</h4>
+  <p><span class="term">Surt regn</span>. Svaveldioxid och kväveoxider från trafik, industri och fossila bränslen bildar syror med vattnet i luften.</p>
+  <p>Kväveoxider bildar salpetersyra. Den försurar och göder, så kväveoxider ger både försurning och övergödning.</p>
+  <h4>Konsekvenser</h4>
+  <p>Skog skadas, näring lakas ur marken, aluminium frigörs och skadar fiskar, och fiskar dör. Statyer och byggnader vittrar.</p>
+  <h4>Åtgärder</h4>
+  <p>Minska utsläppen med renare bränslen och avgasrening. <span class="term">Kalkning</span> höjer pH i sjöar, men den löser inte orsaken. Åk mindre bil.</p>
+`},
  {id:"overgodning", t:"Övergödning", s:"Mål 10", r:["Miljö bild 14–18","Begrepp E"], h:`
-  <p><span class="term">Övergödning</span>, eller eutrofiering, betyder att det kommer för mycket <span class="term">närsalter</span> till vattnet, främst kväve och fosfor. Närsalter är ämnen som växter och alger behöver för att växa.</p>
-  <h4>Orsaker <span class="tag gen">Miljö bild 15–16</span></h4>
-  <ul>
-   <li><b>Jordbruk och skogsbruk.</b> Överskott av gödsel med kväve och fosfor sprids via grundvattnet ut i vattendragen.</li>
-   <li><b>Industri och trafik.</b> Utsläpp av kväveoxider ökar halten kväve och sänker dessutom pH.</li>
-   <li><b>Reningsverk och enskilda avlopp.</b> Närsalter följer med avloppsvattnet. Reningsverken tar bort ungefär 90 % av fosforn, men är sämre på kväve.</li>
-   <li><b>Sediment.</b> Gamla närsalter i bottnen kan läcka ut i vattnet igen.</li>
-  </ul>
-  <h4>Vad händer i vattnet? <span class="tag gen">Miljö bild 16–17</span></h4>
-  <p>För mycket näring ger <span class="term">algblomning</span>, alltså kraftig tillväxt av alger och växtplankton. Vattnet blir grumligt, och det blir mindre ljus på djupet. När algerna dör sjunker de till botten, där bakterier bryter ner dem. Nedbrytningen förbrukar syre.</p>
-  <p>Under <span class="term">språngskiktet</span>, gränsen mellan det varma ytvattnet och det kalla bottenvattnet, blandas inget nytt syre in. När syret tar slut klarar sig bara svavelbakterier. De bildar <span class="term">svavelväte</span>, som luktar ruttna ägg. Fiskar och bottendjur dör, och det blir <span class="term">döda bottnar</span>.</p>
-  <h4>Åtgärder <span class="tag gen">Miljö bild 18</span></h4>
-  <ul>
-   <li>Mindre och bättre anpassad gödsling. Bara ungefär 45 % av gödseln tas verkligen upp av växterna.</li>
-   <li>Bättre markstruktur och dränering.</li>
-   <li>Bättre reningsverk, särskilt för kväve.</li>
-   <li>Skyddszoner, dammar och våtmarker som samlar upp kväve och fosfor innan det når havet. Genomgången påpekar att diken och kanaler också kan öka transporten till havet.</li>
-  </ul>
-  <h4>Köttproduktion i inlandet och Östersjön</h4>
-  <p>Djuren ger mycket gödsel, och fodret odlas på åkrar som gödslas. Det kväve och den fosfor som växterna inte tar upp rinner med grundvattnet, bäckarna och älvarna ut i Östersjön. Där ger det algblomning, syrebrist och döda bottnar, fast djuren står långt från havet.</p>
-  <h4>Försurning eller övergödning?</h4>
+  <p><span class="term">Övergödning</span> betyder att det kommer för mycket <span class="term">närsalter</span>, kväve och fosfor, till vattnet.</p>
+  <h4>Orsaker</h4>
+  <p>Gödsel från jordbruket, avlopp och reningsverk, kväveoxider från trafik och industri, och gammal näring i bottnen. Reningsverken tar bort ca 90 % av fosforn men mindre kväve.</p>
+  <h4>Vad händer</h4>
+  <p>Det blir <span class="term">algblomning</span> och grumligt vatten. När algerna dör bryts de ner, och nedbrytningen förbrukar syret. Under <span class="term">språngskiktet</span> kommer inget nytt syre ner. Fiskar och bottendjur dör, och det blir <span class="term">döda bottnar</span>.</p>
+  <h4>Åtgärder</h4>
+  <p>Gödsla mindre och rätt (bara ca 45 % av gödseln tas upp av växterna), bygga bättre reningsverk och anlägga våtmarker som fångar näringen.</p>
   <table class="vit">
    <tr><th></th><th>Försurning</th><th>Övergödning</th></tr>
-   <tr><th>Orsak</th><td>Syror från svavel- och kväveoxider, surt regn</td><td>För mycket näring, kväve och fosfor</td></tr>
-   <tr><th>Vad händer</th><td>pH sjunker</td><td>Algblomning och syrebrist</td></tr>
-   <tr><th>Sjön ser ut</th><td>Ofta klar men livlös</td><td>Grumlig och grön</td></tr>
-   <tr><th>Första hjälpen</th><td>Kalkning</td><td>Minska tillförseln av näring</td></tr>
-  </table>`},
-
+   <tr><th>Orsak</th><td>Svavel- och kväveoxider</td><td>Kväve och fosfor</td></tr>
+   <tr><th>Sjön</th><td>Klar men livlös</td><td>Grumlig och grön</td></tr>
+   <tr><th>Hjälp</th><td>Kalkning</td><td>Mindre näring</td></tr>
+  </table>
+`},
  {id:"orsaker", t:"Orsaker och kritiskt tänkande", s:"Mål 12", r:["Miljö bild 19","Växthus bild 15","Begrepp C"], h:`
-  <h4>Orsaker bakom miljöförstöringen <span class="tag gen">Miljö bild 19</span></h4>
-  <ul>
-   <li><b>Ökad konsumtion.</b> Vi använder ungefär tio gånger mer naturresurser än i början av 1900-talet. Vi bryter malm och kol, pumpar upp olja och gas, odlar mer åkermark och avverkar mer skog än någonsin.</li>
-   <li><b>Fler och längre transporter.</b> Ju fler varor vi köper, desto fler transporter behövs. Vi reser också allt mer själva.</li>
-   <li><b>Beroende av fossila bränslen.</b> De är vår största energikälla men tar slut så småningom. Förbränningen orsakar många miljöproblem, och utvinning och transport kan skada miljön.</li>
-  </ul>
-  <h4>Överens och oense</h4>
-  <p>Forskarna är i huvudsak överens om att människan påverkar klimatet. De är oense om hur stor del som beror på naturliga variationer, hur pålitliga gamla temperaturmätningar är och hur effekterna blir regionalt. Att forskare diskuterar detaljer betyder alltså inte att de är osäkra på helheten.</p>
-  <h4>Så värderar du information</h4>
-  <ul>
-   <li>Vem står bakom, och vad vill avsändaren?</li>
-   <li>Bygger det på forskning, eller är det en åsikt?</li>
-   <li>När skrevs det? Fakta om klimatet ändras snabbt.</li>
-   <li>Säger andra pålitliga källor samma sak?</li>
-  </ul>
-  <p>Exempel. Någon säger att klimatet alltid har förändrats och att det därför är naturligt. Det stämmer att klimatet har ändrats förr. Men dagens uppvärmning går mycket snabbare och följer ökningen av koldioxid från fossila bränslen, och det är forskarna överens om.</p>`}
+  <p>Tre orsaker bakom miljöproblemen: <b>ökad konsumtion</b> (vi använder tio gånger mer naturresurser än för hundra år sedan), <b>fler transporter</b> och <b>beroendet av fossila bränslen</b>.</p>
+  <h4>Värdera information</h4>
+  <p>Vem står bakom? Är det forskning eller en åsikt? När skrevs det? Säger andra pålitliga källor samma sak?</p>
+  <p>Exempel: ”Klimatet har alltid ändrats.” Det stämmer, men dagens uppvärmning går mycket snabbare och följer koldioxiden från fossila bränslen.</p>
+`}
 ];
 /* ===================== LÄRARENS FRÅGOR =====================
    p: [etikett, [mönster]]  Mönstren jämförs med svaret i gemener, utan å, ä och ö. */
